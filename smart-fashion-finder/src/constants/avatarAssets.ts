@@ -192,6 +192,16 @@ export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
   'p-bomber|p-jeans': require('../../assets/images/fit/man/combo-bomber-jeans.png'),
 };
 
+/**
+ * קומבו תלת־שכבתי מצויר (Top+Bottom+Outer) — איכות P0A:
+ * מפתח outerId|topId|bottomId
+ */
+export const FITTED_TRIPLE_COMBOS: Record<string, ImageSourcePropType> = {
+  'p-bomber|p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-jeans-bomber.png'),
+  'p-denim-jkt|p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-jeans-denim.png'),
+  'p-leather|p-tshirt|p-cargo': require('../../assets/images/fit/man/combo-tshirt-cargo-leather.png'),
+};
+
 /** קומבו טי+ג׳ינס עם פריימי 180° */
 export const COMBO_TSHIRT_JEANS: Partial<Record<TurnYaw, ImageSourcePropType>> = {
   0: require('../../assets/images/fit/man/combo-tshirt-jeans_0.png'),
@@ -741,6 +751,7 @@ export function resolveOutfitLook(
     hero: ImageSourcePropType | null,
     heroTracksYaw: boolean,
     _heroPiece: OutfitPiece | undefined,
+    opts?: { skipShoes?: boolean },
   ): ResolvedOutfit => {
     const extras: ResolvedOverlay[] = [];
     const safeHero: ImageSourcePropType | null =
@@ -757,7 +768,8 @@ export function resolveOutfitLook(
       return resolveOverlayOnlyStack(layers, heightCm, persona);
     }
     // P0A: נעליים + כובע נשארים גם מעל Fitted Look / Combo
-    if (!isSocksPiece(layers.shoes)) {
+    // (בלוקים תלת־שכבתיים הנעליים כבר מצוירות — מדלגים כדי לא לכפול)
+    if (!opts?.skipShoes && !isSocksPiece(layers.shoes)) {
       pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
         preferCleanCutout: true,
       });
@@ -802,6 +814,28 @@ export function resolveOutfitLook(
     );
   };
 
+  const tripleComboFor = (
+    outer: string | null,
+    top: string | null,
+    bottom: string | null,
+  ): ImageSourcePropType | null => {
+    if (!outer || !top || !bottom) return null;
+    const o = CATALOG_ALIASES[outer] ?? outer;
+    const t = CATALOG_ALIASES[top] ?? top;
+    const b = CATALOG_ALIASES[bottom] ?? bottom;
+    const keys = [
+      `${outer}|${top}|${bottom}`,
+      `${o}|${t}|${b}`,
+      `${o}|${top}|${bottom}`,
+      `${outer}|${t}|${bottom}`,
+      `${outer}|${top}|${b}`,
+    ];
+    for (const k of keys) {
+      if (FITTED_TRIPLE_COMBOS[k]) return FITTED_TRIPLE_COMBOS[k];
+    }
+    return null;
+  };
+
   const hasCombo = (upper: string, lower: string) =>
     Boolean(comboFor(upper, lower));
 
@@ -824,7 +858,15 @@ export function resolveOutfitLook(
     if (hero) return withFittedHero(hero, true, layers.top);
   }
 
-  // A1: קומבו לזוג / overlay כשיש כמה שכבות בלי קומבו מלא (כולל top+bottom+outer)
+  // P0A: תלת־שכבתי מצויר קודם — חולצה נראית מתחת למעיל הפתוח
+  const triple = tripleComboFor(outerId, topId, realBottom);
+  if (triple) {
+    return withFittedHero(triple, false, layers.outer ?? layers.top, {
+      skipShoes: true,
+    });
+  }
+
+  // A1: קומבו לזוג / overlay כשיש כמה שכבות בלי קומבו מלא
   const mode = outfitPresentationMode(
     { topId, bottomId, outerId, dressId },
     hasCombo,
@@ -835,7 +877,7 @@ export function resolveOutfitLook(
   }
 
   if (mode === 'combo') {
-    // P0A: קומבו חולצה+תחתון כבסיס איכותי; מעיל open-front מעליו כשיש Top
+    // קומבו חולצה+תחתון; אם יש מעיל בלי triple — open-front cutout מעל
     const topBottom = comboFor(topId, realBottom);
     if (topBottom) {
       if (outerId && layers.outer) {
@@ -863,12 +905,11 @@ export function resolveOutfitLook(
       }
       return withFittedHero(topBottom, false, layers.top);
     }
-    // מעיל+תחתון מצוירים — רק כשאין Top (אחרת היינו ב־overlay)
+    // מעיל+תחתון מצוירים — רק כשאין Top
     const outerBottom = comboFor(outerId, realBottom);
     if (outerBottom && !topId) {
       return withFittedHero(outerBottom, false, layers.outer);
     }
-    // הגנה — אם אין נכס בפועל
     if (outerId) {
       return withFittedHero(
         fittedLookForId(outerId, female),
