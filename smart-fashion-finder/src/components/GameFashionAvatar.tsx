@@ -176,7 +176,9 @@ export function GameFashionAvatar({
 
   const facingBack = yaw > 90;
   const frame = nearestTurnYaw(yaw);
-  const mirrorOverlays = facingBack && !paintedTurn;
+  // בגב: אם יש רק cutouts על בסיס מסתובב — שיקוף אופקי כדי שהבגד לא יישאר "חזית על גב"
+  const mirrorOverlays =
+    facingBack && (resolved.overlayOnly || !paintedTurn);
   const baseSrc = turnBaseForPersona(profile.persona, yaw);
   const viewLabel = facingBack ? he.backViewHint : '';
   const overlayFlip = mirrorOverlays ? -1 : 1;

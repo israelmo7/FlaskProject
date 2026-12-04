@@ -190,6 +190,7 @@ export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
   'p-denim-jkt|p-jeans': require('../../assets/images/fit/man/combo-denim-jkt-jeans.png'),
   'p-leather|p-jeans': require('../../assets/images/fit/man/combo-leather-jeans.png'),
   'p-bomber|p-jeans': require('../../assets/images/fit/man/combo-bomber-jeans.png'),
+  'p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos.png'),
 };
 
 /**
@@ -200,6 +201,8 @@ export const FITTED_TRIPLE_COMBOS: Record<string, ImageSourcePropType> = {
   'p-bomber|p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-jeans-bomber.png'),
   'p-denim-jkt|p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-jeans-denim.png'),
   'p-leather|p-tshirt|p-cargo': require('../../assets/images/fit/man/combo-tshirt-cargo-leather.png'),
+  'p-denim-jkt|p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos-denim.png'),
+  'p-blazer|p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos-denim.png'),
 };
 
 /** קומבו טי+ג׳ינס עם פריימי 180° */
@@ -687,6 +690,71 @@ function resolveOverlayOnlyStack(
 }
 
 /**
+ * P0A+: במקום בסיס חשוף + cutouts שבורים — Fitted Look של הפריט הראשי
+ * + שכבות נלוות (תחתון/מעיל/נעליים) כדי ששום בגד שנלבש לא יימחק.
+ */
+function resolveFittedHeroWithCompanions(
+  layers: OutfitLayers,
+  heightCm: number,
+  persona: AvatarPersona,
+  female: boolean,
+): ResolvedOutfit {
+  const topId = pieceCatalogId(layers.top);
+  const bottomId = pieceCatalogId(layers.bottom);
+  const outerId = pieceCatalogId(layers.outer);
+  const dressId = pieceCatalogId(layers.dress);
+  const realBottom = bottomId && bottomId !== 'p-underwear' ? bottomId : null;
+
+  const topHero = topId ? fittedLookForId(topId, female) : null;
+  const bottomHero =
+    realBottom ? fittedLookForId(realBottom, female) : null;
+  const outerHero = outerId ? fittedLookForId(outerId, female) : null;
+  const dressHero = dressId ? fittedLookForId(dressId, female) : null;
+
+  // עדיפות hero: שמלה → חולצה → מעיל → תחתון (הגוף נשאר לבוש, לא חוזר לחזה חשוף)
+  const hero =
+    dressHero ?? topHero ?? outerHero ?? bottomHero ?? null;
+  if (!hero) {
+    return resolveOverlayOnlyStack(layers, heightCm, persona);
+  }
+
+  const heroIsTop = Boolean(topHero && hero === topHero);
+  const heroIsBottom = Boolean(bottomHero && hero === bottomHero && !heroIsTop);
+  const heroIsOuter = Boolean(outerHero && hero === outerHero && !heroIsTop && !heroIsBottom);
+  const heroIsDress = Boolean(dressHero && hero === dressHero);
+
+  const extras: ResolvedOverlay[] = [];
+  const stackOpts = { preferCleanCutout: true as const };
+
+  // אל תכפיל את מה שכבר מצויר ב־hero
+  if (!heroIsDress && !heroIsBottom && realBottom && layers.bottom) {
+    pushOverlayLayer(extras, layers.bottom, heightCm, persona, undefined, stackOpts);
+  }
+  if (!heroIsDress && !heroIsTop && layers.top) {
+    pushOverlayLayer(extras, layers.top, heightCm, persona, undefined, stackOpts);
+  }
+  if (!heroIsOuter && layers.outer) {
+    pushOverlayLayer(extras, layers.outer, heightCm, persona, undefined, {
+      hasTopUnderOuter: Boolean(layers.top),
+      preferCleanCutout: true,
+    });
+  }
+  if (!isSocksPiece(layers.shoes)) {
+    pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], stackOpts);
+  }
+  pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, stackOpts);
+
+  return {
+    hero,
+    heroTracksYaw: false,
+    heroScale: 1,
+    heroFit: null,
+    overlays: extras,
+    overlayOnly: false,
+  };
+}
+
+/**
  * בחירת לוק מצויר / קומבו / שכבות — הבגדים נשארים גם בסיבוב 180°.
  * לדמויות ילד/נער: שכבות על בסיס הדמות (בלי להחליף לגוף גבר/אישה).
  */
@@ -858,6 +926,11 @@ export function resolveOutfitLook(
     if (hero) return withFittedHero(hero, true, layers.top);
   }
 
+  // צד/גב בלי פריים מצויר ללוק — בסיס מסתובב + שכבות (לא מקפיאים תמונת חזית)
+  if (nearestTurnYaw(yaw) !== 0) {
+    return resolveOverlayOnlyStack(layers, heightCm, persona);
+  }
+
   // P0A: תלת־שכבתי מצויר קודם — חולצה נראית מתחת למעיל הפתוח
   const triple = tripleComboFor(outerId, topId, realBottom);
   if (triple) {
@@ -872,8 +945,9 @@ export function resolveOutfitLook(
     hasCombo,
   );
 
+  // בלי קומבו מצויר: Fitted Look ראשי + שכבות נלוות (לא בסיס חשוף שמוחק בגדים)
   if (mode === 'overlay') {
-    return resolveOverlayOnlyStack(layers, heightCm, persona);
+    return resolveFittedHeroWithCompanions(layers, heightCm, persona, female);
   }
 
   if (mode === 'combo') {
@@ -910,23 +984,20 @@ export function resolveOutfitLook(
     if (outerBottom && !topId) {
       return withFittedHero(outerBottom, false, layers.outer);
     }
-    if (outerId) {
-      return withFittedHero(
-        fittedLookForId(outerId, female),
-        false,
-        layers.outer,
-      );
-    }
-    return resolveOverlayOnlyStack(layers, heightCm, persona);
+    // אין נכס קומבו בפועל — אל תמחק שכבות עם מעיל בלבד
+    return resolveFittedHeroWithCompanions(layers, heightCm, persona, female);
   }
 
-  // עליונית — Fitted Look מצויר על הדמות (לא cutout צף)
-  if (mode === 'outer-priority' || outerId) {
+  // מעיל לבד בלבד — לא כשיש שכבות אחרות
+  if (mode === 'outer-priority' && outerId && !topId && !realBottom && !dressId) {
     return withFittedHero(
-      fittedLookForId(outerId!, female),
+      fittedLookForId(outerId, female),
       false,
       layers.outer,
     );
+  }
+  if (outerId && (topId || realBottom || dressId)) {
+    return resolveFittedHeroWithCompanions(layers, heightCm, persona, female);
   }
 
   // פריט יחיד — Fitted Look

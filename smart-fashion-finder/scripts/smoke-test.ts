@@ -327,6 +327,7 @@ const comboKeys = new Set([
   'p-hoodie|p-jeans',
   'p-bomber|p-jeans',
   'p-tshirt|p-cargo',
+  'p-oxford|p-chinos',
 ]);
 const hasCombo = (a: string, b: string) => comboKeys.has(`${a}|${b}`);
 assert(
@@ -363,14 +364,26 @@ assert(
 assert(
   outfitPresentationMode(
     {
-      topId: 'p-oxford',
-      bottomId: 'p-chinos',
+      topId: 'p-polo',
+      bottomId: 'p-shorts',
       outerId: null,
       dressId: null,
     },
     hasCombo,
   ) === 'overlay',
   'A1: top+bottom without combo → overlay',
+);
+assert(
+  outfitPresentationMode(
+    {
+      topId: 'p-oxford',
+      bottomId: 'p-chinos',
+      outerId: null,
+      dressId: null,
+    },
+    hasCombo,
+  ) === 'combo',
+  'P0A+: oxford+chinos → painted combo (no erase)',
 );
 assert(
   outfitPresentationMode(
@@ -399,8 +412,8 @@ assert(
 assert(
   outfitPresentationMode(
     {
-      topId: 'p-oxford',
-      bottomId: 'p-chinos',
+      topId: 'p-polo',
+      bottomId: 'p-shorts',
       outerId: 'p-leather',
       dressId: null,
     },
@@ -408,6 +421,19 @@ assert(
   ) === 'overlay',
   'P0A: outer without combo + other layers → overlay (all layers visible)',
 );
+assert(
+  outfitPresentationMode(
+    {
+      topId: 'p-oxford',
+      bottomId: 'p-chinos',
+      outerId: 'p-denim-jkt',
+      dressId: null,
+    },
+    hasCombo,
+  ) === 'combo',
+  'P0A+: oxford+chinos+denim → combo path (triple painted)',
+);
+
 assert(
   outfitPresentationMode(
     {
