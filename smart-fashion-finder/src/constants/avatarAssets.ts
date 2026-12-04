@@ -308,7 +308,7 @@ export const GARMENT_LAYER_IMAGES: Record<string, ImageSourcePropType> = {
   'p-shorts': require('../../assets/images/layers/cutouts/shorts.png'),
   'p-cargo': require('../../assets/images/layers/cutouts/cargo.png'),
   'p-sport': require('../../assets/images/layers/cutouts/sport.png'),
-  'p-chinos': require('../../assets/images/layers/cutouts/cargo.png'),
+  'p-chinos': require('../../assets/images/layers/cutouts/chinos.png'),
   'p-swim': require('../../assets/images/layers/cutouts/swim.png'),
   'p-denim-jkt': require('../../assets/images/layers/cutouts/denim-jkt.png'),
   'p-leather': require('../../assets/images/layers/cutouts/leather.png'),
@@ -322,7 +322,7 @@ export const GARMENT_LAYER_IMAGES: Record<string, ImageSourcePropType> = {
   'p-skirt': require('../../assets/images/layers/cutouts/dress.png'),
   'p-sneakers': require('../../assets/images/layers/cutouts/sneakers.png'),
   'p-sandals': require('../../assets/images/layers/cutouts/sneakers.png'),
-  'p-boots': require('../../assets/images/layers/cutouts/sneakers.png'),
+  'p-boots': require('../../assets/images/layers/cutouts/boots.png'),
   'p-hat': require('../../assets/images/layers/cutouts/hat.png'),
   'p-cap': require('../../assets/images/layers/cutouts/hat.png'),
   'p-suit': require('../../assets/images/fit/turn/man_suit_0.png'),
@@ -589,6 +589,11 @@ function pushOverlayLayer(
   opts?: {
     /** Outerwear מעל Top — cutout פתוח + חוקי יישור גלובליים */
     hasTopUnderOuter?: boolean;
+    /**
+     * בשכבות מרובות מעדיפים cutout נקי (בלי ידיים/עור כפול מ־baked overlays).
+     * Fitted baked נשאר לגיבוי כשאין cutout.
+     */
+    preferCleanCutout?: boolean;
   },
 ) {
   if (!piece || isUnderwearPiece(piece) || isSocksPiece(piece)) return;
@@ -598,17 +603,22 @@ function pushOverlayLayer(
   const slot = piece.slot;
   const hasTopUnder = Boolean(opts?.hasTopUnderOuter && slot === 'outer');
   const useOpenFront = shouldUseOpenFrontOuter(id, hasTopUnder);
+  const preferClean = Boolean(opts?.preferCleanCutout);
 
-  // Fitted baked overlay קודם (מעיל יושב על הגוף). Open-front / cutout רק כשאין baked.
   const baked = fittedOverlayForId(id, persona);
+  const clean =
+    layerImageForPieceId(id) ?? layerImageForPieceId(piece.id) ?? null;
+  const open = useOpenFront ? openFrontLayerForId(id) : null;
+
+  // P0A: open-front > clean cutout (stack) > baked > clean fallback
   const o =
-    (useOpenFront ? openFrontLayerForId(id) : null) ??
-    baked ??
-    layerImageForPieceId(id) ??
-    layerImageForPieceId(piece.id);
+    open ??
+    (preferClean ? clean ?? baked : baked ?? clean) ??
+    null;
   if (!o) return;
 
-  const mode = baked && !useOpenFront ? 'baked' : 'cutout';
+  const usedBaked = Boolean(baked && o === baked && !useOpenFront);
+  const mode = usedBaked ? 'baked' : 'cutout';
   // Standard Fit + Anchor / Outerwear Alignment — רשת 480×900
   const layout = slotLayoutFor(persona, slot, mode);
   const fit = garmentFitTransform(
@@ -629,7 +639,7 @@ function pushOverlayLayer(
     zIndex: fit.zIndex,
     anchor: fit.anchor,
     slot,
-    key: `${id}-anch-${fit.anchor}-${slot}-${useOpenFront ? 'open' : baked ? 'b' : 'c'}`,
+    key: `${id}-anch-${fit.anchor}-${slot}-${useOpenFront ? 'open' : usedBaked ? 'b' : 'c'}`,
   });
 }
 
@@ -641,19 +651,21 @@ function resolveOverlayOnlyStack(
 ): ResolvedOutfit {
   const overlays: ResolvedOverlay[] = [];
   const hasTopUnderOuter = Boolean(layers.top && layers.outer);
+  const stackOpts = { preferCleanCutout: true as const };
   // סדר ציור / zIndex: מכנסיים → שמלה → חולצה → עליונית → נעליים → כובע
   if (!isUnderwearPiece(layers.bottom)) {
-    pushOverlayLayer(overlays, layers.bottom, heightCm, persona);
+    pushOverlayLayer(overlays, layers.bottom, heightCm, persona, undefined, stackOpts);
   }
-  pushOverlayLayer(overlays, layers.dress, heightCm, persona);
-  pushOverlayLayer(overlays, layers.top, heightCm, persona);
+  pushOverlayLayer(overlays, layers.dress, heightCm, persona, undefined, stackOpts);
+  pushOverlayLayer(overlays, layers.top, heightCm, persona, undefined, stackOpts);
   pushOverlayLayer(overlays, layers.outer, heightCm, persona, undefined, {
     hasTopUnderOuter,
+    preferCleanCutout: true,
   });
   if (!isSocksPiece(layers.shoes)) {
-    pushOverlayLayer(overlays, layers.shoes, heightCm, persona, ['p-socks']);
+    pushOverlayLayer(overlays, layers.shoes, heightCm, persona, ['p-socks'], stackOpts);
   }
-  pushOverlayLayer(overlays, layers.hat, heightCm, persona);
+  pushOverlayLayer(overlays, layers.hat, heightCm, persona, undefined, stackOpts);
   return {
     hero: null,
     heroTracksYaw: false,
@@ -679,8 +691,15 @@ export function resolveOutfitLook(
   const turnHero = fittedTurnLook(persona, layers, yaw);
   if (turnHero) {
     const extras: ResolvedOverlay[] = [];
-    // הלוק המלא כולל נעליים; רק כובע כשכבה נוספת
-    pushOverlayLayer(extras, layers.hat, heightCm, persona);
+    // P0A: נעליים + כובע מעל לוק הסיבוב (הלוק עצמו לרוב יחף)
+    if (!isSocksPiece(layers.shoes)) {
+      pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
+        preferCleanCutout: true,
+      });
+    }
+    pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
+      preferCleanCutout: true,
+    });
     return {
       hero: turnHero,
       heroTracksYaw: true,
@@ -717,7 +736,7 @@ export function resolveOutfitLook(
     };
   }
 
-  /** Fitted Look בלבד — כובע אופציונלי; אם אין hero → overlay stack בטוח */
+  /** Fitted Look — כובע + נעליים כשכבות; אם אין hero → overlay stack בטוח */
   const withFittedHero = (
     hero: ImageSourcePropType | null,
     heroTracksYaw: boolean,
@@ -737,7 +756,15 @@ export function resolveOutfitLook(
       // Fallback — לא קורסים; בסיס persona + שכבות cutout 1:1
       return resolveOverlayOnlyStack(layers, heightCm, persona);
     }
-    pushOverlayLayer(extras, layers.hat, heightCm, persona);
+    // P0A: נעליים + כובע נשארים גם מעל Fitted Look / Combo
+    if (!isSocksPiece(layers.shoes)) {
+      pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
+        preferCleanCutout: true,
+      });
+    }
+    pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
+      preferCleanCutout: true,
+    });
     return {
       hero: safeHero,
       heroTracksYaw,
@@ -808,16 +835,40 @@ export function resolveOutfitLook(
   }
 
   if (mode === 'combo') {
-    // מעיל+תחתון מצוירים יחד — גם כשיש חולצה (המעיל חייב לשבת על הגוף)
-    const outerBottom = comboFor(outerId, realBottom);
-    if (outerBottom) {
-      return withFittedHero(outerBottom, false, layers.outer);
-    }
+    // P0A: קומבו חולצה+תחתון כבסיס איכותי; מעיל open-front מעליו כשיש Top
     const topBottom = comboFor(topId, realBottom);
-    if (topBottom && !outerId) {
+    if (topBottom) {
+      if (outerId && layers.outer) {
+        const extras: ResolvedOverlay[] = [];
+        pushOverlayLayer(extras, layers.outer, heightCm, persona, undefined, {
+          hasTopUnderOuter: true,
+          preferCleanCutout: true,
+        });
+        if (!isSocksPiece(layers.shoes)) {
+          pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
+            preferCleanCutout: true,
+          });
+        }
+        pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
+          preferCleanCutout: true,
+        });
+        return {
+          hero: topBottom,
+          heroTracksYaw: false,
+          heroScale: 1,
+          heroFit: null,
+          overlays: extras,
+          overlayOnly: false,
+        };
+      }
       return withFittedHero(topBottom, false, layers.top);
     }
-    // הגנה — אם אין נכס בפועל, Fitted Look של המעיל / שכבות
+    // מעיל+תחתון מצוירים — רק כשאין Top (אחרת היינו ב־overlay)
+    const outerBottom = comboFor(outerId, realBottom);
+    if (outerBottom && !topId) {
+      return withFittedHero(outerBottom, false, layers.outer);
+    }
+    // הגנה — אם אין נכס בפועל
     if (outerId) {
       return withFittedHero(
         fittedLookForId(outerId, female),

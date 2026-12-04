@@ -29,11 +29,12 @@ export function garmentSlotCount(ids: OutfitIds): number {
 }
 
 /**
- * סדר עדיפות ויזואלית:
- * 1) Fitted Combo (גוף+בגדים מצוירים יחד)
- * 2) Outerwear Fitted Look — המעיל יושב על הדמות
- * 3) Fitted Look לפריט יחיד
- * 4) Overlay stack — רק כשאין ברירה
+ * סדר עדיפות ויזואלית (P0A — איכות + כל השכבות גלויות):
+ * 1) Fitted Combo top|bottom (גם עם מעיל — המעיל מתווסף כ־open-front מעל הקומבו)
+ * 2) Fitted Combo outer|bottom כשאין Top
+ * 3) Overlay stack — כמה שכבות בלי קומבו מצויר
+ * 4) Outerwear Fitted Look — מעיל לבד
+ * 5) Fitted Look לפריט יחיד
  */
 export function outfitPresentationMode(
   ids: OutfitIds,
@@ -46,15 +47,19 @@ export function outfitPresentationMode(
 
   if (!topId && !outerId && !bottom) return 'empty';
 
-  // מעיל+תחתון — קומבו מצויר (גם אם יש חולצה; המעיל חייב לשבת על הגוף)
-  if (outerId && bottom && hasCombo(outerId, bottom)) return 'combo';
-
-  // עליונית בכל מצב — Fitted Look של המעיל על הדמות (לא cutout צף)
-  if (outerId) return 'outer-priority';
-
+  // חולצה+תחתון מצוירים — גם כשיש מעיל (resolve מוסיף open-front מעל)
   if (topId && bottom && hasCombo(topId, bottom)) return 'combo';
 
-  // שני פריטים בלי קומבו — שכבות baked
+  // מעיל+תחתון מצוירים יחד — רק בלי Top (כדי לא להסתיר חולצה)
+  if (outerId && bottom && !topId && hasCombo(outerId, bottom)) return 'combo';
+
+  // מעיל עם שכבות נוספות בלי קומבו תחתון מצויר
+  if (outerId && (topId || bottom)) return 'overlay';
+
+  // מעיל לבד
+  if (outerId) return 'outer-priority';
+
+  // שני פריטים בלי קומבו — שכבות על הבסיס
   if (garmentSlotCount(ids) >= 2) return 'overlay';
 
   if (topId || bottom) return 'single';

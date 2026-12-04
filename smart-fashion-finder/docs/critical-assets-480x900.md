@@ -8,6 +8,7 @@ Canvas: **480×900 PNG RGBA**. Anchors (px): head y≈49 · shoulders y≈157 ·
 | File | Status |
 |------|--------|
 | `bases/man.png` + `turn/man_*.png` | **A2 done** — shirtless + boxers + barefoot (480×900 RGBA). Fit via `scripts/fit-man-shirtless-bases.py`. |
+| `layers/cutouts/*-open.png` | **P0A** — true transparent chest placket (regen: `scripts/build-open-front-cutouts.py`). |
 | `bases/woman.png` + turn | Barefoot + bra/underwear (clean enough for try-on) |
 | Kids/teens | Legacy assets remain; UI personas are man/woman only |
 

@@ -190,11 +190,9 @@ export function GameFashionAvatar({
       ? resolved.hero
       : null;
 
-  // מעל Fitted Look / VTON: רק כובע (הלוק עצמו כולל את שאר הבגד)
+  // מעל Fitted Look: כל ה־extras (מעיל open-front / נעליים / כובע)
   const accessoryOverlays =
-    useFittedHero && !useVton
-      ? resolved.overlays.filter((ov) => ov.slot === 'hat')
-      : [];
+    useFittedHero && !useVton ? resolved.overlays : [];
 
   return (
     <View
