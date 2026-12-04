@@ -176,7 +176,9 @@ export function GameFashionAvatar({
 
   const facingBack = yaw > 90;
   const frame = nearestTurnYaw(yaw);
-  const mirrorOverlays = facingBack && !paintedTurn;
+  // בגב: אם יש רק cutouts על בסיס מסתובב — שיקוף אופקי כדי שהבגד לא יישאר "חזית על גב"
+  const mirrorOverlays =
+    facingBack && (resolved.overlayOnly || !paintedTurn);
   const baseSrc = turnBaseForPersona(profile.persona, yaw);
   const viewLabel = facingBack ? he.backViewHint : '';
   const overlayFlip = mirrorOverlays ? -1 : 1;
@@ -190,11 +192,9 @@ export function GameFashionAvatar({
       ? resolved.hero
       : null;
 
-  // מעל Fitted Look / VTON: רק כובע (הלוק עצמו כולל את שאר הבגד)
+  // מעל Fitted Look: כל ה־extras (מעיל open-front / נעליים / כובע)
   const accessoryOverlays =
-    useFittedHero && !useVton
-      ? resolved.overlays.filter((ov) => ov.slot === 'hat')
-      : [];
+    useFittedHero && !useVton ? resolved.overlays : [];
 
   return (
     <View

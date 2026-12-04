@@ -171,7 +171,7 @@ assert(outerBaked.scaleX === 1 && outerBaked.scaleY === 1, 'anchor: baked outer 
 const outerCut = overlayLayoutFor('man', 'outer', 'cutout', {
   hasTopUnderOuter: true,
 });
-assert(outerCut.translateY >= OUTERWEAR_NECKLINE_MIN_Y, 'anchor: outer cutout neckline safety');
+assert(outerCut.translateY === 0, 'anchor: adult outer cutout on Standard Fit grid');
 assert(outerCut.scaleY === 1, 'anchor: outer cutout no vertical scale (keeps neck clear)');
 const hatLayout = overlayLayoutFor('woman', 'hat', 'cutout');
 assert(hatLayout.anchor === 'head' && hatLayout.zIndex === SLOT_Z_INDEX.hat, 'anchor: woman hat → head');
@@ -182,15 +182,21 @@ for (const p of personas) {
   const baked = outerwearRulesFor(p, 'baked', true);
   assert(baked.translateY === 0, `outerwear baked identity Y ${p}`);
   assert(baked.scaleX === 1 && baked.scaleY === 1, `outerwear baked identity scale ${p}`);
-  assert(baked.preferOpenFrontCutout === false, `outerwear no open-front ${p}`);
   const cutout = outerwearRulesFor(p, 'cutout', true);
-  assert(cutout.translateY >= OUTERWEAR_NECKLINE_MIN_Y, `outerwear cutout neckline ${p}`);
+  const isKid = p === 'boy' || p === 'girl' || p === 'teenBoy' || p === 'teenGirl';
+  if (isKid) {
+    assert(cutout.translateY >= OUTERWEAR_NECKLINE_MIN_Y, `outerwear cutout neckline ${p}`);
+  } else {
+    assert(cutout.translateY === 0, `adult outerwear cutout on-grid ${p}`);
+    assert(cutout.preferOpenFrontCutout === true, `adult open-front preferred ${p}`);
+  }
   const layout = overlayLayoutFor(p, 'outer', 'cutout', { hasTopUnderOuter: true });
   assert(layout.translateY >= cutout.translateY - 0.001, `outerwear layout uses rules ${p}`);
 }
-assert(!shouldUseOpenFrontOuter('p-bomber', true), 'open-front disabled — Fitted Look');
-assert(!shouldUseOpenFrontOuter('p-bomber', false), 'open-front disabled without top');
-assert(!shouldUseOpenFrontOuter('p-coat', true), 'open-front coat disabled');
+assert(shouldUseOpenFrontOuter('p-bomber', true), 'open-front when top under bomber');
+assert(!shouldUseOpenFrontOuter('p-bomber', false), 'open-front off without top');
+assert(shouldUseOpenFrontOuter('p-coat', true), 'open-front when top under coat');
+assert(!shouldUseOpenFrontOuter('p-jeans', true), 'open-front only for outerwear ids');
 const boyOuter = outerwearRulesFor('boy', 'cutout', true);
 const manOuter = outerwearRulesFor('man', 'cutout', true);
 assert(boyOuter.scaleX >= manOuter.scaleX, 'kids outerwear wider sleeve coverage');
@@ -316,7 +322,13 @@ assert(
 );
 
 // Presentation — Fitted Look / Combo קודם כדי שהמעיל ישב על הגוף
-const comboKeys = new Set(['p-tshirt|p-jeans', 'p-bomber|p-jeans']);
+const comboKeys = new Set([
+  'p-tshirt|p-jeans',
+  'p-hoodie|p-jeans',
+  'p-bomber|p-jeans',
+  'p-tshirt|p-cargo',
+  'p-oxford|p-chinos',
+]);
 const hasCombo = (a: string, b: string) => comboKeys.has(`${a}|${b}`);
 assert(
   outfitPresentationMode(
@@ -335,19 +347,43 @@ assert(
     },
     hasCombo,
   ) === 'combo',
-  'A1: outer+bottom combo even with top → combo (jacket on body)',
+  'P0A: top|bottom combo + outer → combo hero + open-front jacket',
 );
 assert(
   outfitPresentationMode(
     {
-      topId: 'p-hoodie',
+      topId: 'p-tshirt',
       bottomId: 'p-jeans',
+      outerId: 'p-bomber',
+      dressId: null,
+    },
+    hasCombo,
+  ) === 'combo',
+  'P0A: tee|jeans + bomber → combo + open-front',
+);
+assert(
+  outfitPresentationMode(
+    {
+      topId: 'p-polo',
+      bottomId: 'p-shorts',
       outerId: null,
       dressId: null,
     },
     hasCombo,
   ) === 'overlay',
   'A1: top+bottom without combo → overlay',
+);
+assert(
+  outfitPresentationMode(
+    {
+      topId: 'p-oxford',
+      bottomId: 'p-chinos',
+      outerId: null,
+      dressId: null,
+    },
+    hasCombo,
+  ) === 'combo',
+  'P0A+: oxford+chinos → painted combo (no erase)',
 );
 assert(
   outfitPresentationMode(
@@ -376,14 +412,39 @@ assert(
 assert(
   outfitPresentationMode(
     {
-      topId: 'p-tshirt',
-      bottomId: 'p-cargo',
+      topId: 'p-polo',
+      bottomId: 'p-shorts',
       outerId: 'p-leather',
       dressId: null,
     },
     hasCombo,
-  ) === 'outer-priority',
-  'A1: outer without combo → outer-priority (not floating cutout)',
+  ) === 'overlay',
+  'P0A: outer without combo + other layers → overlay (all layers visible)',
+);
+assert(
+  outfitPresentationMode(
+    {
+      topId: 'p-oxford',
+      bottomId: 'p-chinos',
+      outerId: 'p-denim-jkt',
+      dressId: null,
+    },
+    hasCombo,
+  ) === 'combo',
+  'P0A+: oxford+chinos+denim → combo path (triple painted)',
+);
+
+assert(
+  outfitPresentationMode(
+    {
+      topId: 'p-tshirt',
+      bottomId: null,
+      outerId: 'p-bomber',
+      dressId: null,
+    },
+    hasCombo,
+  ) === 'overlay',
+  'P0A: outer+top only → overlay open-front',
 );
 assert(
   outfitPresentationMode(

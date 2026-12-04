@@ -103,13 +103,14 @@ const SLOT_NUDGE_BAKED: Record<OutfitSlot, Nudge> = {
  * Outer: רק הזזה למטה (בלי scale — scale ממרכז דוחף צווארון לפנים).
  * Bottom: למעלה + scale מתון לכיסוי בוקסר.
  */
+/** cutouts על רשת Standard Fit 480×900 — נדנוד מינימלי בלבד */
 const SLOT_NUDGE_CUTOUT: Record<OutfitSlot, Nudge> = {
-  bottom: { scaleX: 1.03, scaleY: 1.05, translateX: 0, translateY: -0.03 },
-  top: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.022 },
-  outer: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.08 },
-  dress: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.022 },
-  shoes: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.05 },
-  hat: { scaleX: 1, scaleY: 1, translateX: 0, translateY: -0.012 },
+  bottom: { scaleX: 1.01, scaleY: 1.02, translateX: 0, translateY: -0.01 },
+  top: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.008 },
+  outer: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0 },
+  dress: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.008 },
+  shoes: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.008 },
+  hat: { scaleX: 1, scaleY: 1, translateX: 0, translateY: -0.01 },
 };
 
 /** התאמות עדינות לפי persona (יחסי גוף שונים) */
