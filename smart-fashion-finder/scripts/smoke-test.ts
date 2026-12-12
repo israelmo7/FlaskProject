@@ -260,13 +260,25 @@ for (const id of CATALOG_IDS) {
   const inMan = manBlock.includes(`'${id}'`);
   assert(inMan, `man Fitted Look key for ${id}`);
 }
-// אישה: רק נכסים בבעלותה (בלי placeholders של גבר) — השאר overlay על בסיס אישה
-for (const id of ['p-dress', 'p-tshirt', 'p-jeans', 'p-linen', 'p-suit', 'p-oxford']) {
+// אישה: כיסוי Fitted לכל מזהי הקטלוג (בלי גוף גבר) — מונע העלמת בגדים
+for (const id of CATALOG_IDS) {
   assert(womanBlock.includes(`'${id}'`), `woman owned Fitted Look ${id}`);
 }
 assert(
   !womanBlock.includes("fit/man/"),
   'woman Fitted Looks must not reference man body PNGs',
+);
+assert(
+  avatarAssetsSrc.includes("FITTED_COMBOS_WOMAN") &&
+    avatarAssetsSrc.includes("combo-hoodie-jeans.png") &&
+    avatarAssetsSrc.includes("combo-tshirt-jeans-leather.png"),
+  'woman combos/triples cover multi-layer looks',
+);
+assert(
+  avatarAssetsSrc.includes(
+    'תמיד חזית מצוירת / companions — גם כשאין turn frames',
+  ),
+  'yaw≠0 keeps front fitted look (no vanish on rotate)',
 );
 
 const shirtA: OutfitPiece = {

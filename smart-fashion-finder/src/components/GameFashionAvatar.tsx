@@ -192,9 +192,15 @@ export function GameFashionAvatar({
       ? resolved.hero
       : null;
 
-  // מעל Fitted Look: כל ה־extras (מעיל open-front / נעליים / כובע)
-  const accessoryOverlays =
-    useFittedHero && !useVton ? resolved.overlays : [];
+  // תמיד מציגים overlays כשיש בגדים — גם מעל Fitted וגם על בסיס (מונע העלמה)
+  const clothingOverlays =
+    clothed && !useVton
+      ? [...resolved.overlays].sort(
+          (a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0),
+        )
+      : [];
+  // מעל hero מצויר לא משקפים (הלוק חזית קבוע); על בסיס מסתובב — שיקוף בגב
+  const clothingFlip = useFittedHero ? 1 : overlayFlip;
 
   return (
     <View
@@ -232,31 +238,14 @@ export function GameFashionAvatar({
           />
         )}
 
-        {/* שכבות בגד — Anchor Points (hips→bottom, shoulders→top/outer, …) */}
-        {clothed && !useFittedHero
-          ? [...resolved.overlays]
-              .sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0))
-              .map((ov, i) => (
-                <Image
-                  key={`ov-${ov.key}-${i}-${frame}`}
-                  source={ov.src}
-                  resizeMode="contain"
-                  style={overlayLayerStyle(ov, width, height, overlayFlip)}
-                />
-              ))
-          : null}
-
-        {accessoryOverlays
-          .slice()
-          .sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0))
-          .map((ov, i) => (
-            <Image
-              key={`acc-${ov.key}-${i}-${frame}`}
-              source={ov.src}
-              resizeMode="contain"
-              style={overlayLayerStyle(ov, width, height, 1)}
-            />
-          ))}
+        {clothingOverlays.map((ov, i) => (
+          <Image
+            key={`ov-${ov.key}-${i}-${frame}-${useFittedHero ? 'fit' : 'base'}`}
+            source={ov.src}
+            resizeMode="contain"
+            style={overlayLayerStyle(ov, width, height, clothingFlip)}
+          />
+        ))}
       </View>
 
       {showHint ? (

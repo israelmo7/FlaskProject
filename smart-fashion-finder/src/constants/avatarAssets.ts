@@ -134,8 +134,8 @@ export const FITTED_LOOKS_MAN: Record<string, ImageSourcePropType> = {
 };
 
 /**
- * Fitted Looks — אישה (רק נכסי אישה אמיתיים).
- * אין נפילה לגוף גבר — חסר → overlay על בסיס האישה.
+ * Fitted Looks — אישה (רק נכסי אישה / בסיס אישה+cutout).
+ * אין נפילה לגוף גבר — כל מזהה ארון מכוסה כדי שבגדים לא ייעלמו.
  */
 export const FITTED_LOOKS_WOMAN: Record<string, ImageSourcePropType> = {
   'p-dress': require('../../assets/images/fit/woman/p-dress.png'),
@@ -144,12 +144,33 @@ export const FITTED_LOOKS_WOMAN: Record<string, ImageSourcePropType> = {
   'p-linen': require('../../assets/images/fit/woman/p-linen.png'),
   'p-tshirt': require('../../assets/images/fit/woman/p-tshirt.png'),
   'p-tshirt-navy': require('../../assets/images/fit/woman/p-tshirt.png'),
-  // oxford לבד משתמש בקומבו oxford|jeans כ־hero איכותי לאישה
-  'p-oxford': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
-  'p-tshirt-white': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
+  'p-oxford': require('../../assets/images/fit/woman/p-oxford.png'),
+  'p-tshirt-white': require('../../assets/images/fit/woman/p-tshirt-white.png'),
   'p-jeans': require('../../assets/images/fit/woman/p-jeans.png'),
-  'p-jeans-black': require('../../assets/images/fit/woman/p-jeans.png'),
+  'p-jeans-black': require('../../assets/images/fit/woman/p-jeans-black.png'),
   'p-jeans-light': require('../../assets/images/fit/woman/p-jeans.png'),
+  'p-hoodie': require('../../assets/images/fit/woman/p-hoodie.png'),
+  'p-hoodie-black': require('../../assets/images/fit/woman/p-hoodie-black.png'),
+  'p-turtleneck': require('../../assets/images/fit/woman/p-turtleneck.png'),
+  'p-polo': require('../../assets/images/fit/woman/p-polo.png'),
+  'p-cardigan': require('../../assets/images/fit/woman/p-turtleneck.png'),
+  'p-tee-stripe': require('../../assets/images/fit/woman/p-polo.png'),
+  'p-shorts': require('../../assets/images/fit/woman/p-shorts.png'),
+  'p-cargo': require('../../assets/images/fit/woman/p-cargo.png'),
+  'p-sport': require('../../assets/images/fit/woman/p-sport.png'),
+  'p-chinos': require('../../assets/images/fit/woman/p-chinos.png'),
+  'p-swim': require('../../assets/images/fit/woman/p-swim.png'),
+  'p-joggers': require('../../assets/images/fit/woman/p-joggers.png'),
+  'p-denim-jkt': require('../../assets/images/fit/woman/p-denim-jkt.png'),
+  'p-leather': require('../../assets/images/fit/woman/p-leather.png'),
+  'p-bomber': require('../../assets/images/fit/woman/p-bomber.png'),
+  'p-blazer': require('../../assets/images/fit/woman/p-blazer.png'),
+  'p-coat': require('../../assets/images/fit/woman/p-leather.png'),
+  'p-sneakers': require('../../assets/images/fit/woman/p-sneakers.png'),
+  'p-sandals': require('../../assets/images/fit/woman/p-sneakers.png'),
+  'p-boots': require('../../assets/images/fit/woman/p-boots.png'),
+  'p-hat': require('../../assets/images/fit/woman/p-hat.png'),
+  'p-cap': require('../../assets/images/fit/woman/p-hat.png'),
   'p-underwear': require('../../assets/images/bases/turn/woman_0.png'),
   'p-socks': require('../../assets/images/bases/turn/woman_0.png'),
 };
@@ -168,6 +189,12 @@ export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
   'p-leather|p-jeans': require('../../assets/images/fit/man/combo-leather-jeans.png'),
   'p-bomber|p-jeans': require('../../assets/images/fit/man/combo-bomber-jeans.png'),
   'p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos.png'),
+  'p-polo|p-jeans': require('../../assets/images/fit/man/combo-turtleneck-jeans.png'),
+  'p-hoodie|p-chinos': require('../../assets/images/fit/man/combo-hoodie-jeans.png'),
+  'p-tshirt|p-shorts': require('../../assets/images/fit/man/combo-tshirt-jeans_0.png'),
+  'p-linen|p-jeans': require('../../assets/images/fit/man/combo-oxford-jeans.png'),
+  'p-blazer|p-jeans': require('../../assets/images/fit/man/combo-denim-jkt-jeans.png'),
+  'p-coat|p-jeans': require('../../assets/images/fit/man/combo-leather-jeans.png'),
 };
 
 /** קומבואים מצוירים — אישה בלבד */
@@ -176,6 +203,19 @@ export const FITTED_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
   'p-oxford|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
   'p-tshirt-white|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
   'p-linen|p-jeans': require('../../assets/images/fit/woman/combo-linen-jeans.png'),
+  'p-hoodie|p-jeans': require('../../assets/images/fit/woman/combo-hoodie-jeans.png'),
+  'p-hoodie-black|p-jeans': require('../../assets/images/fit/woman/combo-hoodie-jeans.png'),
+  'p-turtleneck|p-jeans': require('../../assets/images/fit/woman/combo-turtleneck-jeans.png'),
+  'p-polo|p-jeans': require('../../assets/images/fit/woman/combo-polo-jeans.png'),
+  'p-oxford|p-chinos': require('../../assets/images/fit/woman/combo-oxford-chinos.png'),
+  'p-tshirt|p-cargo': require('../../assets/images/fit/woman/combo-tshirt-cargo.png'),
+  'p-denim-jkt|p-jeans': require('../../assets/images/fit/woman/combo-denim-jkt-jeans.png'),
+  'p-leather|p-jeans': require('../../assets/images/fit/woman/combo-leather-jeans.png'),
+  'p-bomber|p-jeans': require('../../assets/images/fit/woman/combo-bomber-jeans.png'),
+  'p-hoodie|p-chinos': require('../../assets/images/fit/woman/combo-hoodie-chinos.png'),
+  'p-tshirt|p-shorts': require('../../assets/images/fit/woman/combo-tshirt-shorts.png'),
+  'p-blazer|p-jeans': require('../../assets/images/fit/woman/combo-denim-jkt-jeans.png'),
+  'p-coat|p-jeans': require('../../assets/images/fit/woman/combo-leather-jeans.png'),
 };
 
 /**
@@ -187,11 +227,17 @@ export const FITTED_TRIPLE_COMBOS: Record<string, ImageSourcePropType> = {
   'p-leather|p-tshirt|p-cargo': require('../../assets/images/fit/man/combo-tshirt-cargo-leather.png'),
   'p-denim-jkt|p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos-denim.png'),
   'p-blazer|p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos-denim.png'),
+  // מעילים בלי triple מצויר מדויק → combo top|bottom + open-front overlay (לא מחליפים בומבר בג׳ינס ג׳קט)
 };
 
 /** תלת־שכבתי — אישה */
 export const FITTED_TRIPLE_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
   'p-bomber|p-tshirt|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans-bomber.png'),
+  'p-leather|p-tshirt|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans-leather.png'),
+  'p-denim-jkt|p-tshirt|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans-denim.png'),
+  'p-denim-jkt|p-oxford|p-chinos': require('../../assets/images/fit/woman/combo-oxford-chinos-denim.png'),
+  'p-blazer|p-oxford|p-chinos': require('../../assets/images/fit/woman/combo-oxford-chinos-denim.png'),
+  'p-bomber|p-oxford|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans-bomber.png'),
 };
 
 /** קומבו טי+ג׳ינס עם פריימי 180° */
@@ -926,13 +972,12 @@ export function resolveOutfitLook(
     if (hero) return withFittedHero(hero, true, layers.top);
   }
 
-  // צד/גב: אם יש לוק מצויר לחזית — משאירים אותו (בגדים לא נעלמים).
-  // בלי לוק מצויר — בסיס מסתובב + cutouts.
+  // צד/גב: לא מחליפים ל־overlay על בסיס מסתובב (נראה כהעלמת בגדים).
+  // משאירים את אותו לוק חזית (קומבו / fitted / companions) לשני המינים.
   const yawFrame = nearestTurnYaw(yaw);
   if (yawFrame !== 0) {
     const turnTriple = tripleComboFor(outerId, topId, realBottom);
     if (turnTriple) {
-      // אין פריימי סיבוב ל־triple — עדיף להשאיר חזית מאשר למחוק בגדים
       return withFittedHero(turnTriple, false, layers.outer ?? layers.top);
     }
     const turnCombo =
@@ -941,20 +986,13 @@ export function resolveOutfitLook(
     if (turnCombo) {
       return withFittedHero(turnCombo, false, layers.top ?? layers.outer);
     }
-    const ownedFront =
-      (topId && fittedLookForId(topId, female)) ||
-      (realBottom && fittedLookForId(realBottom, female)) ||
-      (outerId && fittedLookForId(outerId, female)) ||
-      (dressId && fittedLookForId(dressId, female));
-    if (ownedFront) {
-      return resolveFittedHeroWithCompanions(
-        layers,
-        heightCm,
-        persona,
-        female,
-      );
-    }
-    return resolveOverlayOnlyStack(layers, heightCm, persona);
+    // תמיד חזית מצוירת / companions — גם כשאין turn frames
+    return resolveFittedHeroWithCompanions(
+      layers,
+      heightCm,
+      persona,
+      female,
+    );
   }
 
   // תלת־שכבתי מצויר — חולצה נראית מתחת למעיל
