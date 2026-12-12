@@ -118,9 +118,10 @@ const PERSONA_Y_BIAS: Record<AvatarPersona, Partial<Record<OutfitSlot, number>>>
   {
     man: {},
     woman: {
-      bottom: -0.01,
-      top: 0.005,
-      outer: 0.01,
+      bottom: -0.012,
+      top: 0.004,
+      outer: 0.008,
+      shoes: 0.01,
       hat: -0.008,
     },
     teenBoy: {

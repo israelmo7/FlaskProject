@@ -253,14 +253,21 @@ const manBlock = avatarAssetsSrc.slice(
 );
 const womanBlock = avatarAssetsSrc.slice(
   avatarAssetsSrc.indexOf('export const FITTED_LOOKS_WOMAN'),
-  avatarAssetsSrc.indexOf('export const FITTED_COMBOS'),
+  avatarAssetsSrc.indexOf('export const WOMAN_OWNED_FITTED_IDS'),
 );
 for (const id of CATALOG_IDS) {
+  if (id === 'p-dress') continue; // dress is woman-owned; man uses skirt alias / woman asset
   const inMan = manBlock.includes(`'${id}'`);
-  const inWoman = womanBlock.includes(`'${id}'`);
-  assert(inMan || inWoman, `Fitted Look key/placeholder for ${id}`);
-  assert(inWoman, `woman Fitted Look key/placeholder for ${id}`);
+  assert(inMan, `man Fitted Look key for ${id}`);
 }
+// אישה: רק נכסים בבעלותה (בלי placeholders של גבר) — השאר overlay על בסיס אישה
+for (const id of ['p-dress', 'p-tshirt', 'p-jeans', 'p-linen', 'p-suit', 'p-oxford']) {
+  assert(womanBlock.includes(`'${id}'`), `woman owned Fitted Look ${id}`);
+}
+assert(
+  !womanBlock.includes("fit/man/"),
+  'woman Fitted Looks must not reference man body PNGs',
+);
 
 const shirtA: OutfitPiece = {
   id: 'p-tshirt-M',
