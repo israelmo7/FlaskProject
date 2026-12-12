@@ -62,6 +62,7 @@ function layersKey(layers: OutfitLayers): string {
     layers.dress?.id,
     layers.shoes?.id,
     layers.hat?.id,
+    layers.glasses?.id,
   ].join('|');
 }
 
@@ -70,15 +71,21 @@ function hasOuterClothes(layers: OutfitLayers): boolean {
     ? catalogIdFromPieceId(layers.bottom.id)
     : null;
   const shoesId = layers.shoes ? catalogIdFromPieceId(layers.shoes.id) : null;
-  const realBottom = layers.bottom && bottomId !== 'p-underwear';
+  const topId = layers.top ? catalogIdFromPieceId(layers.top.id) : null;
+  const realBottom =
+    layers.bottom &&
+    bottomId !== 'p-underwear';
   const realShoes = layers.shoes && shoesId !== 'p-socks';
   return Boolean(
     layers.top ||
       layers.outer ||
       layers.dress ||
       layers.hat ||
+      layers.glasses ||
       realBottom ||
-      realShoes,
+      realShoes ||
+      topId === 'p-bra' ||
+      bottomId === 'p-boxers',
   );
 }
 

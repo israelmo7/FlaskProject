@@ -70,6 +70,7 @@ export const SIZE_OPTIONS_BY_CATEGORY: Record<GarmentCategory, string[]> = {
   Underwear: ['XS', 'S', 'M', 'L', 'XL'],
   Hats: ['S', 'M', 'L'],
   Socks: ['S', 'M', 'L'],
+  Accessories: ['One Size'],
 };
 
 export function isFemalePersona(persona: AvatarPersona): boolean {
@@ -152,12 +153,25 @@ export function categoryToSlot(category: GarmentCategory): OutfitSlot {
       return 'outer';
     case 'Hats':
       return 'hat';
+    case 'Accessories':
+      return 'glasses';
     case 'Dresses':
       return 'dress';
     case 'Shoes':
     case 'Socks':
       return 'shoes';
   }
+}
+
+/** סלוט לפי מזהה ארון — חזיה=top, משקפיים=glasses, וכו׳ */
+export function wardrobeItemSlot(item: {
+  id: string;
+  category: GarmentCategory;
+}): OutfitSlot {
+  if (item.id === 'p-bra') return 'top';
+  if (item.id === 'p-glasses') return 'glasses';
+  if (item.id === 'p-boxers') return 'bottom';
+  return categoryToSlot(item.category);
 }
 
 /**
@@ -167,18 +181,45 @@ export function categoryToSlot(category: GarmentCategory): OutfitSlot {
  */
 export function wearPiece(layers: OutfitLayers, piece: OutfitPiece): OutfitLayers {
   const next: OutfitLayers = { ...layers };
+  const keepAccessories = {
+    shoes: next.shoes,
+    hat: next.hat,
+    glasses: next.glasses,
+  };
 
-  // הלבשה תחתונה = חזרה לבסיס חשוף
+  // בוקסרים — תחתון גלוי (לא מאפסים נעליים/כובע/משקפיים)
+  if (piece.id.includes('p-boxers')) {
+    return {
+      bottom: { ...piece, slot: 'bottom' },
+      ...keepAccessories,
+    };
+  }
+
+  // חזיה — עליון גלוי; משאירים רק תחתון הלבשה (לא ג׳ינס מעל חזיה)
+  if (piece.id.includes('p-bra')) {
+    const bottom = next.bottom;
+    const keepBottom =
+      bottom &&
+      (bottom.category === 'Underwear' ||
+        bottom.id.includes('p-boxers') ||
+        bottom.id.includes('p-underwear'));
+    return {
+      top: { ...piece, slot: 'top' },
+      bottom: keepBottom ? bottom : undefined,
+      ...keepAccessories,
+    };
+  }
+
+  // הלבשה תחתונה בסיס = חזרה לבסיס חשוף
   if (piece.category === 'Underwear') {
     return {
       bottom: piece,
-      shoes: next.shoes,
-      hat: next.hat,
+      ...keepAccessories,
     };
   }
 
   if (piece.slot === 'dress') {
-    // שמלה מחליפה עליון+תחתון, לא נוגעת בנעליים/כובע/עליונית
+    // שמלה מחליפה עליון+תחתון, לא נוגעת בנעליים/כובע/עליונית/משקפיים
     const { top: _t, bottom: _b, ...rest } = next;
     return { ...rest, dress: piece };
   }
@@ -187,8 +228,7 @@ export function wearPiece(layers: OutfitLayers, piece: OutfitPiece): OutfitLayer
   if (piece.slot === 'outer' && piece.id.includes('p-suit')) {
     return {
       outer: piece,
-      shoes: next.shoes,
-      hat: next.hat,
+      ...keepAccessories,
     };
   }
 
@@ -216,6 +256,7 @@ export function outfitSummary(layers: OutfitLayers): string {
     layers.outer,
     layers.shoes,
     layers.hat,
+    layers.glasses,
   ]
     .filter(Boolean)
     .map((p) => `${p!.label} (${p!.size})`);
@@ -248,32 +289,55 @@ export type WardrobeItem = {
   subcategory: string;
 };
 
-/** ארון סטודיו — כל פריטי הקטלוג שניתן להלביש (מזהה = id קטלוג) */
+/** ארון סטודיו — כיסוי מלא לקטגוריות (גבר+אישה) */
 export const WARDROBE_ITEMS: WardrobeItem[] = [
+  // —— חולצות / גופיות ——
   { id: 'p-tshirt', label: 'טי שירט שחורה', category: 'Shirts', color: 'Black', subcategory: 'טי שירט' },
+  { id: 'p-tshirt-white', label: 'טי לבנה', category: 'Shirts', color: 'White', subcategory: 'טי שירט' },
+  { id: 'p-tshirt-navy', label: 'טי נייבי', category: 'Shirts', color: 'Navy', subcategory: 'טי שירט' },
+  { id: 'p-tee-stripe', label: 'טי פסים', category: 'Shirts', color: 'Navy', subcategory: 'טי שירט' },
+  { id: 'p-tank', label: 'גופיה', category: 'Shirts', color: 'White', subcategory: 'גופיה' },
   { id: 'p-hoodie', label: 'קפוצ׳ון', category: 'Shirts', color: 'Beige', subcategory: 'אוברסייז' },
+  { id: 'p-hoodie-black', label: 'קפוצ׳ון שחור', category: 'Shirts', color: 'Black', subcategory: 'אוברסייז' },
   { id: 'p-oxford', label: 'אוקספורד לבן', category: 'Shirts', color: 'White', subcategory: 'אוקספורד' },
   { id: 'p-turtleneck', label: 'גולף', category: 'Shirts', color: 'Navy', subcategory: 'גולף' },
   { id: 'p-polo', label: 'פולו זית', category: 'Shirts', color: 'Olive Green', subcategory: 'פולו' },
   { id: 'p-linen', label: 'פשתן', category: 'Shirts', color: 'Beige', subcategory: 'פשתן' },
+  { id: 'p-cardigan', label: 'קרדיגן', category: 'Shirts', color: 'Camel', subcategory: 'קרדיגן' },
+  // —— מכנסיים ——
   { id: 'p-jeans', label: 'ג׳ינס כחול', category: 'Pants', color: 'Blue', subcategory: 'ג׳ינס' },
+  { id: 'p-jeans-black', label: 'ג׳ינס שחור', category: 'Pants', color: 'Black', subcategory: 'ג׳ינס' },
+  { id: 'p-jeans-light', label: 'ג׳ינס בהיר', category: 'Pants', color: 'Light Wash', subcategory: 'ג׳ינס' },
   { id: 'p-shorts', label: 'ג׳ינס קצר', category: 'Pants', color: 'Light Wash', subcategory: 'ג׳ינס קצר' },
   { id: 'p-cargo', label: 'קרגו זית', category: 'Pants', color: 'Olive Green', subcategory: 'קרגו' },
   { id: 'p-sport', label: 'מכנס ספורט', category: 'Pants', color: 'Navy', subcategory: 'מכנס ספורט' },
+  { id: 'p-joggers', label: 'ג׳וגרס', category: 'Pants', color: 'Charcoal', subcategory: 'מכנס ספורט' },
   { id: 'p-chinos', label: 'צ׳ינו', category: 'Pants', color: 'Khaki', subcategory: 'צ׳ינו' },
   { id: 'p-swim', label: 'בגד ים', category: 'Pants', color: 'Navy', subcategory: 'בגד ים' },
+  { id: 'p-skirt', label: 'חצאית', category: 'Dresses', color: 'Black', subcategory: 'חצאית' },
+  // —— מעילים ——
   { id: 'p-denim-jkt', label: 'ג׳קט ג׳ינס', category: 'Outerwear', color: 'Light Wash', subcategory: 'ג׳קט ג׳ינס' },
   { id: 'p-leather', label: 'ז׳קט עור', category: 'Outerwear', color: 'Brown', subcategory: 'ז׳קט עור' },
   { id: 'p-bomber', label: 'בומבר שחור', category: 'Outerwear', color: 'Black', subcategory: 'בומבר' },
+  { id: 'p-blazer', label: 'בלייזר', category: 'Outerwear', color: 'Navy', subcategory: 'בלייזר' },
+  { id: 'p-coat', label: 'מעיל', category: 'Outerwear', color: 'Camel', subcategory: 'מעיל' },
+  { id: 'p-suit', label: 'חליפה', category: 'Outerwear', color: 'Navy', subcategory: 'חליפה' },
+  // —— שמלות ——
   { id: 'p-dress', label: 'שמלה חומה', category: 'Dresses', color: 'Brown', subcategory: 'שמלה' },
+  // —— נעליים ——
   { id: 'p-sneakers', label: 'סניקרס', category: 'Shoes', color: 'White', subcategory: 'סניקרס' },
   { id: 'p-boots', label: 'מגפונים', category: 'Shoes', color: 'Brown', subcategory: 'מגפיים' },
-  { id: 'p-hat', label: 'כובע', category: 'Hats', color: 'Black', subcategory: 'כובע' },
+  { id: 'p-heels', label: 'עקבים', category: 'Shoes', color: 'Beige', subcategory: 'עקבים' },
+  { id: 'p-flipflops', label: 'כפכפים', category: 'Shoes', color: 'Black', subcategory: 'כפכפים' },
+  { id: 'p-sandals', label: 'סנדלים', category: 'Shoes', color: 'Brown', subcategory: 'סנדלים' },
+  // —— הלבשה תחתונה ——
   { id: 'p-underwear', label: 'תחתון', category: 'Underwear', color: 'Charcoal', subcategory: 'הלבשה תחתונה' },
+  { id: 'p-boxers', label: 'בוקסרים', category: 'Underwear', color: 'Black', subcategory: 'בוקסר' },
+  { id: 'p-bra', label: 'חזיה', category: 'Underwear', color: 'Beige', subcategory: 'חזיה' },
   { id: 'p-socks', label: 'גרביים', category: 'Socks', color: 'White', subcategory: 'גרביים' },
-  { id: 'p-tshirt-white', label: 'טי לבנה', category: 'Shirts', color: 'White', subcategory: 'טי שירט' },
-  { id: 'p-jeans-black', label: 'ג׳ינס שחור', category: 'Pants', color: 'Black', subcategory: 'ג׳ינס' },
-  { id: 'p-hoodie-black', label: 'קפוצ׳ון שחור', category: 'Shirts', color: 'Black', subcategory: 'אוברסייז' },
-  { id: 'p-blazer', label: 'בלייזר', category: 'Outerwear', color: 'Navy', subcategory: 'בלייזר' },
-  { id: 'p-joggers', label: 'ג׳וגרס', category: 'Pants', color: 'Charcoal', subcategory: 'מכנס ספורט' },
+  // —— כובעים / אקססוריז ——
+  { id: 'p-hat', label: 'כובע', category: 'Hats', color: 'Black', subcategory: 'כובע' },
+  { id: 'p-cap', label: 'כובע מצחייה', category: 'Hats', color: 'Black', subcategory: 'מצחייה' },
+  { id: 'p-beanie', label: 'כובע גרב', category: 'Hats', color: 'Charcoal', subcategory: 'ביני' },
+  { id: 'p-glasses', label: 'משקפיים', category: 'Accessories', color: 'Black', subcategory: 'משקפיים' },
 ];

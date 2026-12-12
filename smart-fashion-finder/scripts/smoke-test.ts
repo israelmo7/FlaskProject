@@ -96,6 +96,7 @@ import {
   garmentFitOnBody,
   normalizeAdultPersona,
   parseHeightInput,
+  wardrobeItemSlot,
   wearPiece,
 } from '../src/constants/avatar';
 import { garmentHang, garmentFitTransform } from '../src/constants/garmentLayout';
@@ -241,6 +242,13 @@ const CATALOG_IDS = [
   'p-skirt',
   'p-cap',
   'p-sandals',
+  'p-tank',
+  'p-heels',
+  'p-flipflops',
+  'p-boxers',
+  'p-bra',
+  'p-beanie',
+  'p-glasses',
 ] as const;
 
 const avatarAssetsSrc = readFileSync(
@@ -286,6 +294,15 @@ assert(
     avatarAssetsSrc.includes("'woman|p-hoodie|p-jeans'") &&
     avatarAssetsSrc.includes("'woman|p-dress'"),
   'painted turn frames wired for main man+woman combos',
+);
+assert(
+  avatarAssetsSrc.includes("'man|p-bomber|p-tshirt|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-bomber|p-tshirt|p-jeans'") &&
+    avatarAssetsSrc.includes("'man|p-denim-jkt|p-tshirt|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-denim-jkt|p-tshirt|p-jeans'") &&
+    avatarAssetsSrc.includes("'man|p-leather|p-tshirt|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-leather|p-tshirt|p-jeans'"),
+  'painted turn frames wired for outerwear triples man+woman',
 );
 
 const shirtA: OutfitPiece = {
@@ -345,6 +362,35 @@ outfit = wearPiece(outfit, outer);
 assert(
   Boolean(outfit.top && outfit.bottom && outfit.outer),
   'A1 wearPiece: top+bottom+outer all stay',
+);
+
+assert(wardrobeItemSlot({ id: 'p-bra', category: 'Underwear' }) === 'top', 'bra → top slot');
+assert(wardrobeItemSlot({ id: 'p-glasses', category: 'Accessories' }) === 'glasses', 'glasses slot');
+assert(wardrobeItemSlot({ id: 'p-boxers', category: 'Underwear' }) === 'bottom', 'boxers → bottom');
+const glasses: OutfitPiece = {
+  id: 'p-glasses-One Size',
+  label: 'משקפיים',
+  category: 'Accessories',
+  subcategory: 'משקפיים',
+  color: 'Black',
+  size: 'One Size',
+  slot: 'glasses',
+};
+const withGlasses = wearPiece(outfit, glasses);
+assert(Boolean(withGlasses.glasses && withGlasses.outer), 'glasses stack with outerwear');
+const boxers: OutfitPiece = {
+  id: 'p-boxers-M',
+  label: 'בוקסרים',
+  category: 'Underwear',
+  subcategory: 'בוקסר',
+  color: 'Black',
+  size: 'M',
+  slot: 'bottom',
+};
+const boxersLook = wearPiece(withGlasses, boxers);
+assert(
+  boxersLook.bottom?.id === boxers.id && Boolean(boxersLook.glasses) && !boxersLook.top,
+  'boxers clear clothes but keep glasses',
 );
 
 // Presentation — Fitted Look / Combo קודם כדי שהמעיל ישב על הגוף

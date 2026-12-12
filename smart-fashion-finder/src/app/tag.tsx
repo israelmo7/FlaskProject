@@ -12,6 +12,7 @@ const CATEGORIES: { id: GarmentCategory; label: string }[] = [
   { id: 'Dresses', label: he.catDresses },
   { id: 'Underwear', label: he.catUnderwear },
   { id: 'Hats', label: he.catHats },
+  { id: 'Accessories', label: he.catAccessories },
   { id: 'Socks', label: he.catSocks },
   { id: 'Shoes', label: he.catShoes },
 ];
@@ -62,10 +63,14 @@ export default function TagScreen() {
         return 'Underwear';
       case 'Hats':
         return 'Cap';
+      case 'Accessories':
+        return 'Glasses';
       case 'Socks':
         return 'Socks';
       case 'Shoes':
         return 'Sneakers';
+      default:
+        return 'Item';
     }
   }, [category]);
 

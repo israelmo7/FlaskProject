@@ -20,6 +20,8 @@ type Props = {
 
 function isVisibleWorn(piece: OutfitPiece): boolean {
   const id = catalogIdFromPieceId(piece.id);
+  // בוקסרים/חזיה גלויים ברשימת הלבוש
+  if (id === 'p-boxers' || id === 'p-bra') return true;
   if (piece.category === 'Underwear' || id === 'p-underwear') return false;
   if (piece.category === 'Socks' || id === 'p-socks') return false;
   return true;
@@ -51,6 +53,7 @@ export function DressableFigure({
     layers.outer,
     layers.shoes,
     layers.hat,
+    layers.glasses,
   ]
     .filter(Boolean)
     .filter((p) => isVisibleWorn(p!)) as OutfitPiece[];
