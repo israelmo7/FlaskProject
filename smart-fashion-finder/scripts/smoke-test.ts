@@ -280,6 +280,13 @@ assert(
   ),
   'yaw≠0 keeps front fitted look (no vanish on rotate)',
 );
+assert(
+  avatarAssetsSrc.includes("'woman|p-tshirt|p-jeans'") &&
+    avatarAssetsSrc.includes("'man|p-oxford|p-chinos'") &&
+    avatarAssetsSrc.includes("'woman|p-hoodie|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-dress'"),
+  'painted turn frames wired for main man+woman combos',
+);
 
 const shirtA: OutfitPiece = {
   id: 'p-tshirt-M',

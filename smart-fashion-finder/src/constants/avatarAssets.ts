@@ -274,10 +274,35 @@ const FITTED_TURN_LOOKS: Record<
     90: require('../../assets/images/fit/turn/man_tshirt_jeans_90.png'),
     180: require('../../assets/images/fit/turn/man_tshirt_jeans_180.png'),
   },
+  'woman|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_tshirt_jeans_180.png'),
+  },
   'woman|p-linen|p-jeans': {
     0: require('../../assets/images/fit/turn/woman_linen_jeans_0.png'),
     90: require('../../assets/images/fit/turn/woman_linen_jeans_90.png'),
     180: require('../../assets/images/fit/turn/woman_linen_jeans_180.png'),
+  },
+  'man|p-hoodie|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_hoodie_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_hoodie_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_hoodie_jeans_180.png'),
+  },
+  'woman|p-hoodie|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_hoodie_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_hoodie_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_hoodie_jeans_180.png'),
+  },
+  'man|p-oxford|p-chinos': {
+    0: require('../../assets/images/fit/turn/man_oxford_chinos_0.png'),
+    90: require('../../assets/images/fit/turn/man_oxford_chinos_90.png'),
+    180: require('../../assets/images/fit/turn/man_oxford_chinos_180.png'),
+  },
+  'woman|p-dress': {
+    0: require('../../assets/images/fit/turn/woman_dress_0.png'),
+    90: require('../../assets/images/fit/turn/woman_dress_90.png'),
+    180: require('../../assets/images/fit/turn/woman_dress_180.png'),
   },
 };
 
@@ -289,13 +314,26 @@ function fittedTurnKey(
   const bottomId = pieceCatalogId(layers.bottom);
   const outerId = pieceCatalogId(layers.outer);
   const dressId = pieceCatalogId(layers.dress);
+  // שמלה עם פריימי סיבוב (אישה)
+  if (dressId === 'p-dress' || dressId === 'p-skirt') {
+    return `${persona}|p-dress`;
+  }
   if (dressId) return null;
   if (outerId === 'p-suit') return `${persona}|p-suit`;
+  // מעיל מעל שכבות — בלי turn frames ייעודיים (נשאר חזית / open-front)
   if (outerId) return null;
-  if (topId === 'p-tshirt' && bottomId === 'p-jeans') {
+  const top = CATALOG_ALIASES[topId ?? ''] ?? topId;
+  const bottom = CATALOG_ALIASES[bottomId ?? ''] ?? bottomId;
+  if (top === 'p-tshirt' && bottom === 'p-jeans') {
     return `${persona}|p-tshirt|p-jeans`;
   }
-  if (topId === 'p-linen' && bottomId === 'p-jeans') {
+  if (top === 'p-hoodie' && bottom === 'p-jeans') {
+    return `${persona}|p-hoodie|p-jeans`;
+  }
+  if (top === 'p-oxford' && bottom === 'p-chinos') {
+    return `${persona}|p-oxford|p-chinos`;
+  }
+  if (top === 'p-linen' && bottom === 'p-jeans') {
     return `${persona}|p-linen|p-jeans`;
   }
   return null;

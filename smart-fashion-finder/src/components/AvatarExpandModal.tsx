@@ -46,7 +46,8 @@ export function AvatarExpandModal({
   const stageW = Math.min(width - 32, 360);
   const stageH = Math.min(height * 0.62, stageW * 1.85);
 
-  const isBack = yaw > 90;
+  const viewHint =
+    yaw > 135 ? he.backViewHint : yaw >= 45 ? he.sideViewHint : he.frontViewHint;
 
   return (
     <Modal
@@ -73,7 +74,7 @@ export function AvatarExpandModal({
               {personaLabel}
             </Text>
             <Text className="font-body text-xs text-white/60">
-              {isBack ? he.backViewHint : he.frontViewHint}
+              {viewHint}
             </Text>
           </View>
         </View>
