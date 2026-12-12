@@ -109,13 +109,15 @@ const SLOT_NUDGE_BAKED: Record<OutfitSlot, Nudge> = {
  */
 /** cutouts על רשת Standard Fit 480×900 — נדנוד מינימלי בלבד */
 const SLOT_NUDGE_CUTOUT: Record<OutfitSlot, Nudge> = {
-  bottom: { scaleX: 1.01, scaleY: 1.02, translateX: 0, translateY: -0.01 },
-  top: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.008 },
+  // כיסוי מלא יותר על כתפיים / מותניים / רגליים
+  bottom: { scaleX: 1.02, scaleY: 1.03, translateX: 0, translateY: -0.012 },
+  top: { scaleX: 1.02, scaleY: 1.01, translateX: 0, translateY: 0.006 },
   outer: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0 },
-  dress: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.008 },
-  shoes: { scaleX: 0.9, scaleY: 0.9, translateX: 0, translateY: 0.01 },
-  hat: { scaleX: 0.95, scaleY: 0.95, translateX: 0, translateY: -0.012 },
-  glasses: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.008 },
+  dress: { scaleX: 1.01, scaleY: 1.01, translateX: 0, translateY: 0.006 },
+  // נעליים/כובע/משקפיים כבר ממוקמים על רשת 480×900
+  shoes: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.006 },
+  hat: { scaleX: 1, scaleY: 1, translateX: 0, translateY: -0.004 },
+  glasses: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.004 },
 };
 
 /** התאמות עדינות לפי persona (יחסי גוף שונים) */
@@ -127,8 +129,8 @@ const PERSONA_Y_BIAS: Record<AvatarPersona, Partial<Record<OutfitSlot, number>>>
       top: 0.004,
       outer: 0.008,
       shoes: 0.01,
-      hat: -0.008,
-      glasses: 0.016,
+      hat: 0.004,
+      glasses: 0.01,
     },
     teenBoy: {
       bottom: 0.01,

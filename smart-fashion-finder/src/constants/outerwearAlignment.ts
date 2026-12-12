@@ -33,12 +33,12 @@ const OUTERWEAR_BY_PERSONA: Record<
       translateY: 0,
       preferOpenFrontCutout: false,
     },
-    // Cutouts כבר מיושרים ל־480×900 (כתפיים ≈150px) — בלי הזזה נוספת
+    // מעט רחב יותר — כיסוי שרוולים/כתפיים מלא ב־cutout fallback
     cutout: {
-      scaleX: 1,
-      scaleY: 1,
+      scaleX: 1.04,
+      scaleY: 1.01,
       translateX: 0,
-      translateY: 0,
+      translateY: 0.008,
       preferOpenFrontCutout: true,
     },
   },
@@ -51,10 +51,10 @@ const OUTERWEAR_BY_PERSONA: Record<
       preferOpenFrontCutout: false,
     },
     cutout: {
-      scaleX: 1,
-      scaleY: 1,
+      scaleX: 1.05,
+      scaleY: 1.01,
       translateX: 0,
-      translateY: 0,
+      translateY: 0.01,
       preferOpenFrontCutout: true,
     },
   },

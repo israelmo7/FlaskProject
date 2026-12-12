@@ -11,7 +11,6 @@ import { isFemalePersona } from '@/constants/avatar';
 import {
   catalogIdFromPieceId,
   nearestTurnYaw,
-  personaHasPaintedTurn,
   resolveOutfitLook,
   turnBaseForPersona,
   type ResolvedOverlay,
@@ -106,7 +105,6 @@ export function GameFashionAvatar({
   vtonHeroUri = null,
 }: Props) {
   const female = isFemalePersona(profile.persona);
-  const paintedTurn = personaHasPaintedTurn(profile.persona);
   const controlled = typeof controlledYaw === 'number';
 
   const [internalYaw, setInternalYaw] = useState(0);
@@ -183,16 +181,28 @@ export function GameFashionAvatar({
 
   const facingBack = yaw > 90;
   const frame = nearestTurnYaw(yaw);
-  // בגב: אם יש רק cutouts על בסיס מסתובב — שיקוף אופקי כדי שהבגד לא יישאר "חזית על גב"
-  const mirrorOverlays =
-    facingBack && (resolved.overlayOnly || !paintedTurn);
-  const baseSrc = turnBaseForPersona(profile.persona, yaw);
-  const viewLabel = facingBack ? he.backViewHint : '';
-  const overlayFlip = mirrorOverlays ? -1 : 1;
 
   const useVton = Boolean(vtonHeroUri);
   const useFittedHero =
     useVton || Boolean(resolved.hero && !resolved.overlayOnly);
+
+  /**
+   * P0A: cutouts מצוירים לחזית על רשת 480×900.
+   * כשאין Fitted/turn hero — לא מסובבים את בסיס הגוף מתחת לבגד חזית
+   * (נראה כבגד שקוף/שבור על גב). משאירים חזית מלאה; פריימי סיבוב מצוירים
+   * מכסים את הלוקים המרכזיים.
+   */
+  const lockFrontOverlayStack =
+    clothed && resolved.overlayOnly && !useVton && !resolved.heroTracksYaw;
+  const baseYaw = lockFrontOverlayStack ? 0 : yaw;
+  const baseSrc = turnBaseForPersona(profile.persona, baseYaw);
+  const viewLabel =
+    facingBack && !lockFrontOverlayStack && resolved.heroTracksYaw
+      ? he.backViewHint
+      : facingBack && !resolved.heroTracksYaw
+        ? he.backViewHint
+        : '';
+
   const heroSource = useVton
     ? { uri: vtonHeroUri! }
     : resolved.hero
@@ -206,8 +216,8 @@ export function GameFashionAvatar({
           (a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0),
         )
       : [];
-  // מעל hero מצויר לא משקפים (הלוק חזית קבוע); על בסיס מסתובב — שיקוף בגב
-  const clothingFlip = useFittedHero ? 1 : overlayFlip;
+  // לא משקפים cutouts — הם חזית; Fitted/turn hero מטפל בסיבוב
+  const clothingFlip = 1;
 
   return (
     <View

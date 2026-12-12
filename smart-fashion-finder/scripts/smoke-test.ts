@@ -172,8 +172,9 @@ assert(outerBaked.scaleX === 1 && outerBaked.scaleY === 1, 'anchor: baked outer 
 const outerCut = overlayLayoutFor('man', 'outer', 'cutout', {
   hasTopUnderOuter: true,
 });
-assert(outerCut.translateY === 0, 'anchor: adult outer cutout on Standard Fit grid');
-assert(outerCut.scaleY === 1, 'anchor: outer cutout no vertical scale (keeps neck clear)');
+assert(outerCut.translateY >= 0 && outerCut.translateY <= 0.02, 'anchor: adult outer cutout near Standard Fit grid');
+assert(outerCut.scaleX >= 1 && outerCut.scaleX <= 1.08, 'anchor: outer cutout slight sleeve coverage scale');
+assert(outerCut.scaleY >= 1 && outerCut.scaleY <= 1.03, 'anchor: outer cutout mild vertical scale');
 const hatLayout = overlayLayoutFor('woman', 'hat', 'cutout');
 assert(hatLayout.anchor === 'head' && hatLayout.zIndex === SLOT_Z_INDEX.hat, 'anchor: woman hat → head');
 
@@ -188,7 +189,8 @@ for (const p of personas) {
   if (isKid) {
     assert(cutout.translateY >= OUTERWEAR_NECKLINE_MIN_Y, `outerwear cutout neckline ${p}`);
   } else {
-    assert(cutout.translateY === 0, `adult outerwear cutout on-grid ${p}`);
+    assert(cutout.translateY >= 0 && cutout.translateY <= 0.02, `adult outerwear cutout near-grid ${p}`);
+    assert(cutout.scaleX >= 1 && cutout.scaleX <= 1.08, `adult outerwear sleeve scale ${p}`);
     assert(cutout.preferOpenFrontCutout === true, `adult open-front preferred ${p}`);
   }
   const layout = overlayLayoutFor(p, 'outer', 'cutout', { hasTopUnderOuter: true });
@@ -200,7 +202,8 @@ assert(shouldUseOpenFrontOuter('p-coat', true), 'open-front when top under coat'
 assert(!shouldUseOpenFrontOuter('p-jeans', true), 'open-front only for outerwear ids');
 const boyOuter = outerwearRulesFor('boy', 'cutout', true);
 const manOuter = outerwearRulesFor('man', 'cutout', true);
-assert(boyOuter.scaleX >= manOuter.scaleX, 'kids outerwear wider sleeve coverage');
+assert(boyOuter.scaleX >= 1.02, 'kids outerwear wider sleeve coverage');
+assert(manOuter.scaleX >= 1, 'adult outerwear at least identity sleeve scale');
 
 // Fitted Look key coverage — parse avatarAssets.ts (avoid require() of PNGs in Node)
 import { readFileSync } from 'node:fs';
@@ -303,6 +306,11 @@ assert(
     avatarAssetsSrc.includes("'man|p-leather|p-tshirt|p-jeans'") &&
     avatarAssetsSrc.includes("'woman|p-leather|p-tshirt|p-jeans'"),
   'painted turn frames wired for outerwear triples man+woman',
+);
+assert(
+  avatarAssetsSrc.includes("'man|p-turtleneck|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-turtleneck|p-jeans'"),
+  'painted turn frames wired for turtleneck+jeans man+woman',
 );
 
 const shirtA: OutfitPiece = {

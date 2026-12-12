@@ -310,6 +310,16 @@ const FITTED_TURN_LOOKS: Record<
     90: require('../../assets/images/fit/turn/woman_hoodie_jeans_90.png'),
     180: require('../../assets/images/fit/turn/woman_hoodie_jeans_180.png'),
   },
+  'man|p-turtleneck|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_turtleneck_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_turtleneck_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_turtleneck_jeans_180.png'),
+  },
+  'woman|p-turtleneck|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_turtleneck_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_turtleneck_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_turtleneck_jeans_180.png'),
+  },
   'man|p-oxford|p-chinos': {
     0: require('../../assets/images/fit/turn/man_oxford_chinos_0.png'),
     90: require('../../assets/images/fit/turn/man_oxford_chinos_90.png'),
@@ -388,11 +398,18 @@ function fittedTurnKey(
   if (top === 'p-hoodie' && bottom === 'p-jeans') {
     return `${persona}|p-hoodie|p-jeans`;
   }
+  if ((top === 'p-turtleneck' || top === 'p-cardigan') && bottom === 'p-jeans') {
+    return `${persona}|p-turtleneck|p-jeans`;
+  }
   if (top === 'p-oxford' && bottom === 'p-chinos') {
     return `${persona}|p-oxford|p-chinos`;
   }
   if (top === 'p-linen' && bottom === 'p-jeans') {
     return `${persona}|p-linen|p-jeans`;
+  }
+  // פולו/פסים — קרוב לגולף לסיבוב
+  if ((top === 'p-polo' || top === 'p-tee-stripe') && bottom === 'p-jeans') {
+    return `${persona}|p-turtleneck|p-jeans`;
   }
   return null;
 }
@@ -894,9 +911,7 @@ function resolveFittedHeroWithCompanions(
       preferCleanCutout: true,
     });
   }
-  if (!isSocksPiece(layers.shoes)) {
-    pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], stackOpts);
-  }
+  // Fitted hero מלא כבר כולל רגליים — נעליים רק ב־overlay-only
   pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, stackOpts);
   pushOverlayLayer(extras, layers.glasses, heightCm, persona, undefined, stackOpts);
 
@@ -925,12 +940,8 @@ export function resolveOutfitLook(
   const turnHero = fittedTurnLook(persona, layers, yaw);
   if (turnHero) {
     const extras: ResolvedOverlay[] = [];
-    // P0A: נעליים + כובע + משקפיים מעל לוק הסיבוב (הלוק עצמו לרוב יחף)
-    if (!isSocksPiece(layers.shoes)) {
-      pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
-        preferCleanCutout: true,
-      });
-    }
+    // P0A: לוק סיבוב מצויר כבר כולל רגליים/נעליים — לא מדביקים cutout נעליים (כפילות)
+    // כובע + משקפיים כן מעל הלוק
     pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
       preferCleanCutout: true,
     });
@@ -977,7 +988,11 @@ export function resolveOutfitLook(
     };
   }
 
-  /** Fitted Look — כובע + נעליים כשכבות; אם אין hero → overlay stack בטוח */
+  /**
+   * Fitted / Combo hero מלא — כבר כולל רגליים.
+   * ברירת מחדל: בלי cutout נעליים (מונע כפילות סניקרס+עקבים).
+   * כובע/משקפיים נשארים כשכבות.
+   */
   const withFittedHero = (
     hero: ImageSourcePropType | null,
     heroTracksYaw: boolean,
@@ -998,9 +1013,8 @@ export function resolveOutfitLook(
       // Fallback — לא קורסים; בסיס persona + שכבות cutout 1:1
       return resolveOverlayOnlyStack(layers, heightCm, persona);
     }
-    // P0A: נעליים + כובע נשארים גם מעל Fitted Look / Combo
-    // (בלוקים תלת־שכבתיים הנעליים כבר מצוירות — מדלגים כדי לא לכפול)
-    if (!opts?.skipShoes && !isSocksPiece(layers.shoes)) {
+    const skipShoes = opts?.skipShoes !== false; // default true
+    if (!skipShoes && !isSocksPiece(layers.shoes)) {
       pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
         preferCleanCutout: true,
       });
@@ -1146,11 +1160,7 @@ export function resolveOutfitLook(
           hasTopUnderOuter: true,
           preferCleanCutout: true,
         });
-        if (!isSocksPiece(layers.shoes)) {
-          pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
-            preferCleanCutout: true,
-          });
-        }
+        // קומבו מצויר כולל רגליים — בלי cutout נעליים
         pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
           preferCleanCutout: true,
         });
