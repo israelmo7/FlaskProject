@@ -116,7 +116,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:tshirt',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-mango-tshirt-white',
@@ -129,7 +129,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:tshirt',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-mango-tshirt-olive',
@@ -142,7 +142,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:tshirt',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-castro-hoodie-navy',
@@ -324,7 +324,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'H&M',
     brandId: 'hm',
     familyId: 'hm:oxford',
-    ...storeFields('store-hm-technion'),
+    ...storeFields('store-terminal-x'),
   },
   {
     id: 'p-hm-oxford-navy',
@@ -337,7 +337,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'H&M',
     brandId: 'hm',
     familyId: 'hm:oxford',
-    ...storeFields('store-hm-technion'),
+    ...storeFields('store-terminal-x'),
   },
   {
     id: 'p-hm-oxford-beige',
@@ -350,7 +350,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'H&M',
     brandId: 'hm',
     familyId: 'hm:oxford',
-    ...storeFields('store-hm-technion'),
+    ...storeFields('store-terminal-x'),
   },
   {
     id: 'p-golf-turtleneck-black',
@@ -467,7 +467,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'H&M',
     brandId: 'hm',
     familyId: 'hm:linen',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-hm-linen-navy',
@@ -480,7 +480,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'H&M',
     brandId: 'hm',
     familyId: 'hm:linen',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-hm-linen-black',
@@ -493,7 +493,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'H&M',
     brandId: 'hm',
     familyId: 'hm:linen',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-renuar-stripe-black',
@@ -545,7 +545,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:cardigan',
-    ...storeFields('store-hm-technion'),
+    ...storeFields('store-terminal-x'),
   },
   {
     id: 'p-mango-cardigan-navy',
@@ -558,7 +558,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:cardigan',
-    ...storeFields('store-hm-technion'),
+    ...storeFields('store-terminal-x'),
   },
   {
     id: 'p-mango-cardigan-white',
@@ -571,7 +571,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:cardigan',
-    ...storeFields('store-hm-technion'),
+    ...storeFields('store-terminal-x'),
   },
   {
     id: 'p-zara-jeans-light',
@@ -1026,7 +1026,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:coat',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-mango-coat-beige',
@@ -1039,7 +1039,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:coat',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-mango-coat-brown',
@@ -1052,7 +1052,7 @@ export const COLORWAY_PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:coat',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-victoria-dress-navy',

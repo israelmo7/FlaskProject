@@ -415,7 +415,7 @@ export const PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:tshirt',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-hoodie-black',
@@ -545,7 +545,7 @@ export const PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:cardigan',
-    ...storeFields('store-hm-technion'),
+    ...storeFields('store-terminal-x'),
   },
   {
     id: 'p-jeans-black',
@@ -636,7 +636,7 @@ export const PRODUCTS: ProductCard[] = [
     brand: 'Mango',
     brandId: 'mango',
     familyId: 'mango:coat',
-    ...storeFields('store-hm-lev'),
+    ...storeFields('store-fox-city'),
   },
   {
     id: 'p-skirt',
