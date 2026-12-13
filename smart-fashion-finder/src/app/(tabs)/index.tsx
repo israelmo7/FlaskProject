@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -80,6 +80,8 @@ export default function HomeScreen() {
   const [vtonHeroUri, setVtonHeroUri] = useState<string | null>(null);
   const [vtonLoading, setVtonLoading] = useState(false);
   const [vtonStatus, setVtonStatus] = useState<string | null>(null);
+  const homeScrollRef = useRef<ScrollView | null>(null);
+  const catalogYRef = useRef(0);
 
   useEffect(() => {
     const id = typeof params.openProductId === 'string' ? params.openProductId : undefined;
@@ -340,9 +342,25 @@ export default function HomeScreen() {
         onVtonTryOn={(p, s) => void onVtonTryOn(p, s)}
         vtonLoading={vtonLoading}
         preferredSize={preferredSize || 'M'}
+        onFindStock={(product, size) => {
+          setDetailProduct(null);
+          updatePreferredSize(size);
+          router.push({
+            pathname: '/stores',
+            params: {
+              category: product.category,
+              color: product.color,
+              subcategory: product.subcategory,
+              size,
+              preferredSize: size,
+              label: product.title,
+            },
+          });
+        }}
       />
 
       <ScrollView
+        ref={homeScrollRef}
         className="flex-1"
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -370,13 +388,22 @@ export default function HomeScreen() {
             setVtonStatus(null);
           }}
           onDressCta={() => {
-            // מיקוד לקטלוג — פתיחת מגירת קטגוריות
+            // מיקוד לקטלוג — גלילה לרשת + פתיחת קטגוריות
+            homeScrollRef.current?.scrollTo({
+              y: Math.max(0, catalogYRef.current - 12),
+              animated: true,
+            });
             setMenuOpen(true);
           }}
           vtonHeroUri={vtonHeroUri}
           vtonStatus={vtonStatus}
         />
 
+        <View
+          onLayout={(e) => {
+            catalogYRef.current = e.nativeEvent.layout.y;
+          }}
+        >
         <BrandCircles
           selectedId={selectedBrand}
           onSelect={(id) =>
@@ -407,6 +434,7 @@ export default function HomeScreen() {
           query={committedQuery}
           brandId={selectedBrand}
         />
+        </View>
       </ScrollView>
 
       <Pressable

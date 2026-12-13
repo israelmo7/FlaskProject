@@ -91,7 +91,7 @@ export function ProductDetailSheet({
     const initial = pickInitialSize(product.category, preferredSize);
     // אם המידה הראשונית אזלה — עבור למידה זמינה
     const summary = productStockSummary(product.id, product);
-    if (isSizeSelectable(product.id, initial)) {
+    if (isSizeSelectable(product.id, initial, product)) {
       setSelectedSize(initial);
     } else {
       const firstIn = summary.sizes.find((s) => s.qty > 0)?.size;
@@ -188,9 +188,13 @@ export function ProductDetailSheet({
               <StockBadge
                 status={selectedAvail?.status ?? stock.status}
                 extra={
-                  stock.storesWithStock > 0
+                  selectedAvail && selectedAvail.qty > 0 && stock.storesWithStock > 0
                     ? he.stockAtStores.replace('{n}', String(stock.storesWithStock))
-                    : undefined
+                    : selectedAvail && selectedAvail.qty <= 0
+                      ? undefined
+                      : stock.storesWithStock > 0
+                        ? he.stockAtStores.replace('{n}', String(stock.storesWithStock))
+                        : undefined
                 }
               />
             </View>
@@ -202,18 +206,42 @@ export function ProductDetailSheet({
               {stock.sizes.map((row) => {
                 const active = selectedSize === row.size;
                 const soldOut = row.qty <= 0;
+                const chipBg = soldOut
+                  ? '#EDE8E0'
+                  : active
+                    ? '#1F6B63'
+                    : row.status === 'low_stock'
+                      ? '#F8E6C8'
+                      : row.status === 'in_stock'
+                        ? '#D8F0E4'
+                        : '#F3F0EB';
+                const chipFg = soldOut
+                  ? '#8A847C'
+                  : active
+                    ? '#FFFFFF'
+                    : row.status === 'low_stock'
+                      ? '#8A5A12'
+                      : row.status === 'in_stock'
+                        ? '#1B6B45'
+                        : '#1A1A1A';
                 return (
                   <Pressable
                     key={row.size}
                     disabled={soldOut}
                     onPress={() => setSelectedSize(row.size)}
-                    className={`mb-2 ml-2 min-w-[52px] items-center rounded-md px-3 py-2 ${
-                      soldOut
-                        ? 'bg-[#EDE8E0] opacity-55'
-                        : active
-                          ? 'bg-teal'
-                          : 'bg-[#F3F0EB]'
-                    }`}
+                    style={{
+                      marginBottom: 8,
+                      marginLeft: 8,
+                      minWidth: 52,
+                      alignItems: 'center',
+                      borderRadius: 8,
+                      paddingHorizontal: 12,
+                      paddingVertical: 8,
+                      backgroundColor: chipBg,
+                      opacity: soldOut ? 0.55 : 1,
+                      borderWidth: active ? 0 : 1,
+                      borderColor: 'rgba(40,30,20,0.08)',
+                    }}
                     accessibilityState={{ disabled: soldOut, selected: active }}
                     accessibilityLabel={`${row.size} · ${
                       soldOut
@@ -224,20 +252,22 @@ export function ProductDetailSheet({
                     }`}
                   >
                     <Text
-                      className={`font-bodyBold text-sm ${
-                        soldOut
-                          ? 'text-ink-muted line-through'
-                          : active
-                            ? 'text-white'
-                            : 'text-ink'
-                      }`}
+                      style={{
+                        fontFamily: 'DMSans_700Bold',
+                        fontSize: 14,
+                        color: chipFg,
+                        textDecorationLine: soldOut ? 'line-through' : 'none',
+                      }}
                     >
                       {row.size}
                     </Text>
                     <Text
-                      className={`mt-0.5 font-body text-[9px] ${
-                        active && !soldOut ? 'text-white/90' : 'text-ink-muted'
-                      }`}
+                      style={{
+                        marginTop: 2,
+                        fontFamily: 'DMSans_400Regular',
+                        fontSize: 9,
+                        color: active && !soldOut ? 'rgba(255,255,255,0.9)' : chipFg,
+                      }}
                     >
                       {soldOut
                         ? he.outOfStock

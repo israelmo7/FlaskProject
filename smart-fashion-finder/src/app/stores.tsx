@@ -45,18 +45,18 @@ export default function StoresScreen() {
   }>();
   const { coords, label, permissionDenied } = useUserLocation();
 
-  let analysis: GarmentAnalysis | null = null;
-  try {
-    analysis = params.payload ? (JSON.parse(params.payload) as GarmentAnalysis) : null;
-  } catch {
-    analysis = null;
-  }
-
-  // פריט מקטלוג / צ׳אט: בונים ניתוח מינימלי מפרמטרים שטוחים
-  if (!analysis && params.category) {
+  const analysis = useMemo((): GarmentAnalysis | null => {
+    if (params.payload) {
+      try {
+        return JSON.parse(params.payload) as GarmentAnalysis;
+      } catch {
+        /* fall through */
+      }
+    }
+    if (!params.category) return null;
     const size = params.size || params.preferredSize || 'M';
-    analysis = {
-      id: `direct-${Date.now()}`,
+    return {
+      id: `direct-${params.category}-${params.color ?? 'any'}-${params.subcategory ?? 'any'}-${size}`,
       category: params.category as GarmentAnalysis['category'],
       subcategory: params.subcategory || params.label || params.category,
       color: params.color || 'Black',
@@ -70,7 +70,16 @@ export default function StoresScreen() {
       source: 'avatar',
       size,
     };
-  }
+  }, [
+    params.payload,
+    params.category,
+    params.color,
+    params.subcategory,
+    params.label,
+    params.size,
+    params.preferredSize,
+    params.gender,
+  ]);
 
   const preferredSize =
     params.preferredSize ?? params.size ?? analysis?.size ?? 'All';

@@ -20,11 +20,31 @@ function colorTokens(color: string): string[] {
     .filter((t) => t.length > 2);
 }
 
+/** קירוב צבעים בין קטלוג למלאי (Blue↔Indigo וכו׳) */
+const COLOR_ALIASES: Record<string, string[]> = {
+  blue: ['blue', 'indigo', 'denim'],
+  indigo: ['indigo', 'blue', 'denim'],
+  black: ['black', 'charcoal'],
+  charcoal: ['charcoal', 'black', 'grey', 'gray'],
+  beige: ['beige', 'cream', 'khaki'],
+  cream: ['cream', 'beige'],
+  white: ['white', 'cream'],
+  brown: ['brown', 'camel', 'cognac'],
+  camel: ['camel', 'brown', 'beige'],
+};
+
 function colorsOverlap(a: string, b: string): boolean {
   const ta = colorTokens(a);
   const tb = colorTokens(b);
   if (!ta.length || !tb.length) return false;
-  return ta.some((t) => tb.some((u) => t.includes(u) || u.includes(t)));
+  if (ta.some((t) => tb.some((u) => t.includes(u) || u.includes(t)))) return true;
+  for (const t of ta) {
+    const aliases = COLOR_ALIASES[t] ?? [t];
+    if (tb.some((u) => aliases.some((al) => u.includes(al) || al.includes(u)))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function matchesAnalysis(

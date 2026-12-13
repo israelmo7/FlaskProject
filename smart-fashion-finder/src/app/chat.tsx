@@ -14,7 +14,9 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StockBadge } from '@/components/StockBadge';
+import { SIZE_OPTIONS_BY_CATEGORY } from '@/constants/avatar';
 import type { ProductCard } from '@/data/catalog';
+import { useSavedProfile } from '@/hooks/useSavedProfile';
 import { he } from '@/i18n/he';
 import {
   createWelcomeMessage,
@@ -27,6 +29,7 @@ import { formatPriceILS } from '@/utils/stock';
 
 export default function ChatScreen() {
   const insets = useSafeAreaInsets();
+  const { preferredSize } = useSavedProfile();
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([createWelcomeMessage()]);
   const [intent, setIntent] = useState<ChatIntent>({ keywords: [] });
@@ -37,6 +40,14 @@ export default function ChatScreen() {
     requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
   };
 
+  const sizeForProduct = (p: ProductCard) => {
+    const opts = SIZE_OPTIONS_BY_CATEGORY[p.category] ?? ['S', 'M', 'L'];
+    const pref = preferredSize || 'M';
+    if (opts.includes(pref)) return pref;
+    if (opts.includes('M')) return 'M';
+    return opts[Math.floor(opts.length / 2)] ?? 'M';
+  };
+
   const openStoresForProduct = (p: ProductCard) => {
     router.push({
       pathname: '/stores',
@@ -44,7 +55,8 @@ export default function ChatScreen() {
         category: p.category,
         color: p.color,
         subcategory: p.subcategory,
-        size: 'M',
+        size: sizeForProduct(p),
+        preferredSize: sizeForProduct(p),
         label: p.title,
       },
     });
@@ -113,7 +125,7 @@ export default function ChatScreen() {
 
   const onProductPress = (product: ProductCard) => {
     router.push({
-      pathname: '/(tabs)',
+      pathname: '/',
       params: { openProductId: product.id },
     });
   };

@@ -112,6 +112,7 @@ export const he = {
   captureTitle: 'צילום או גלריה',
   brandsTitle: 'מותגים',
   noProductsInCategory: 'אין מוצרים בקטגוריה הזו כרגע — נסו קטגוריה אחרת מהתפריט',
+  noProductsInBrand: 'אין מוצרים למותג הזה בקטלוג כרגע — נסו מותג אחר',
   homeBrandHint: 'StyleNear',
 
   filters: {
@@ -219,7 +220,7 @@ export const he = {
   bodyType: 'מבנה גוף',
   slim: 'רזה',
   regular: 'ממוצע',
-  athletic: 'מלא',
+  athletic: 'אתלטי',
   plus: 'פלוס סייז',
   buildSlim: 'רזה',
   buildAverage: 'ממוצע',

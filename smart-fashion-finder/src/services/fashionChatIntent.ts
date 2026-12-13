@@ -12,21 +12,22 @@ export type ChatIntent = {
 };
 
 const COLOR_MAP: { keys: string[]; color: string }[] = [
-  { keys: ['שחור', 'שחורה', 'black'], color: 'Black' },
-  { keys: ['לבן', 'לבנה', 'white'], color: 'White' },
+  { keys: ['שחור', 'שחורה', 'שחורים', 'שחורות', 'black'], color: 'Black' },
+  { keys: ['לבן', 'לבנה', 'לבנים', 'לבנות', 'white'], color: 'White' },
   { keys: ['כחול כהה', 'נייבי', 'navy'], color: 'Navy' },
-  { keys: ['כחול', 'כחולה', 'blue'], color: 'Blue' },
+  { keys: ['כחול', 'כחולה', 'כחולים', 'כחולות', 'blue'], color: 'Blue' },
   { keys: ['בז׳', 'בז', 'beige', 'קרם'], color: 'Beige' },
-  { keys: ['חום', 'חומה', 'brown'], color: 'Brown' },
+  { keys: ['חום', 'חומה', 'חומים', 'חומות', 'brown'], color: 'Brown' },
   { keys: ['זית', 'olive'], color: 'Olive Green' },
-  { keys: ['ירוק', 'ירוקה', 'green'], color: 'Olive Green' },
+  { keys: ['ירוק', 'ירוקה', 'ירוקים', 'ירוקות', 'green'], color: 'Olive Green' },
   { keys: ['חאקי', 'khaki'], color: 'Khaki' },
-  { keys: ['אפור', 'אפורה', 'grey', 'gray', 'פחם', 'charcoal'], color: 'Charcoal' },
+  { keys: ['אפור', 'אפורה', 'אפורים', 'אפורות', 'grey', 'gray', 'פחם', 'charcoal'], color: 'Charcoal' },
 ];
 
 const CATEGORY_MAP: { keys: string[]; category: GarmentCategory }[] = [
   {
     keys: [
+      'חולצות',
       'חולצה',
       'טי שירט',
       'טישירט',
@@ -45,6 +46,7 @@ const CATEGORY_MAP: { keys: string[]; category: GarmentCategory }[] = [
   },
   {
     keys: [
+      'מכנסיים',
       'מכנס',
       'ג׳ינס',
       "ג'ינס",
@@ -73,19 +75,20 @@ const CATEGORY_MAP: { keys: string[]; category: GarmentCategory }[] = [
       'עור',
       'בומבר',
       'bomber',
+      'מעילים',
       'מעיל',
       'coat',
     ],
     category: 'Outerwear',
   },
-  { keys: ['שמלה', 'dress'], category: 'Dresses' },
+  { keys: ['שמלות', 'שמלה', 'dress'], category: 'Dresses' },
   {
-    keys: ['נעל', 'סניקרס', 'shoes', 'sneaker', 'מגף', 'מגפי', 'boots'],
+    keys: ['נעליים', 'נעל', 'סניקרס', 'shoes', 'sneaker', 'מגף', 'מגפי', 'boots'],
     category: 'Shoes',
   },
-  { keys: ['כובע', 'hat'], category: 'Hats' },
+  { keys: ['כובעים', 'כובע', 'hat'], category: 'Hats' },
   { keys: ['תחתון', 'בוקסר', 'underwear'], category: 'Underwear' },
-  { keys: ['גרב', 'socks'], category: 'Socks' },
+  { keys: ['גרביים', 'גרב', 'socks'], category: 'Socks' },
 ];
 
 const SUB_HINTS: { keys: string[]; hint: string }[] = [
@@ -101,6 +104,7 @@ const SUB_HINTS: { keys: string[]; hint: string }[] = [
   { keys: ['ספורט', 'sport', 'jogger'], hint: 'מכנס ספורט' },
   { keys: ['קצר'], hint: 'קצר' },
   { keys: ['בומבר', 'bomber'], hint: 'בומבר' },
+  { keys: ['מעיל', 'coat'], hint: 'מעיל' },
   { keys: ['עור', 'leather'], hint: 'עור' },
   { keys: ['ג׳ינס', "ג'ינס", 'denim', 'jeans'], hint: 'ג׳ינס' },
   { keys: ['סניקרס', 'sneaker'], hint: 'סניקרס' },
@@ -206,7 +210,8 @@ export function extractIntent(text: string, prev?: ChatIntent): ChatIntent {
     if (n >= 40 && n <= 2000) intent.maxPrice = n;
   }
 
-  if (/חורף|גשם|קר|winter/.test(t)) {
+  // בלי /קר/ גולמי — תופס «סניקרס» בטעות
+  if (/חורף|גשם|winter|קריר|קר מדי/.test(t)) {
     intent.occasion = 'winter';
     if (!intent.category) intent.category = 'Outerwear';
   }

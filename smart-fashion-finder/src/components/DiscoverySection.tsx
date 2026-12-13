@@ -126,7 +126,7 @@ export function ProductGrid({
       >
         {items.length === 0 ? (
           <Text className="px-2 font-body text-sm text-ink-muted">
-            {he.noProductsInCategory}
+            {brandId ? he.noProductsInBrand : he.noProductsInCategory}
           </Text>
         ) : (
           items.map((product) => {

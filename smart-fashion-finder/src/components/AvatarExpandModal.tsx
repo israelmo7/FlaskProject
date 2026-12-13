@@ -20,6 +20,8 @@ type Props = {
   profile: AvatarProfile;
   layers: OutfitLayers;
   vtonHeroUri?: string | null;
+  /** זווית פתיחה — כפתור «סיבוב» פותח ב־180° */
+  initialYaw?: number;
 };
 
 /**
@@ -31,14 +33,15 @@ export function AvatarExpandModal({
   profile,
   layers,
   vtonHeroUri = null,
+  initialYaw = 0,
 }: Props) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const [yaw, setYaw] = useState(0);
+  const [yaw, setYaw] = useState(initialYaw);
 
   useEffect(() => {
-    if (visible) setYaw(0);
-  }, [visible, profile.persona]);
+    if (visible) setYaw(initialYaw);
+  }, [visible, profile.persona, initialYaw]);
 
   const personaLabel =
     PERSONA_OPTIONS.find((p) => p.id === profile.persona)?.label ?? '';

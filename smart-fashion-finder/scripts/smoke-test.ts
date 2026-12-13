@@ -685,6 +685,8 @@ assert(
 const coatIntent = extractIntent('מעיל חורף שחור');
 assert(coatIntent.category === 'Outerwear', 'chat: מעיל → Outerwear');
 assert(coatIntent.color === 'Black', 'chat: מעיל → Black');
+assert(coatIntent.subcategoryHint === 'מעיל', 'chat: מעיל → subcategory hint');
+assert(coatIntent.occasion === 'winter', 'chat: חורף → winter');
 
 const blackShirtIntent = extractIntent('חולצה שחורה עד 150');
 assert(blackShirtIntent.category === 'Shirts', 'chat intent category Shirts');
@@ -812,6 +814,17 @@ const blueJeans = inventory.filter(
   (i) => i.category === 'Pants' && /blue/i.test(i.color),
 );
 assert(blueJeans.length >= 1, `blue jeans inventory rows, got ${blueJeans.length}`);
+
+// Intent polish — plurals, sneakers≠winter, white shoes
+const whiteShoes = extractIntent('נעליים לבנות');
+assert(whiteShoes.category === 'Shoes', 'נעליים לבנות → Shoes');
+assert(whiteShoes.color === 'White', 'נעליים לבנות → White');
+const sneakersIntent = extractIntent('סניקרס');
+assert(sneakersIntent.occasion !== 'winter', 'סניקרס is not winter (no /קר/ false positive)');
+assert(sneakersIntent.category === 'Shoes', 'סניקרס → Shoes');
+const dressesPlural = extractIntent('שמלות שחורות');
+assert(dressesPlural.category === 'Dresses', 'שמלות → Dresses');
+assert(dressesPlural.color === 'Black', 'שחורות → Black');
 
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed`);
