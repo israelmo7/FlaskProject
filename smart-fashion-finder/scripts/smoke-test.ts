@@ -321,8 +321,23 @@ assert(
     avatarAssetsSrc.includes("'man|p-linen|p-jeans'") &&
     avatarAssetsSrc.includes("'woman|p-linen|p-jeans'") &&
     avatarAssetsSrc.includes("'man|p-blazer|p-oxford|p-jeans'") &&
-    avatarAssetsSrc.includes("'woman|p-blazer|p-oxford|p-jeans'"),
-  'painted turn frames wired for polo/linen/blazer man+woman',
+    avatarAssetsSrc.includes("'woman|p-blazer|p-oxford|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-oxford|p-chinos'") &&
+    avatarAssetsSrc.includes("'man|p-blazer|p-oxford|p-chinos'") &&
+    avatarAssetsSrc.includes("'man|p-tshirt|p-cargo'") &&
+    avatarAssetsSrc.includes("'man|p-coat'"),
+  'painted turn frames wired for polo/linen/blazer/chinos/cargo/coat',
+);
+assert(
+  avatarAssetsSrc.includes("fit/man/p-blazer.png") &&
+    avatarAssetsSrc.includes("fit/woman/p-skirt.png") &&
+    avatarAssetsSrc.includes("fit/man/p-tshirt-white.png") &&
+    avatarAssetsSrc.includes("fit/man/p-jeans-black.png") &&
+    avatarAssetsSrc.includes("cutouts/blazer.png") &&
+    avatarAssetsSrc.includes("cutouts/woman/skirt.png") &&
+    !avatarAssetsSrc.includes("'p-blazer': 'p-denim-jkt'") &&
+    !avatarAssetsSrc.includes("'p-skirt': 'p-dress'"),
+  'dedicated blazer/skirt/color PNGs (no denim/dress aliases)',
 );
 assert(
   avatarAssetsSrc.includes('GARMENT_LAYER_IMAGES_WOMAN') &&

@@ -19,6 +19,8 @@ SOURCES = {
     "denim-jkt.png": "denim-jkt-open.png",
     "leather.png": "leather-open.png",
     "hoodie.png": "hoodie-open.png",
+    "blazer.png": "blazer-open.png",
+    "coat.png": "coat-open.png",
 }
 
 
