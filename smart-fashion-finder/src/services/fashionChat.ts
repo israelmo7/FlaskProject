@@ -1,21 +1,27 @@
-import { PRODUCTS, type ProductCard } from '@/data/catalog';
+import { brandIdForName, PRODUCTS, type ProductCard } from '@/data/catalog';
 import {
   categoryHe,
   colorMatches,
   extractIntent,
   type ChatIntent,
 } from '@/services/fashionChatIntent';
+import { productStockSummary } from '@/utils/catalogStock';
 
 export type { ChatIntent } from '@/services/fashionChatIntent';
 export { extractIntent } from '@/services/fashionChatIntent';
 
 export type ChatRole = 'assistant' | 'user';
 
+export type ChatProductResult = ProductCard & {
+  stockStatus: ReturnType<typeof productStockSummary>['status'];
+  storesWithStock: number;
+};
+
 export type ChatMessage = {
   id: string;
   role: ChatRole;
   text: string;
-  products?: ProductCard[];
+  products?: ChatProductResult[];
   suggestions?: string[];
 };
 
@@ -28,12 +34,12 @@ export function createWelcomeMessage(): ChatMessage {
     id: uid(),
     role: 'assistant',
     text:
-      'היי, אני עוזר הקניות של StyleNear.\nתארו מה אתם מחפשים בשפה חופשית — למשל «חולצה לבנה מכופתרת», «מעיל חורף שחור» או «שמלה לאירוע» — ואציג פריטים מתאימים מהקטלוג.',
+      'היי, אני עוזר הקניות של StyleNear.\nתארו מה אתם מחפשים — למשל «חולצה לבנה», «מעיל חורף שחור» או «ג׳ינס כחול» — ואציג פריטים עם סטטוס מלאי (יש / מלאי נמוך / אזל) ומעבר לחנויות.',
     suggestions: [
-      'חולצה לבנה מכופתרת',
+      'חולצה שחורה',
       'מעיל חורף שחור',
-      'שמלה לאירוע',
       'ג׳ינס כחול',
+      'נעליים לבנות',
     ],
   };
 }
@@ -51,6 +57,17 @@ function subHintMatches(product: ProductCard, hint?: string): boolean {
   }
   if (h.includes('קצר') && blob.includes('קצר')) return true;
   if (h.includes('ספורט') && blob.includes('ספורט')) return true;
+  if (h.includes('מעיל')) {
+    return (
+      blob.includes('מעיל') ||
+      blob.includes('coat') ||
+      blob.includes('trench') ||
+      product.id === 'p-coat'
+    );
+  }
+  if (h.includes('אוברסייז') || h.includes('קפוצ')) {
+    return blob.includes('קפוצ') || blob.includes('hoodie') || blob.includes('אוברסייז');
+  }
   return false;
 }
 
@@ -77,10 +94,14 @@ export function matchProducts(intent: ChatIntent, limit = 4): ProductCard[] {
     }
 
     if (intent.brand) {
+      const wantId = brandIdForName(intent.brand);
+      const gotId = p.brandId ?? brandIdForName(p.brand);
       const pb = (p.brand ?? '').toLowerCase();
       const ib = intent.brand.toLowerCase();
-      if (!pb.includes(ib) && !ib.includes(pb)) return { p, score: -100 };
-      score += 4;
+      const idMatch = Boolean(wantId && gotId && wantId === gotId);
+      const nameMatch = pb.includes(ib) || ib.includes(pb);
+      if (!idMatch && !nameMatch) return { p, score: -100 };
+      score += idMatch ? 6 : 4;
     }
 
     if (typeof intent.maxPrice === 'number' && typeof p.price === 'number') {
@@ -180,8 +201,30 @@ export function replyToUser(
   userText: string,
   prevIntent: ChatIntent,
 ): { message: ChatMessage; intent: ChatIntent } {
-  const intent = extractIntent(userText, prevIntent);
-  const showTrigger = SHOW_TRIGGERS.test(userText.toLowerCase());
+  const cheaper = /יותר זול|זול יותר|cheaper|lower price/.test(userText.toLowerCase());
+  let workingPrev = prevIntent;
+  if (cheaper) {
+    // מורידים תקציב יחסית לכוונה הקודמת / מחיר דמו
+    const base =
+      typeof prevIntent.maxPrice === 'number' ? prevIntent.maxPrice : 220;
+    workingPrev = {
+      ...prevIntent,
+      maxPrice: Math.max(60, Math.round(base * 0.7)),
+    };
+  }
+
+  const intent = extractIntent(userText, workingPrev);
+  if (cheaper && typeof workingPrev.maxPrice === 'number') {
+    intent.maxPrice = workingPrev.maxPrice;
+    // שומרים קטגוריה/צבע מהחיפוש הקודם גם אם ההודעה רק «זול יותר»
+    if (!intent.category && prevIntent.category) intent.category = prevIntent.category;
+    if (!intent.color && prevIntent.color) intent.color = prevIntent.color;
+    if (!intent.subcategoryHint && prevIntent.subcategoryHint) {
+      intent.subcategoryHint = prevIntent.subcategoryHint;
+    }
+  }
+
+  const showTrigger = SHOW_TRIGGERS.test(userText.toLowerCase()) || cheaper;
   // חיפוש מדויק (קטגוריה+צבע / תת־סוג+צבע / מותג) — מציגים מיד
   const preciseEnough = Boolean(
     (intent.category && intent.color) ||
@@ -263,19 +306,41 @@ export function replyToUser(
     };
   }
 
+  const withStock: ChatProductResult[] = products.map((p) => {
+    const stock = productStockSummary(p.id, p);
+    return {
+      ...p,
+      stockStatus: stock.status,
+      storesWithStock: stock.storesWithStock,
+    };
+  });
+
+  // מעדיפים פריטים שיש / מלאי נמוך לפני אזל
+  withStock.sort((a, b) => {
+    const rank = (s: typeof a.stockStatus) =>
+      s === 'in_stock' ? 0 : s === 'low_stock' ? 1 : 2;
+    return rank(a.stockStatus) - rank(b.stockStatus);
+  });
+
+  const inCount = withStock.filter((p) => p.stockStatus !== 'out_of_stock').length;
   const onlyExact =
     intent.color || intent.subcategoryHint
       ? `הצגתי רק פריטים שמתאימים בדיוק ל־${line}.`
-      : `הנה ${products.length} אופציות ל־${line}.`;
+      : `הנה ${withStock.length} אופציות ל־${line}.`;
 
   return {
     intent,
     message: {
       id: uid(),
       role: 'assistant',
-      text: `${onlyExact} לחצו על פריט לפרטים או להוספה לסל.`,
-      products,
-      suggestions: ['חיפוש אחר', 'משהו יותר זול', 'מעיל חורף שחור'],
+      text: `${onlyExact} ${inCount} עם מלאי בחנויות (יש / מלאי נמוך). לחצו על פריט לפרטים, או «מצא מלאי» למעבר לחנויות.`,
+      products: withStock,
+      suggestions: [
+        'מצא מלאי בחנויות',
+        'חיפוש אחר',
+        'משהו יותר זול',
+        'מעיל חורף שחור',
+      ],
     },
   };
 }

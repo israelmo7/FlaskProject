@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { DressableFigure } from '@/components/DressableFigure';
 import {
   HEIGHT_RANGE,
@@ -48,6 +49,7 @@ export default function AvatarScreen() {
     WARDROBE_ITEMS[0],
   );
   const [selectedSize, setSelectedSize] = useState(preferredSize || 'M');
+  const [expandSignal, setExpandSignal] = useState(0);
 
   useEffect(() => {
     if (ready) {
@@ -208,7 +210,42 @@ export default function AvatarScreen() {
           onRemovePiece={(piece) =>
             setLayers((prev) => removeSlot(prev, piece.slot))
           }
+          expandSignal={expandSignal}
         />
+      </View>
+
+      {/* מקשים ברורים: סיבוב / ניקוי / הלבשה */}
+      <View className="mt-3 flex-row flex-wrap justify-center gap-2">
+        <Pressable
+          onPress={() => setExpandSignal((n) => n + 1)}
+          accessibilityLabel={he.rotateShort}
+          className="flex-row items-center rounded-xl border border-[#E8E4DE] bg-white px-3.5 py-2.5"
+        >
+          <Ionicons name="sync-outline" size={16} color="#1A1A1A" />
+          <Text className="mr-1.5 font-bodyBold text-sm text-ink">
+            {he.rotateShort}
+          </Text>
+        </Pressable>
+        <Pressable
+          onPress={() => updateLayers({})}
+          accessibilityLabel={he.clearShort}
+          className="flex-row items-center rounded-xl border border-[#E8E4DE] bg-white px-3.5 py-2.5"
+        >
+          <Ionicons name="trash-outline" size={16} color="#1A1A1A" />
+          <Text className="mr-1.5 font-bodyBold text-sm text-ink">
+            {he.clearShort}
+          </Text>
+        </Pressable>
+        <Pressable
+          onPress={addToOutfit}
+          accessibilityLabel={he.dressShort}
+          className="flex-row items-center rounded-xl bg-ink px-3.5 py-2.5"
+        >
+          <Ionicons name="shirt-outline" size={16} color="#fff" />
+          <Text className="mr-1.5 font-bodyBold text-sm text-white">
+            {he.dressShort}
+          </Text>
+        </Pressable>
       </View>
 
       <Text className="mt-3 text-center font-body text-xs text-ink-muted">
@@ -277,9 +314,10 @@ export default function AvatarScreen() {
       <Pressable
         onPress={addToOutfit}
         className="mt-3 items-center rounded-xl bg-ink py-3.5"
+        accessibilityLabel={he.dressOnAvatar}
       >
         <Text className="font-bodyBold text-base text-stone-light">
-          הלבישו על הבובה · {selectedItem?.label} {selectedSize}
+          {he.dressOnAvatar} · {selectedItem?.label} {selectedSize}
         </Text>
       </Pressable>
 

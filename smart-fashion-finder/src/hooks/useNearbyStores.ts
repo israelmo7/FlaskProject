@@ -13,16 +13,53 @@ import { hasSizeInStock } from '@/utils/storeMeta';
 const stores = inventoryData.stores as Store[];
 const inventory = inventoryData.inventory as InventoryItem[];
 
-function matchesAnalysis(item: InventoryItem, analysis: GarmentAnalysis): boolean {
+function colorTokens(color: string): string[] {
+  return color
+    .toLowerCase()
+    .split(/[\s\-/]+/)
+    .filter((t) => t.length > 2);
+}
+
+/** קירוב צבעים בין קטלוג למלאי (Blue↔Indigo וכו׳) */
+const COLOR_ALIASES: Record<string, string[]> = {
+  blue: ['blue', 'indigo', 'denim'],
+  indigo: ['indigo', 'blue', 'denim'],
+  black: ['black', 'charcoal'],
+  charcoal: ['charcoal', 'black', 'grey', 'gray'],
+  beige: ['beige', 'cream', 'khaki'],
+  cream: ['cream', 'beige'],
+  white: ['white', 'cream'],
+  brown: ['brown', 'camel', 'cognac'],
+  camel: ['camel', 'brown', 'beige'],
+};
+
+function colorsOverlap(a: string, b: string): boolean {
+  const ta = colorTokens(a);
+  const tb = colorTokens(b);
+  if (!ta.length || !tb.length) return false;
+  if (ta.some((t) => tb.some((u) => t.includes(u) || u.includes(t)))) return true;
+  for (const t of ta) {
+    const aliases = COLOR_ALIASES[t] ?? [t];
+    if (tb.some((u) => aliases.some((al) => u.includes(al) || al.includes(u)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function matchesAnalysis(
+  item: InventoryItem,
+  analysis: GarmentAnalysis,
+  mode: 'strict' | 'category' = 'strict',
+): boolean {
   const categoryOk = item.category === analysis.category;
-  const colorOk =
-    item.color.toLowerCase().includes(analysis.color.toLowerCase().split(' ')[0]) ||
-    analysis.color.toLowerCase().includes(item.color.toLowerCase().split(' ')[0]);
   const genderOk =
     item.gender === 'Unisex' ||
     analysis.gender === 'Unisex' ||
     item.gender === analysis.gender;
-  return categoryOk && colorOk && genderOk;
+  if (!categoryOk || !genderOk) return false;
+  if (mode === 'category') return true;
+  return colorsOverlap(item.color, analysis.color);
 }
 
 function matchesFilters(item: InventoryItem, filters: SearchFilters): boolean {
@@ -49,33 +86,42 @@ export function useNearbyStores(
   const { analysis, filters, onlyMySize = false, onTheWay = false } = options;
 
   return useMemo(() => {
-    const matches: StoreMatch[] = [];
     const preferredSize = filters?.preferredSize ?? 'All';
     const radiusBoost = onTheWay ? 1.5 : 1;
 
-    for (const item of inventory) {
-      if (analysis && !matchesAnalysis(item, analysis)) continue;
-      if (filters && !matchesFilters(item, filters)) continue;
+    const collect = (mode: 'strict' | 'category') => {
+      const rows: StoreMatch[] = [];
+      for (const item of inventory) {
+        if (analysis && !matchesAnalysis(item, analysis, mode)) continue;
+        if (filters && !matchesFilters(item, filters)) continue;
 
-      const store = stores.find((s) => s.id === item.storeId);
-      if (!store) continue;
+        const store = stores.find((s) => s.id === item.storeId);
+        if (!store) continue;
 
-      const distanceKm = haversineKm(userCoords, {
-        latitude: store.latitude,
-        longitude: store.longitude,
-      });
+        const distanceKm = haversineKm(userCoords, {
+          latitude: store.latitude,
+          longitude: store.longitude,
+        });
 
-      if (filters && distanceKm > filters.distanceKm * radiusBoost) continue;
+        if (filters && distanceKm > filters.distanceKm * radiusBoost) continue;
 
-      const sizeMatch = hasSizeInStock(item, preferredSize);
-      if (onlyMySize && preferredSize !== 'All' && !sizeMatch) continue;
+        const sizeMatch = hasSizeInStock(item, preferredSize);
+        if (onlyMySize && preferredSize !== 'All' && !sizeMatch) continue;
 
-      matches.push({
-        store,
-        item,
-        distanceKm,
-        hasPreferredSize: preferredSize === 'All' ? true : sizeMatch,
-      });
+        rows.push({
+          store,
+          item,
+          distanceKm,
+          hasPreferredSize: preferredSize === 'All' ? true : sizeMatch,
+        });
+      }
+      return rows;
+    };
+
+    // קודם התאמת צבע מדויקת; אם אין תוצאות — קטגוריה בלבד (מעבר מחנות/צ׳אט לא נשאר ריק)
+    let matches = collect('strict');
+    if (analysis && matches.length === 0) {
+      matches = collect('category');
     }
 
     return matches.sort((a, b) => {

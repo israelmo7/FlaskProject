@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -16,6 +16,10 @@ type Props = {
   compact?: boolean;
   hideMeta?: boolean;
   vtonHeroUri?: string | null;
+  /** פתיחת מודל סיבוב מבחוץ (כפתור «סיבוב») */
+  expandSignal?: number;
+  /** זווית בפתיחה מסיגנל סיבוב (ברירת מחדל 180°) */
+  expandYaw?: number;
 };
 
 function isVisibleWorn(piece: OutfitPiece): boolean {
@@ -38,10 +42,20 @@ export function DressableFigure({
   compact = false,
   hideMeta = false,
   vtonHeroUri = null,
+  expandSignal = 0,
+  expandYaw = 180,
 }: Props) {
   const [expanded, setExpanded] = useState(false);
+  const [modalYaw, setModalYaw] = useState(0);
   const personaLabel =
     PERSONA_OPTIONS.find((p) => p.id === profile.persona)?.label ?? '';
+
+  useEffect(() => {
+    if (expandSignal > 0) {
+      setModalYaw(expandYaw);
+      setExpanded(true);
+    }
+  }, [expandSignal, expandYaw]);
 
   const dollW = compact ? 172 : 208;
   const dollH = compact ? 310 : 372;
@@ -96,7 +110,10 @@ export function DressableFigure({
           </LinearGradient>
 
           <Pressable
-            onPress={() => setExpanded(true)}
+            onPress={() => {
+              setModalYaw(0);
+              setExpanded(true);
+            }}
             accessibilityLabel={he.expandAvatar}
             hitSlop={8}
             style={{
@@ -145,10 +162,14 @@ export function DressableFigure({
 
       <AvatarExpandModal
         visible={expanded}
-        onClose={() => setExpanded(false)}
+        onClose={() => {
+          setExpanded(false);
+          setModalYaw(0);
+        }}
         profile={profile}
         layers={layers}
         vtonHeroUri={vtonHeroUri}
+        initialYaw={modalYaw}
       />
     </View>
   );

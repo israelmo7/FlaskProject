@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { StockBadge } from '@/components/StockBadge';
 import { BRANDS, PRODUCTS, type ProductCard } from '@/data/catalog';
 import { he } from '@/i18n/he';
 import type { GarmentCategory } from '@/types';
+import { productStockSummary } from '@/utils/catalogStock';
 import { formatPriceILS } from '@/utils/stock';
 
 type BrandRowProps = {
@@ -86,9 +88,6 @@ export function ProductGrid({
   query = '',
   brandId = null,
 }: ProductGridProps) {
-  const brandName = brandId
-    ? BRANDS.find((b) => b.id === brandId)?.name.toLowerCase()
-    : null;
   const q = query.trim().toLowerCase();
 
   const items = useMemo(
@@ -96,9 +95,18 @@ export function ProductGrid({
       PRODUCTS.filter((p) => {
         if (category && category !== 'All' && p.category !== category) return false;
         if (subcategory && p.subcategory !== subcategory) return false;
-        if (brandName) {
-          const pb = (p.brand ?? '').toLowerCase();
-          if (!pb.includes(brandName) && brandName !== pb) return false;
+        // התאמת מותג מדויקת לפי brandId (לא partial string)
+        if (brandId) {
+          const pid = (p as ProductCard & { brandId?: string }).brandId;
+          if (pid) {
+            if (pid !== brandId) return false;
+          } else {
+            const brandName = BRANDS.find((b) => b.id === brandId)?.name.toLowerCase();
+            const pb = (p.brand ?? '').toLowerCase();
+            if (!brandName || (pb !== brandName && !pb.includes(brandName))) {
+              return false;
+            }
+          }
         }
         if (q) {
           const blob = `${p.title} ${p.subcategory} ${p.color} ${p.brand ?? ''} ${p.storeName ?? ''}`.toLowerCase();
@@ -106,7 +114,7 @@ export function ProductGrid({
         }
         return true;
       }),
-    [category, subcategory, brandName, q],
+    [category, subcategory, brandId, q],
   );
 
   return (
@@ -118,51 +126,65 @@ export function ProductGrid({
       >
         {items.length === 0 ? (
           <Text className="px-2 font-body text-sm text-ink-muted">
-            {he.noProductsInCategory}
+            {brandId ? he.noProductsInBrand : he.noProductsInCategory}
           </Text>
         ) : (
-          items.map((product) => (
-            <Pressable
-              key={product.id}
-              onPress={() => onSelect(product)}
-              className="overflow-hidden rounded-2xl border border-[#EDE8E0] bg-white"
-              style={{ width: 158 }}
-            >
-              <View
-                className="relative items-center justify-center bg-[#FAF8F5]"
-                style={{ height: 200 }}
+          items.map((product) => {
+            const stock = productStockSummary(product.id, product);
+            return (
+              <Pressable
+                key={product.id}
+                onPress={() => onSelect(product)}
+                className="overflow-hidden rounded-2xl border border-[#EDE8E0] bg-white"
+                style={{ width: 158 }}
               >
-                <Image
-                  source={product.image}
-                  style={{ width: '90%', height: '90%' }}
-                  resizeMode="contain"
-                />
-                {typeof product.price === 'number' ? (
-                  <View className="absolute bottom-2 left-2 rounded-full bg-ink/90 px-2.5 py-1">
-                    <Text className="font-bodyBold text-xs text-white">
-                      {formatPriceILS(product.price)}
-                    </Text>
-                  </View>
-                ) : null}
-              </View>
-              <View className="px-2.5 py-2.5">
-                <Text
-                  className="text-center font-bodyMedium text-xs text-ink"
-                  numberOfLines={2}
+                <View
+                  className="relative items-center justify-center bg-[#FAF8F5]"
+                  style={{ height: 200 }}
                 >
-                  {product.title}
-                </Text>
-                {product.storeArea ? (
+                  <Image
+                    source={product.image}
+                    style={{ width: '90%', height: '90%' }}
+                    resizeMode="contain"
+                  />
+                  <View className="absolute right-2 top-2">
+                    <StockBadge status={stock.status} compact />
+                  </View>
+                  {typeof product.price === 'number' ? (
+                    <View className="absolute bottom-2 left-2 rounded-full bg-ink/90 px-2.5 py-1">
+                      <Text className="font-bodyBold text-xs text-white">
+                        {formatPriceILS(product.price)}
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
+                <View className="px-2.5 py-2.5">
                   <Text
-                    className="mt-1 text-center font-body text-[10px] text-ink-muted"
-                    numberOfLines={1}
+                    className="text-center font-bodyMedium text-xs text-ink"
+                    numberOfLines={2}
                   >
-                    {product.storeArea}
+                    {product.title}
                   </Text>
-                ) : null}
-              </View>
-            </Pressable>
-          ))
+                  {product.brand ? (
+                    <Text
+                      className="mt-0.5 text-center font-body text-[10px] text-ink-muted"
+                      numberOfLines={1}
+                    >
+                      {product.brand}
+                    </Text>
+                  ) : null}
+                  {product.storeArea ? (
+                    <Text
+                      className="mt-1 text-center font-body text-[10px] text-ink-muted"
+                      numberOfLines={1}
+                    >
+                      {product.storeArea}
+                    </Text>
+                  ) : null}
+                </View>
+              </Pressable>
+            );
+          })
         )}
       </ScrollView>
     </View>

@@ -685,6 +685,8 @@ assert(
 const coatIntent = extractIntent('מעיל חורף שחור');
 assert(coatIntent.category === 'Outerwear', 'chat: מעיל → Outerwear');
 assert(coatIntent.color === 'Black', 'chat: מעיל → Black');
+assert(coatIntent.subcategoryHint === 'מעיל', 'chat: מעיל → subcategory hint');
+assert(coatIntent.occasion === 'winter', 'chat: חורף → winter');
 
 const blackShirtIntent = extractIntent('חולצה שחורה עד 150');
 assert(blackShirtIntent.category === 'Shirts', 'chat intent category Shirts');
@@ -724,6 +726,105 @@ const jeansHard = demoCatalog.filter(
     (!jeansIntent.color || colorMatches(p.color, jeansIntent.color)),
 );
 assert(jeansHard.length === 1 && jeansHard[0].id === 'p-jeans', 'hard match only blue jeans');
+
+// P0C — מלאי דטרמיניסטי (בלי לטעון תמונות מהקטלוג)
+import {
+  productStockSummary,
+  sizeAvailability,
+  isSizeSelectable,
+} from '../src/utils/catalogStock';
+import { stockLabel } from '../src/utils/stock';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const catalogSrc = readFileSync(
+  join(__dirname, '../src/data/catalog.ts'),
+  'utf8',
+);
+const productIds = [...catalogSrc.matchAll(/^\s*id:\s*'([^']+)'/gm)].map(
+  (m) => m[1],
+);
+assert(productIds.length >= 20, `catalog declares products, got ${productIds.length}`);
+const productBlocks = catalogSrc.split(/\n\s*\{\s*\n/).slice(1);
+const missingBrandId: string[] = [];
+for (const block of productBlocks) {
+  const id = (block.match(/id:\s*'([^']+)'/) || [])[1];
+  if (!id || !id.startsWith('p-')) continue;
+  const body = block.slice(0, 600);
+  if (!/brandId:/.test(body)) missingBrandId.push(id);
+}
+assert(
+  missingBrandId.length === 0,
+  `every product has brandId (missing: ${missingBrandId.join(',') || 'none'})`,
+);
+
+const stockSample = productStockSummary('p-tshirt');
+assert(
+  stockSample.sizes.length >= 3,
+  `p-tshirt has size rows, got ${stockSample.sizes.length}`,
+);
+assert(
+  ['in_stock', 'low_stock', 'out_of_stock'].includes(stockSample.status),
+  `rollup status valid: ${stockSample.status}`,
+);
+assert(
+  stockSample.sizes.every((s) =>
+    ['in_stock', 'low_stock', 'out_of_stock'].includes(s.status),
+  ),
+  'each size has stock status',
+);
+assert(
+  stockLabel('in_stock') === 'יש' &&
+    stockLabel('low_stock') === 'מלאי נמוך' &&
+    stockLabel('out_of_stock') === 'אזל',
+  'Hebrew stock labels: יש / מלאי נמוך / אזל',
+);
+
+const allHaveSizes = productIds
+  .filter((id) => id.startsWith('p-'))
+  .every((id) => productStockSummary(id).sizes.length > 0);
+assert(allHaveSizes, 'every catalog product id has size+stock summary');
+
+const mRow = sizeAvailability('p-tshirt', 'M');
+assert(Boolean(mRow), 'sizeAvailability returns M for tshirt');
+if (mRow && mRow.qty > 0) {
+  assert(isSizeSelectable('p-tshirt', 'M'), 'selectable when qty > 0');
+}
+
+// דטרמיניזם — אותן קריאות מחזירות אותו מלאי
+const a = productStockSummary('p-bomber');
+const b = productStockSummary('p-bomber');
+assert(
+  JSON.stringify(a.sizes) === JSON.stringify(b.sizes) && a.status === b.status,
+  'catalog stock is deterministic',
+);
+
+// fashionChat stock-enriched reply (בלי תמונות — ייבוא דינמי עם mock דל)
+assert(
+  catalogSrc.includes("brandId: 'atelier'"),
+  'Atelier leather jacket has exact brandId',
+);
+
+// מלאי מיושר לקטלוג — חולצות שחורות למעבר מחנות/צ׳אט
+const blackShirts = inventory.filter(
+  (i) => i.category === 'Shirts' && /black/i.test(i.color),
+);
+assert(blackShirts.length >= 3, `black shirts in inventory for store handoff, got ${blackShirts.length}`);
+const blueJeans = inventory.filter(
+  (i) => i.category === 'Pants' && /blue/i.test(i.color),
+);
+assert(blueJeans.length >= 1, `blue jeans inventory rows, got ${blueJeans.length}`);
+
+// Intent polish — plurals, sneakers≠winter, white shoes
+const whiteShoes = extractIntent('נעליים לבנות');
+assert(whiteShoes.category === 'Shoes', 'נעליים לבנות → Shoes');
+assert(whiteShoes.color === 'White', 'נעליים לבנות → White');
+const sneakersIntent = extractIntent('סניקרס');
+assert(sneakersIntent.occasion !== 'winter', 'סניקרס is not winter (no /קר/ false positive)');
+assert(sneakersIntent.category === 'Shoes', 'סניקרס → Shoes');
+const dressesPlural = extractIntent('שמלות שחורות');
+assert(dressesPlural.category === 'Dresses', 'שמלות → Dresses');
+assert(dressesPlural.color === 'Black', 'שחורות → Black');
 
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed`);

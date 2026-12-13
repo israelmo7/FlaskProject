@@ -36,20 +36,59 @@ export default function StoresScreen() {
     gender?: string;
     preferredSize?: string;
     onTheWay?: string;
+    /** מעבר ישיר מפרטי מוצר / צ׳אט — בלי payload מלא */
+    category?: string;
+    color?: string;
+    subcategory?: string;
+    size?: string;
+    label?: string;
   }>();
   const { coords, label, permissionDenied } = useUserLocation();
 
-  let analysis: GarmentAnalysis | null = null;
-  try {
-    analysis = params.payload ? (JSON.parse(params.payload) as GarmentAnalysis) : null;
-  } catch {
-    analysis = null;
-  }
+  const analysis = useMemo((): GarmentAnalysis | null => {
+    if (params.payload) {
+      try {
+        return JSON.parse(params.payload) as GarmentAnalysis;
+      } catch {
+        /* fall through */
+      }
+    }
+    if (!params.category) return null;
+    const size = params.size || params.preferredSize || 'M';
+    return {
+      id: `direct-${params.category}-${params.color ?? 'any'}-${params.subcategory ?? 'any'}-${size}`,
+      category: params.category as GarmentAnalysis['category'],
+      subcategory: params.subcategory || params.label || params.category,
+      color: params.color || 'Black',
+      pattern: 'Solid',
+      fit: 'Regular',
+      gender: (params.gender as GarmentAnalysis['gender']) || 'Unisex',
+      estimatedPriceMin: 80,
+      estimatedPriceMax: 400,
+      confidence: 0.85,
+      boundingBoxes: [],
+      source: 'avatar',
+      size,
+    };
+  }, [
+    params.payload,
+    params.category,
+    params.color,
+    params.subcategory,
+    params.label,
+    params.size,
+    params.preferredSize,
+    params.gender,
+  ]);
 
-  const preferredSize = params.preferredSize ?? 'All';
+  const preferredSize =
+    params.preferredSize ?? params.size ?? analysis?.size ?? 'All';
   const onTheWay = params.onTheWay === '1';
   const [onlyMySize, setOnlyMySize] = useState(
-    Boolean(params.preferredSize && params.preferredSize !== 'All'),
+    Boolean(
+      (params.preferredSize && params.preferredSize !== 'All') ||
+        Boolean(params.size),
+    ),
   );
 
   const filters: SearchFilters = useMemo(
