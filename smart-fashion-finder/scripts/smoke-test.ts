@@ -852,6 +852,24 @@ assert(
   'קפוצ׳ון שחור zara → brand Zara',
 );
 
+const colorwaysSrc = readFileSync(
+  join(__dirname, '../src/data/catalogColorways.generated.ts'),
+  'utf8',
+);
+const colorwayIds = [...colorwaysSrc.matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
+assert(colorwayIds.length >= 80, `colorway products >=80, got ${colorwayIds.length}`);
+assert(
+  colorwaysSrc.includes("familyId: 'fox:chinos'") &&
+    colorwaysSrc.includes("familyId: 'victoria:dress'") &&
+    colorwaysSrc.includes("familyId: 'renuar:blazer'"),
+  'colorways cover pants/dresses/outerwear families',
+);
+const familyBlocks = [...catalogSrc.matchAll(/familyId:\s*'([^']+)'/g)].map((m) => m[1]);
+const familyBlocks2 = [...colorwaysSrc.matchAll(/familyId:\s*'([^']+)'/g)].map((m) => m[1]);
+const families = new Set([...familyBlocks, ...familyBlocks2]);
+assert(families.size >= 25, `unique families >=25, got ${families.size}`);
+
+
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed`);
   process.exit(1);
