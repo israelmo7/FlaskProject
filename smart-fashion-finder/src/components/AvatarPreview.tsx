@@ -192,12 +192,13 @@ function garmentColorHex(color?: string): string {
   const key = color.toLowerCase();
   if (key.includes('olive')) return '#556B2F';
   if (key.includes('indigo')) return '#3B4F7A';
-  if (key.includes('white')) return '#EDE8DF';
+  // לבן/קרם — רקע כהה מספיק לטקסט לבן
+  if (key.includes('white')) return '#6B6560';
   if (key.includes('navy')) return '#1E3A5F';
-  if (key.includes('camel')) return '#A67C52';
+  if (key.includes('camel')) return '#8A7358';
   if (key.includes('charcoal') || key.includes('black')) return '#2A2A2A';
-  if (key.includes('cream')) return '#D9CDB8';
+  if (key.includes('cream')) return '#8A7F6C';
   if (key.includes('terracotta')) return '#C2664A';
-  if (key.includes('light wash')) return '#7A9BB8';
+  if (key.includes('light wash')) return '#5A7A96';
   return '#1F6B63';
 }

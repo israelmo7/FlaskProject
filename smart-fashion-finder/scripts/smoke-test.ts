@@ -357,10 +357,12 @@ assert(
     avatarAssetsSrc.includes('isPaintedDefaultShoe') &&
     avatarAssetsSrc.includes("combo-tshirt-jeans-heels.png") &&
     avatarAssetsSrc.includes("combo-tshirt-jeans-boots.png") &&
+    avatarAssetsSrc.includes("combo-tshirt-shorts.png") &&
     avatarAssetsSrc.includes(
       "'p-tshirt-white|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans.png')",
-    ),
-  'painted sneaker/heel/boot combos; woman white-tee not aliased to oxford',
+    ) &&
+    avatarAssetsSrc.includes('אף פעם לא מדביקים cutout נעליים צף'),
+  'painted sneaker/heel/boot/shorts combos; no floating shoe cutouts',
 );
 assert(
   existsSync(

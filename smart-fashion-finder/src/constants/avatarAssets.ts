@@ -205,7 +205,7 @@ export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
   'p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos.png'),
   'p-polo|p-jeans': require('../../assets/images/fit/man/combo-polo-jeans.png'),
   'p-hoodie|p-chinos': require('../../assets/images/fit/man/combo-hoodie-jeans.png'),
-  'p-tshirt|p-shorts': require('../../assets/images/fit/man/p-shorts.png'),
+  'p-tshirt|p-shorts': require('../../assets/images/fit/man/combo-tshirt-shorts.png'),
   'p-linen|p-jeans': require('../../assets/images/fit/man/combo-oxford-jeans.png'),
   'p-blazer|p-jeans': require('../../assets/images/fit/man/combo-blazer-jeans.png'),
   'p-coat|p-jeans': require('../../assets/images/fit/man/combo-coat-jeans.png'),
@@ -327,6 +327,8 @@ export const FITTED_SHOE_COMBOS: Record<string, ImageSourcePropType> = {
   'p-tshirt-white|p-jeans|p-sneakers': require('../../assets/images/fit/man/combo-tshirt-jeans_0.png'),
   'p-polo|p-jeans|p-sneakers': require('../../assets/images/fit/man/combo-polo-jeans.png'),
   'p-hoodie|p-jeans|p-sneakers': require('../../assets/images/fit/man/combo-hoodie-jeans.png'),
+  'p-tshirt|p-cargo|p-sneakers': require('../../assets/images/fit/man/combo-tshirt-cargo.png'),
+  'p-tshirt|p-shorts|p-sneakers': require('../../assets/images/fit/man/combo-tshirt-shorts.png'),
 };
 
 export const FITTED_SHOE_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
@@ -335,6 +337,7 @@ export const FITTED_SHOE_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
   'p-tshirt|p-jeans|p-sneakers': require('../../assets/images/fit/woman/combo-tshirt-jeans.png'),
   'p-tshirt-white|p-jeans|p-sneakers': require('../../assets/images/fit/woman/combo-tshirt-jeans.png'),
   'p-polo|p-jeans|p-sneakers': require('../../assets/images/fit/woman/combo-polo-jeans.png'),
+  'p-tshirt|p-cargo|p-sneakers': require('../../assets/images/fit/woman/combo-tshirt-cargo.png'),
 };
 
 /** קומבו טי+ג׳ינס עם פריימי 180° */
@@ -1124,7 +1127,8 @@ function resolveOverlayOnlyStack(
     hasTopUnderOuter,
     preferCleanCutout: true,
   });
-  if (!isSocksPiece(layers.shoes)) {
+  // גבר/אישה: בלי cutout נעליים צף (רק לוקים מצוירים). ילדים/נוער — כן שכבה.
+  if (!isSocksPiece(layers.shoes) && !usesPaintedAdultLooks(persona)) {
     pushOverlayLayer(overlays, layers.shoes, heightCm, persona, ['p-socks'], stackOpts);
   }
   pushOverlayLayer(overlays, layers.hat, heightCm, persona, undefined, stackOpts);
@@ -1335,13 +1339,12 @@ export function resolveOutfitLook(
       // Fallback — לא קורסים; בסיס persona + שכבות cutout 1:1
       return resolveOverlayOnlyStack(layers, heightCm, persona);
     }
-    // לוק מצויר עם נעליים / סניקרס על הקומבו → בלי cutout צף
-    // shoeless + עקבים/מגפיים → כן cutout
-    const skipShoes =
-      opts?.skipShoes !== undefined
-        ? opts.skipShoes
-        : !wantsShoeSwap ||
-          Boolean(shoeComboFor(topId, realBottom, shoeId));
+    /**
+     * מדיניות יציבה: אף פעם לא מדביקים cutout נעליים צף.
+     * רק לוק מצויר עם הנעל (FITTED_SHOE_COMBOS) — אחרת נשארים על הקומבו
+     * (סניקרס מצוירים / יחף) בלי מדבקת מוצר.
+     */
+    const skipShoes = opts?.skipShoes !== undefined ? opts.skipShoes : true;
     if (!skipShoes && !isSocksPiece(layers.shoes)) {
       pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
         preferCleanCutout: true,
@@ -1372,7 +1375,8 @@ export function resolveOutfitLook(
           : FITTED_DRESS_SHOELESS_WOMAN;
     }
     return withFittedHero(dressHero, false, layers.dress, {
-      skipShoes: !wantsShoeSwap,
+      // שמלה/חצאית מצוירות — בלי cutout עקבים צף
+      skipShoes: true,
     });
   }
 
@@ -1469,8 +1473,7 @@ export function resolveOutfitLook(
       const shod = comboFor(topId, realBottom);
       if (shod) {
         return withFittedHero(shod, false, layers.top, {
-          // painted shoe combo → אל תדביק cutout; shoeless+alt → כן
-          skipShoes: Boolean(shoeComboFor(topId, realBottom, shoeId)),
+          skipShoes: true,
         });
       }
     }
@@ -1536,15 +1539,7 @@ export function resolveOutfitLook(
           hasTopUnderOuter: true,
           preferCleanCutout: true,
         });
-        // רק כשאין לוק מצויר עם הנעל — אחרת cutout צף מעל מגפיים/עקבים מצוירים
-        if (
-          wantsShoeSwap &&
-          !shoeComboFor(topId, realBottom, shoeId)
-        ) {
-          pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
-            preferCleanCutout: true,
-          });
-        }
+        // בלי cutout נעליים — רק לוקים מצוירים (מונע מדבקות צפות)
         pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
           preferCleanCutout: true,
         });
