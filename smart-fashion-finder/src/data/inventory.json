@@ -3735,6 +3735,378 @@
         }
       ],
       "catalogHint": true
+    },
+    {
+      "id": "inv-hood-91",
+      "storeId": "store-zara-german",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-92",
+      "storeId": "store-zara-german",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-93",
+      "storeId": "store-zara-german",
+      "name": "Navy Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Navy",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 0
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-94",
+      "storeId": "store-adidas-carmel",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-95",
+      "storeId": "store-adidas-carmel",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-96",
+      "storeId": "store-adidas-carmel",
+      "name": "Navy Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Navy",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 0
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-97",
+      "storeId": "store-nike-batgalim",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-98",
+      "storeId": "store-nike-batgalim",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-99",
+      "storeId": "store-nike-batgalim",
+      "name": "Navy Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Navy",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 0
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-100",
+      "storeId": "store-castro-kiryat",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-101",
+      "storeId": "store-castro-kiryat",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 8,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 2
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 2
+        },
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-hood-102",
+      "storeId": "store-castro-kiryat",
+      "name": "Navy Hoodie",
+      "category": "Shirts",
+      "subcategory": "אוברסייז",
+      "color": "Navy",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 0
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ]
     }
   ],
   "recentSearches": [

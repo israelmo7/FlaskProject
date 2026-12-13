@@ -41,6 +41,8 @@ export const he = {
   addressLabel: 'כתובת',
   addedToCart: 'נוסף לסל',
   productDetails: 'פרטי הפריט',
+  chooseColorHint: 'בחרו צבע — רק צבעים במלאי בחנות',
+  colorLabel: 'צבע',
 
   chat: 'צ׳אט AI',
   chatTitle: 'עוזר קניות AI',
