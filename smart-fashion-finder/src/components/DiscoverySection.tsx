@@ -5,6 +5,7 @@ import { BRANDS, PRODUCTS, type ProductCard } from '@/data/catalog';
 import { he } from '@/i18n/he';
 import type { GarmentCategory } from '@/types';
 import { productStockSummary } from '@/utils/catalogStock';
+import { familyColorVariants } from '@/utils/productFamily';
 import { formatPriceILS } from '@/utils/stock';
 
 type BrandRowProps = {
@@ -90,32 +91,47 @@ export function ProductGrid({
 }: ProductGridProps) {
   const q = query.trim().toLowerCase();
 
-  const items = useMemo(
-    () =>
-      PRODUCTS.filter((p) => {
-        if (category && category !== 'All' && p.category !== category) return false;
-        if (subcategory && p.subcategory !== subcategory) return false;
-        // התאמת מותג מדויקת לפי brandId (לא partial string)
-        if (brandId) {
-          const pid = (p as ProductCard & { brandId?: string }).brandId;
-          if (pid) {
-            if (pid !== brandId) return false;
-          } else {
-            const brandName = BRANDS.find((b) => b.id === brandId)?.name.toLowerCase();
-            const pb = (p.brand ?? '').toLowerCase();
-            if (!brandName || (pb !== brandName && !pb.includes(brandName))) {
-              return false;
-            }
+  const items = useMemo(() => {
+    const filtered = PRODUCTS.filter((p) => {
+      if (category && category !== 'All' && p.category !== category) return false;
+      if (subcategory && p.subcategory !== subcategory) return false;
+      // התאמת מותג מדויקת לפי brandId (לא partial string)
+      if (brandId) {
+        const pid = (p as ProductCard & { brandId?: string }).brandId;
+        if (pid) {
+          if (pid !== brandId) return false;
+        } else {
+          const brandName = BRANDS.find((b) => b.id === brandId)?.name.toLowerCase();
+          const pb = (p.brand ?? '').toLowerCase();
+          if (!brandName || (pb !== brandName && !pb.includes(brandName))) {
+            return false;
           }
         }
-        if (q) {
-          const blob = `${p.title} ${p.subcategory} ${p.color} ${p.brand ?? ''} ${p.storeName ?? ''}`.toLowerCase();
-          if (!blob.includes(q)) return false;
-        }
-        return true;
-      }),
-    [category, subcategory, brandId, q],
-  );
+      }
+      if (q) {
+        const blob = `${p.title} ${p.subcategory} ${p.color} ${p.brand ?? ''} ${p.storeName ?? ''}`.toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+
+    // בגלישה כללית (בלי חיפוש/מותג) — כרטיס אחד למשפחה; צבעים נוספים בפרטי הפריט
+    const browsing = !q && !brandId;
+    if (!browsing) return filtered;
+
+    const rank = (c: string) =>
+      c === 'Black' ? 0 : c === 'Navy' ? 1 : c === 'Blue' ? 2 : c === 'White' ? 3 : 4;
+    const sorted = [...filtered].sort((a, b) => rank(a.color) - rank(b.color));
+    const seen = new Set<string>();
+    const collapsed: ProductCard[] = [];
+    for (const p of sorted) {
+      const key = p.familyId || p.id;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      collapsed.push(p);
+    }
+    return collapsed;
+  }, [category, subcategory, brandId, q]);
 
   return (
     <View className="mt-4">
@@ -131,6 +147,7 @@ export function ProductGrid({
         ) : (
           items.map((product) => {
             const stock = productStockSummary(product.id, product);
+            const colorCount = familyColorVariants(product).length;
             return (
               <Pressable
                 key={product.id}
@@ -171,6 +188,9 @@ export function ProductGrid({
                       numberOfLines={1}
                     >
                       {product.brand}
+                      {colorCount > 1
+                        ? ` · ${he.colorsCount.replace('{n}', String(colorCount))}`
+                        : ''}
                     </Text>
                   ) : null}
                   {product.storeArea ? (

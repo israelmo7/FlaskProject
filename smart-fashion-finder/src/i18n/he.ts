@@ -43,6 +43,7 @@ export const he = {
   productDetails: 'פרטי הפריט',
   chooseColorHint: 'בחרו צבע — רק צבעים במלאי בחנות',
   colorLabel: 'צבע',
+  colorsCount: '{n} צבעים',
 
   chat: 'צ׳אט AI',
   chatTitle: 'עוזר קניות AI',

@@ -291,7 +291,8 @@ export function replyToUser(
     };
   }
 
-  const products = matchProducts(intent, 6);
+  // יותר תוצאות כשיש הרבה מותגים/צבעים במשפחה
+  const products = matchProducts(intent, 8);
   const line = summaryLine(intent);
 
   if (products.length === 0) {
