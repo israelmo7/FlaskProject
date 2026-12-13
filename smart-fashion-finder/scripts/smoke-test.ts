@@ -826,6 +826,32 @@ const dressesPlural = extractIntent('שמלות שחורות');
 assert(dressesPlural.category === 'Dresses', 'שמלות → Dresses');
 assert(dressesPlural.color === 'Black', 'שחורות → Black');
 
+// Product family + color-correct images (parse catalog source — no PNG require)
+assert(
+  catalogSrc.includes("familyId: 'zara:hoodie'") &&
+    catalogSrc.includes("familyId: 'adidas:hoodie'") &&
+    catalogSrc.includes("familyId: 'nike:hoodie'"),
+  'hoodie families exist per brand (Zara/Adidas/Nike)',
+);
+assert(
+  catalogSrc.includes('product-hoodie-black.png') &&
+    catalogSrc.includes('product-hoodie-beige.png'),
+  'hoodie black/beige use distinct image files',
+);
+const blackHoodieIntent = extractIntent('קפוצ׳ון שחור');
+assert(blackHoodieIntent.color === 'Black', 'קפוצ׳ון שחור → Black');
+assert(
+  blackHoodieIntent.subcategoryHint === 'אוברסייז' ||
+    blackHoodieIntent.category === 'Shirts',
+  'קפוצ׳ון שחור → hoodie/shirts',
+);
+const zaraBlackHoodie = extractIntent('קפוצ׳ון שחור zara');
+assert(zaraBlackHoodie.color === 'Black', 'קפוצ׳ון שחור zara → Black');
+assert(
+  (zaraBlackHoodie.brand || '').toLowerCase().includes('zara'),
+  'קפוצ׳ון שחור zara → brand Zara',
+);
+
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed`);
   process.exit(1);

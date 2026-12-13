@@ -19,6 +19,10 @@ import {
   productStockSummary,
 } from '@/utils/catalogStock';
 import { openNavigation } from '@/utils/contact';
+import {
+  colorLabelHe,
+  inStockFamilyColors,
+} from '@/utils/productFamily';
 import { formatPriceILS } from '@/utils/stock';
 import { router } from 'expo-router';
 
@@ -34,6 +38,8 @@ type Props = {
   preferredSize?: string;
   /** מעבר לחיפוש מלאי בחנויות למידה שנבחרה */
   onFindStock?: (product: ProductCard, size: string) => void;
+  /** החלפת צבע בתוך אותה משפחת מותג+סגנון */
+  onSelectVariant?: (product: ProductCard) => void;
 };
 
 function pickInitialSize(
@@ -59,6 +65,7 @@ export function ProductDetailSheet({
   vtonLoading = false,
   preferredSize = 'M',
   onFindStock,
+  onSelectVariant,
 }: Props) {
   const { height } = useWindowDimensions();
   const [liked, setLiked] = useState(false);
@@ -74,6 +81,11 @@ export function ProductDetailSheet({
 
   const stock = useMemo(
     () => (product ? productStockSummary(product.id, product) : null),
+    [product],
+  );
+
+  const colorOptions = useMemo(
+    () => (product ? inStockFamilyColors(product) : []),
     [product],
   );
 
@@ -198,6 +210,51 @@ export function ProductDetailSheet({
                 }
               />
             </View>
+
+            {colorOptions.length > 1 ? (
+              <View className="mt-4">
+                <Text className="mb-2 text-right font-bodyMedium text-xs text-ink-muted">
+                  {he.chooseColorHint}
+                </Text>
+                <View className="flex-row flex-wrap justify-end">
+                  {colorOptions.map((variant) => {
+                    const active = variant.id === product.id;
+                    return (
+                      <Pressable
+                        key={variant.id}
+                        onPress={() => {
+                          if (active || !onSelectVariant) return;
+                          onSelectVariant(variant);
+                        }}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: active }}
+                        accessibilityLabel={`${he.colorLabel} ${colorLabelHe(variant.color)}`}
+                        style={{
+                          marginBottom: 8,
+                          marginLeft: 8,
+                          borderRadius: 999,
+                          paddingHorizontal: 14,
+                          paddingVertical: 8,
+                          backgroundColor: active ? '#1A1A1A' : '#F3F0EB',
+                          borderWidth: active ? 0 : 1,
+                          borderColor: 'rgba(40,30,20,0.1)',
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontFamily: 'DMSans_600SemiBold',
+                            fontSize: 13,
+                            color: active ? '#fff' : '#1A1A1A',
+                          }}
+                        >
+                          {colorLabelHe(variant.color)}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            ) : null}
 
             <Text className="mb-2 mt-4 text-right font-bodyMedium text-xs text-ink-muted">
               {he.chooseSizeHint}

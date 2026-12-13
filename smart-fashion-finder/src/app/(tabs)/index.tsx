@@ -342,6 +342,7 @@ export default function HomeScreen() {
         onVtonTryOn={(p, s) => void onVtonTryOn(p, s)}
         vtonLoading={vtonLoading}
         preferredSize={preferredSize || 'M'}
+        onSelectVariant={(variant) => setDetailProduct(variant)}
         onFindStock={(product, size) => {
           setDetailProduct(null);
           updatePreferredSize(size);
