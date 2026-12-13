@@ -269,14 +269,15 @@ export function garmentColorHex(color?: string): string {
   if (key.includes('olive')) return '#556B2F';
   if (key.includes('indigo') || key.includes('blue') || key.includes('כחול')) return '#3B5F8A';
   if (key.includes('black') || key.includes('שחור')) return '#1A1A1A';
-  if (key.includes('white') || key.includes('לבן')) return '#EDE8DF';
+  // לבן/בז׳/קרם — רקע כהה מספיק לטקסט לבן (ניגודיות שבבים)
+  if (key.includes('white') || key.includes('לבן')) return '#6B6560';
   if (key.includes('navy')) return '#1E3A5F';
-  if (key.includes('camel') || key.includes('beige') || key.includes('בז')) return '#C4A882';
+  if (key.includes('camel') || key.includes('beige') || key.includes('בז')) return '#8A7358';
   if (key.includes('brown') || key.includes('חום')) return '#6B4F3A';
   if (key.includes('charcoal')) return '#2A2A2A';
-  if (key.includes('cream')) return '#D9CDB8';
+  if (key.includes('cream')) return '#8A7F6C';
   if (key.includes('terracotta')) return '#C2664A';
-  if (key.includes('light wash')) return '#7A9BB8';
+  if (key.includes('light wash')) return '#5A7A96';
   if (key.includes('green') || key.includes('זית')) return '#556B2F';
   return '#1F6B63';
 }

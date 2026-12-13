@@ -321,8 +321,23 @@ assert(
     avatarAssetsSrc.includes("'man|p-linen|p-jeans'") &&
     avatarAssetsSrc.includes("'woman|p-linen|p-jeans'") &&
     avatarAssetsSrc.includes("'man|p-blazer|p-oxford|p-jeans'") &&
-    avatarAssetsSrc.includes("'woman|p-blazer|p-oxford|p-jeans'"),
-  'painted turn frames wired for polo/linen/blazer man+woman',
+    avatarAssetsSrc.includes("'woman|p-blazer|p-oxford|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-oxford|p-chinos'") &&
+    avatarAssetsSrc.includes("'man|p-blazer|p-oxford|p-chinos'") &&
+    avatarAssetsSrc.includes("'man|p-tshirt|p-cargo'") &&
+    avatarAssetsSrc.includes("'man|p-coat'"),
+  'painted turn frames wired for polo/linen/blazer/chinos/cargo/coat',
+);
+assert(
+  avatarAssetsSrc.includes("fit/man/p-blazer.png") &&
+    avatarAssetsSrc.includes("fit/woman/p-skirt.png") &&
+    avatarAssetsSrc.includes("fit/man/p-tshirt-white.png") &&
+    avatarAssetsSrc.includes("fit/man/p-jeans-black.png") &&
+    avatarAssetsSrc.includes("cutouts/blazer.png") &&
+    avatarAssetsSrc.includes("cutouts/woman/skirt.png") &&
+    !avatarAssetsSrc.includes("'p-blazer': 'p-denim-jkt'") &&
+    !avatarAssetsSrc.includes("'p-skirt': 'p-dress'"),
+  'dedicated blazer/skirt/color PNGs (no denim/dress aliases)',
 );
 assert(
   avatarAssetsSrc.includes('GARMENT_LAYER_IMAGES_WOMAN') &&
@@ -335,6 +350,37 @@ assert(
     avatarAssetsSrc.includes('FITTED_COMBOS_SHOELESS_WOMAN') &&
     avatarAssetsSrc.includes('wantsShoeSwap'),
   'shoeless painted looks enable clean footwear overlay swap',
+);
+assert(
+  avatarAssetsSrc.includes('FITTED_SHOE_COMBOS') &&
+    avatarAssetsSrc.includes('FITTED_SHOE_COMBOS_WOMAN') &&
+    avatarAssetsSrc.includes('isPaintedDefaultShoe') &&
+    avatarAssetsSrc.includes("combo-tshirt-jeans-heels.png") &&
+    avatarAssetsSrc.includes("combo-tshirt-jeans-boots.png") &&
+    avatarAssetsSrc.includes("combo-tshirt-shorts.png") &&
+    avatarAssetsSrc.includes(
+      "'p-tshirt-white|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans.png')",
+    ) &&
+    avatarAssetsSrc.includes('אף פעם לא מדביקים cutout נעליים צף'),
+  'painted sneaker/heel/boot/shorts combos; no floating shoe cutouts',
+);
+assert(
+  existsSync(
+    join(__smokeDir, '../assets/images/fit/man/combo-polo-jeans.png'),
+  ) &&
+    existsSync(
+      join(__smokeDir, '../assets/images/fit/woman/combo-tshirt-jeans.png'),
+    ) &&
+    existsSync(
+      join(
+        __smokeDir,
+        '../assets/images/fit/woman/combo-tshirt-jeans-heels.png',
+      ),
+    ) &&
+    existsSync(
+      join(__smokeDir, '../assets/images/fit/man/combo-tshirt-jeans-boots.png'),
+    ),
+  'painted shod combo PNGs on disk (sneakers/heels/boots)',
 );
 assert(
   existsSync(
