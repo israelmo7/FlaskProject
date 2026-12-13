@@ -15,7 +15,7 @@ import {
   SIZE_OPTIONS_BY_CATEGORY,
   WARDROBE_ITEMS,
   WEIGHT_RANGE,
-  categoryToSlot,
+  wardrobeItemSlot,
   normalizeAdultPersona,
   outfitSummary,
   personaToGenderFilter,
@@ -93,7 +93,7 @@ export default function AvatarScreen() {
       subcategory: selectedItem.subcategory,
       color: selectedItem.color,
       size: selectedSize,
-      slot: categoryToSlot(selectedItem.category),
+      slot: wardrobeItemSlot(selectedItem),
     };
     setLayers((prev) => wearPiece(prev, piece));
     updatePreferredSize(selectedSize);
@@ -112,7 +112,8 @@ export default function AvatarScreen() {
       layers.dress ||
       layers.outer ||
       layers.shoes ||
-      layers.hat;
+      layers.hat ||
+      layers.glasses;
     if (!focus) {
       Alert.alert(he.chooseGarmentAlert);
       return;

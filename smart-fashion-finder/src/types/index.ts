@@ -6,7 +6,8 @@ export type GarmentCategory =
   | 'Shoes'
   | 'Underwear'
   | 'Hats'
-  | 'Socks';
+  | 'Socks'
+  | 'Accessories';
 export type GenderFilter = 'Men' | 'Women' | 'Unisex';
 export type DistanceRadius = 1 | 5 | 10;
 export type StockStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
@@ -25,7 +26,14 @@ export type AvatarPersona =
 /** מבנה גוף — ניסוח עדין */
 export type BodyBuild = 'slim' | 'average' | 'full' | 'plus';
 
-export type OutfitSlot = 'top' | 'bottom' | 'outer' | 'shoes' | 'dress' | 'hat';
+export type OutfitSlot =
+  | 'top'
+  | 'bottom'
+  | 'outer'
+  | 'shoes'
+  | 'dress'
+  | 'hat'
+  | 'glasses';
 
 /** מצב חיפוש לפי מיקום בדף הבית */
 export type LocationSearchMode = 'nearby' | 'other' | 'onTheWay';
@@ -54,6 +62,7 @@ export interface OutfitLayers {
   shoes?: OutfitPiece;
   dress?: OutfitPiece;
   hat?: OutfitPiece;
+  glasses?: OutfitPiece;
 }
 
 export interface AvatarProfile {

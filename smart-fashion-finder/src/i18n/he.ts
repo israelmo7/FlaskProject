@@ -132,6 +132,7 @@ export const he = {
   catDresses: 'שמלות',
   catUnderwear: 'הלבשה תחתונה',
   catHats: 'כובעים',
+  catAccessories: 'אביזרים',
   catSocks: 'גרביים',
   catShoes: 'נעליים',
   catBottoms: 'תחתונים',
@@ -250,6 +251,7 @@ export const categoryLabel: Record<string, string> = {
   Dresses: he.catDresses,
   Underwear: he.catUnderwear,
   Hats: he.catHats,
+  Accessories: he.catAccessories,
   Socks: he.catSocks,
   Shoes: he.catShoes,
 };

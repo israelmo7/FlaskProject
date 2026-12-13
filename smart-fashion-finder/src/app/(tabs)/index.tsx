@@ -28,7 +28,11 @@ import { PRODUCTS, areaLabelForId, type ProductCard } from '@/data/catalog';
 import { useGarmentRecognition } from '@/hooks/useGarmentRecognition';
 import { useSavedProfile } from '@/hooks/useSavedProfile';
 import { he } from '@/i18n/he';
-import { isVtonPocGarment, requestVtonTryOn } from '@/services/vton';
+import {
+  isVtonShopGarment,
+  requestVtonTryOn,
+  vtonCategoryForGarment,
+} from '@/services/vton';
 import type {
   GarmentAnalysis,
   GarmentCategory,
@@ -149,7 +153,14 @@ export default function HomeScreen() {
   };
 
   const onVtonTryOn = async (product: ProductCard, size: string) => {
-    if (!isVtonPocGarment(product.id)) return;
+    if (
+      !isVtonShopGarment({
+        catalogId: product.id,
+        category: product.category,
+      })
+    ) {
+      return;
+    }
     updatePreferredSize(size);
     dressPiece(productToPiece(product, size));
     setVtonLoading(true);
@@ -158,7 +169,7 @@ export default function HomeScreen() {
       const result = await requestVtonTryOn({
         persona: profile.persona,
         garmentId: product.id,
-        category: 'upper_body',
+        category: vtonCategoryForGarment(product.category),
         garmentDes: product.title,
         yaw: 0,
       });
@@ -342,7 +353,11 @@ export default function HomeScreen() {
           onRemovePiece={(piece) => {
             setLayers((prev) => removeSlot(prev, piece.slot));
             const id = catalogIdFromPieceId(piece.id);
-            if (isVtonPocGarment(id)) {
+            if (
+              isVtonShopGarment({
+                catalogId: id,
+              })
+            ) {
               setVtonHeroUri(null);
               setVtonStatus(null);
             }

@@ -33,12 +33,13 @@ const OUTERWEAR_BY_PERSONA: Record<
       translateY: 0,
       preferOpenFrontCutout: false,
     },
+    // מעט רחב יותר — כיסוי שרוולים/כתפיים מלא ב־cutout fallback
     cutout: {
-      scaleX: 1,
-      scaleY: 1,
+      scaleX: 1.04,
+      scaleY: 1.01,
       translateX: 0,
-      translateY: 0.06,
-      preferOpenFrontCutout: false,
+      translateY: 0.008,
+      preferOpenFrontCutout: true,
     },
   },
   woman: {
@@ -50,11 +51,11 @@ const OUTERWEAR_BY_PERSONA: Record<
       preferOpenFrontCutout: false,
     },
     cutout: {
-      scaleX: 1,
-      scaleY: 1,
+      scaleX: 1.05,
+      scaleY: 1.01,
       translateX: 0,
-      translateY: 0.055,
-      preferOpenFrontCutout: false,
+      translateY: 0.01,
+      preferOpenFrontCutout: true,
     },
   },
   teenBoy: {
@@ -130,9 +131,19 @@ export function outerwearRulesFor(
 ): OuterwearLayoutRules {
   const row = OUTERWEAR_BY_PERSONA[persona] ?? OUTERWEAR_BY_PERSONA.man;
   const rules = mode === 'baked' ? row.baked : row.cutout;
+  // Adults: cutouts already on Standard Fit grid — honor configured translateY (often 0).
+  // Kids: keep a small neckline floor so floating cutouts don't cover the face.
+  const needsNecklineFloor =
+    mode === 'cutout' &&
+    (persona === 'boy' ||
+      persona === 'girl' ||
+      persona === 'teenBoy' ||
+      persona === 'teenGirl');
   return {
     ...rules,
-    translateY: Math.max(rules.translateY, mode === 'cutout' ? OUTERWEAR_NECKLINE_MIN_Y : 0),
+    translateY: needsNecklineFloor
+      ? Math.max(rules.translateY, OUTERWEAR_NECKLINE_MIN_Y)
+      : rules.translateY,
   };
 }
 
@@ -147,10 +158,13 @@ export const OPEN_FRONT_OUTER_IDS = new Set([
   'p-cardigan',
 ]);
 
-/** Open-front cutout כבוי לבוגרים — Fitted Look עדיף */
+/**
+ * Open-front cutout כשיש Top מתחת למעיל — מרכז החזה שקוף כדי שהחולצה תיראה.
+ * בלי Top — Fitted Look / baked עדיף (מעיל סגור על הדמות).
+ */
 export function shouldUseOpenFrontOuter(
-  _catalogId: string,
-  _hasTopUnder: boolean,
+  catalogId: string,
+  hasTopUnder: boolean,
 ): boolean {
-  return false;
+  return hasTopUnder && OPEN_FRONT_OUTER_IDS.has(catalogId);
 }

@@ -128,59 +128,71 @@ export const FITTED_LOOKS_MAN: Record<string, ImageSourcePropType> = {
   'p-blazer': require('../../assets/images/fit/man/p-denim-jkt.png'),
   'p-coat': require('../../assets/images/fit/man/p-leather.png'),
   'p-skirt': require('../../assets/images/fit/woman/p-dress.png'),
+  'p-dress': require('../../assets/images/fit/woman/p-dress.png'),
   'p-cap': require('../../assets/images/fit/man/p-hat.png'),
   'p-sandals': require('../../assets/images/fit/man/p-sneakers.png'),
+  'p-tank': require('../../assets/images/fit/man/p-tank.png'),
+  'p-heels': require('../../assets/images/fit/man/p-heels.png'),
+  'p-flipflops': require('../../assets/images/fit/man/p-flipflops.png'),
+  'p-boxers': require('../../assets/images/fit/man/p-boxers.png'),
+  'p-bra': require('../../assets/images/fit/man/p-bra.png'),
+  'p-beanie': require('../../assets/images/fit/man/p-beanie.png'),
+  'p-glasses': require('../../assets/images/fit/man/p-glasses.png'),
 };
 
 /**
- * Fitted Looks — אישה.
- *
- * ייעודיים: dress / suit / linen. השאר = placeholders מנכסים קיימים
- * (כולל לוקים של גבר כגיבוי זמני) עד שיועלו PNG של אישה.
- *
- * הוספת PNG ייעודי:
- * `'p-tshirt': require('../../assets/images/fit/woman/p-tshirt.png'),`
+ * Fitted Looks — אישה (רק נכסי אישה / בסיס אישה+cutout).
+ * אין נפילה לגוף גבר — כל מזהה ארון מכוסה כדי שבגדים לא ייעלמו.
  */
 export const FITTED_LOOKS_WOMAN: Record<string, ImageSourcePropType> = {
   'p-dress': require('../../assets/images/fit/woman/p-dress.png'),
   'p-skirt': require('../../assets/images/fit/woman/p-dress.png'),
   'p-suit': require('../../assets/images/fit/turn/woman_suit_0.png'),
-  'p-linen': require('../../assets/images/fit/turn/woman_linen_jeans_0.png'),
-  // placeholders — reused existing assets (no new PNGs)
-  'p-tshirt': require('../../assets/images/fit/man/p-tshirt.png'),
-  'p-tshirt-white': require('../../assets/images/fit/man/p-oxford.png'),
-  'p-tshirt-navy': require('../../assets/images/fit/man/p-tshirt.png'),
-  'p-hoodie': require('../../assets/images/fit/man/p-hoodie.png'),
-  'p-hoodie-black': require('../../assets/images/fit/man/p-hoodie.png'),
-  'p-oxford': require('../../assets/images/fit/man/p-oxford.png'),
-  'p-turtleneck': require('../../assets/images/fit/man/p-turtleneck.png'),
-  'p-cardigan': require('../../assets/images/fit/man/p-turtleneck.png'),
-  'p-polo': require('../../assets/images/fit/man/p-polo.png'),
-  'p-tee-stripe': require('../../assets/images/fit/man/p-polo.png'),
-  'p-jeans': require('../../assets/images/fit/man/p-jeans.png'),
-  'p-jeans-black': require('../../assets/images/fit/man/p-jeans.png'),
-  'p-jeans-light': require('../../assets/images/fit/man/p-jeans.png'),
-  'p-shorts': require('../../assets/images/fit/man/p-shorts.png'),
-  'p-cargo': require('../../assets/images/fit/man/p-cargo.png'),
-  'p-sport': require('../../assets/images/fit/man/p-sport.png'),
-  'p-joggers': require('../../assets/images/fit/man/p-sport.png'),
-  'p-chinos': require('../../assets/images/fit/man/p-chinos.png'),
-  'p-swim': require('../../assets/images/fit/man/p-swim.png'),
-  'p-denim-jkt': require('../../assets/images/fit/man/p-denim-jkt.png'),
-  'p-blazer': require('../../assets/images/fit/man/p-denim-jkt.png'),
-  'p-leather': require('../../assets/images/fit/man/p-leather.png'),
-  'p-coat': require('../../assets/images/fit/man/p-leather.png'),
-  'p-bomber': require('../../assets/images/fit/man/p-bomber.png'),
-  'p-sneakers': require('../../assets/images/fit/man/p-sneakers.png'),
-  'p-sandals': require('../../assets/images/fit/man/p-sneakers.png'),
-  'p-boots': require('../../assets/images/fit/man/p-boots.png'),
-  'p-hat': require('../../assets/images/fit/man/p-hat.png'),
-  'p-cap': require('../../assets/images/fit/man/p-hat.png'),
+  'p-linen': require('../../assets/images/fit/woman/p-linen.png'),
+  'p-tshirt': require('../../assets/images/fit/woman/p-tshirt.png'),
+  'p-tshirt-navy': require('../../assets/images/fit/woman/p-tshirt.png'),
+  'p-oxford': require('../../assets/images/fit/woman/p-oxford.png'),
+  'p-tshirt-white': require('../../assets/images/fit/woman/p-tshirt-white.png'),
+  'p-jeans': require('../../assets/images/fit/woman/p-jeans.png'),
+  'p-jeans-black': require('../../assets/images/fit/woman/p-jeans-black.png'),
+  'p-jeans-light': require('../../assets/images/fit/woman/p-jeans.png'),
+  'p-hoodie': require('../../assets/images/fit/woman/p-hoodie.png'),
+  'p-hoodie-black': require('../../assets/images/fit/woman/p-hoodie-black.png'),
+  'p-turtleneck': require('../../assets/images/fit/woman/p-turtleneck.png'),
+  'p-polo': require('../../assets/images/fit/woman/p-polo.png'),
+  'p-cardigan': require('../../assets/images/fit/woman/p-turtleneck.png'),
+  'p-tee-stripe': require('../../assets/images/fit/woman/p-polo.png'),
+  'p-shorts': require('../../assets/images/fit/woman/p-shorts.png'),
+  'p-cargo': require('../../assets/images/fit/woman/p-cargo.png'),
+  'p-sport': require('../../assets/images/fit/woman/p-sport.png'),
+  'p-chinos': require('../../assets/images/fit/woman/p-chinos.png'),
+  'p-swim': require('../../assets/images/fit/woman/p-swim.png'),
+  'p-joggers': require('../../assets/images/fit/woman/p-joggers.png'),
+  'p-denim-jkt': require('../../assets/images/fit/woman/p-denim-jkt.png'),
+  'p-leather': require('../../assets/images/fit/woman/p-leather.png'),
+  'p-bomber': require('../../assets/images/fit/woman/p-bomber.png'),
+  'p-blazer': require('../../assets/images/fit/woman/p-blazer.png'),
+  'p-coat': require('../../assets/images/fit/woman/p-leather.png'),
+  'p-sneakers': require('../../assets/images/fit/woman/p-sneakers.png'),
+  'p-sandals': require('../../assets/images/fit/woman/p-sneakers.png'),
+  'p-boots': require('../../assets/images/fit/woman/p-boots.png'),
+  'p-hat': require('../../assets/images/fit/woman/p-hat.png'),
+  'p-cap': require('../../assets/images/fit/woman/p-hat.png'),
   'p-underwear': require('../../assets/images/bases/turn/woman_0.png'),
   'p-socks': require('../../assets/images/bases/turn/woman_0.png'),
+  'p-tank': require('../../assets/images/fit/woman/p-tank.png'),
+  'p-heels': require('../../assets/images/fit/woman/p-heels.png'),
+  'p-flipflops': require('../../assets/images/fit/woman/p-flipflops.png'),
+  'p-boxers': require('../../assets/images/fit/woman/p-boxers.png'),
+  'p-bra': require('../../assets/images/fit/woman/p-bra.png'),
+  'p-beanie': require('../../assets/images/fit/woman/p-beanie.png'),
+  'p-glasses': require('../../assets/images/fit/woman/p-glasses.png'),
 };
 
-/** קומבואים מצוירים — מפתח topId|bottomId או outerId|bottomId */
+/** מזהים שיש להם Fitted Look אמיתי לאישה (לא placeholder מגבר) */
+export const WOMAN_OWNED_FITTED_IDS = new Set(Object.keys(FITTED_LOOKS_WOMAN));
+
+/** קומבואים מצוירים — גבר. מפתח topId|bottomId או outerId|bottomId */
 export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
   'p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-jeans_0.png'),
   'p-hoodie|p-jeans': require('../../assets/images/fit/man/combo-hoodie-jeans.png'),
@@ -190,7 +202,97 @@ export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
   'p-denim-jkt|p-jeans': require('../../assets/images/fit/man/combo-denim-jkt-jeans.png'),
   'p-leather|p-jeans': require('../../assets/images/fit/man/combo-leather-jeans.png'),
   'p-bomber|p-jeans': require('../../assets/images/fit/man/combo-bomber-jeans.png'),
+  'p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos.png'),
+  'p-polo|p-jeans': require('../../assets/images/fit/man/combo-turtleneck-jeans.png'),
+  'p-hoodie|p-chinos': require('../../assets/images/fit/man/combo-hoodie-jeans.png'),
+  'p-tshirt|p-shorts': require('../../assets/images/fit/man/combo-tshirt-jeans_0.png'),
+  'p-linen|p-jeans': require('../../assets/images/fit/man/combo-oxford-jeans.png'),
+  'p-blazer|p-jeans': require('../../assets/images/fit/man/combo-denim-jkt-jeans.png'),
+  'p-coat|p-jeans': require('../../assets/images/fit/man/combo-leather-jeans.png'),
 };
+
+/** קומבואים מצוירים — אישה בלבד */
+export const FITTED_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
+  'p-tshirt|p-jeans': require('../../assets/images/fit/woman/p-tshirt.png'),
+  'p-oxford|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
+  'p-tshirt-white|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
+  'p-linen|p-jeans': require('../../assets/images/fit/woman/combo-linen-jeans.png'),
+  'p-hoodie|p-jeans': require('../../assets/images/fit/woman/combo-hoodie-jeans.png'),
+  'p-hoodie-black|p-jeans': require('../../assets/images/fit/woman/combo-hoodie-jeans.png'),
+  'p-turtleneck|p-jeans': require('../../assets/images/fit/woman/combo-turtleneck-jeans.png'),
+  'p-polo|p-jeans': require('../../assets/images/fit/woman/combo-polo-jeans.png'),
+  'p-oxford|p-chinos': require('../../assets/images/fit/woman/combo-oxford-chinos.png'),
+  'p-tshirt|p-cargo': require('../../assets/images/fit/woman/combo-tshirt-cargo.png'),
+  'p-denim-jkt|p-jeans': require('../../assets/images/fit/woman/combo-denim-jkt-jeans.png'),
+  'p-leather|p-jeans': require('../../assets/images/fit/woman/combo-leather-jeans.png'),
+  'p-bomber|p-jeans': require('../../assets/images/fit/woman/combo-bomber-jeans.png'),
+  'p-hoodie|p-chinos': require('../../assets/images/fit/woman/combo-hoodie-chinos.png'),
+  'p-tshirt|p-shorts': require('../../assets/images/fit/woman/combo-tshirt-shorts.png'),
+  'p-blazer|p-jeans': require('../../assets/images/fit/woman/combo-denim-jkt-jeans.png'),
+  'p-coat|p-jeans': require('../../assets/images/fit/woman/combo-leather-jeans.png'),
+};
+
+/**
+ * קומבו תלת־שכבתי מצויר — גבר. מפתח outerId|topId|bottomId
+ */
+export const FITTED_TRIPLE_COMBOS: Record<string, ImageSourcePropType> = {
+  'p-bomber|p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-jeans-bomber.png'),
+  'p-denim-jkt|p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-jeans-denim.png'),
+  'p-leather|p-tshirt|p-jeans': require('../../assets/images/fit/man/combo-tshirt-cargo-leather.png'),
+  'p-leather|p-tshirt|p-cargo': require('../../assets/images/fit/man/combo-tshirt-cargo-leather.png'),
+  'p-denim-jkt|p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos-denim.png'),
+  'p-blazer|p-oxford|p-chinos': require('../../assets/images/fit/man/combo-oxford-chinos-denim.png'),
+  // מעילים בלי triple מצויר מדויק → combo top|bottom + open-front overlay (לא מחליפים בומבר בג׳ינס ג׳קט)
+};
+
+/** תלת־שכבתי — אישה */
+export const FITTED_TRIPLE_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
+  'p-bomber|p-tshirt|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans-bomber.png'),
+  'p-leather|p-tshirt|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans-leather.png'),
+  'p-denim-jkt|p-tshirt|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans-denim.png'),
+  'p-denim-jkt|p-oxford|p-chinos': require('../../assets/images/fit/woman/combo-oxford-chinos-denim.png'),
+  'p-blazer|p-oxford|p-chinos': require('../../assets/images/fit/woman/combo-oxford-chinos-denim.png'),
+  'p-bomber|p-oxford|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans-bomber.png'),
+  'p-leather|p-tshirt|p-cargo': require('../../assets/images/fit/woman/combo-tshirt-jeans-leather.png'),
+};
+
+/**
+ * קומבואים מצוירים בלי נעליים — מאפשרים החלפת cutout נעליים נקייה.
+ * בשימוש כש־layers.shoes מוגדר (לא גרביים).
+ */
+export const FITTED_COMBOS_SHOELESS: Record<string, ImageSourcePropType> = {
+  'p-tshirt|p-jeans': require('../../assets/images/fit/shoeless/man/combo-tshirt-jeans.png'),
+  'p-hoodie|p-jeans': require('../../assets/images/fit/shoeless/man/combo-hoodie-jeans.png'),
+  'p-turtleneck|p-jeans': require('../../assets/images/fit/shoeless/man/combo-turtleneck-jeans.png'),
+  'p-oxford|p-jeans': require('../../assets/images/fit/shoeless/man/combo-oxford-jeans.png'),
+  'p-oxford|p-chinos': require('../../assets/images/fit/shoeless/man/combo-oxford-chinos.png'),
+  'p-polo|p-jeans': require('../../assets/images/fit/shoeless/man/combo-turtleneck-jeans.png'),
+  'p-linen|p-jeans': require('../../assets/images/fit/shoeless/man/combo-oxford-jeans.png'),
+  'p-tee-stripe|p-jeans': require('../../assets/images/fit/shoeless/man/combo-turtleneck-jeans.png'),
+};
+
+export const FITTED_COMBOS_SHOELESS_WOMAN: Record<string, ImageSourcePropType> = {
+  'p-tshirt|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-tshirt-jeans.png'),
+  'p-hoodie|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-hoodie-jeans.png'),
+  'p-turtleneck|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-turtleneck-jeans.png'),
+  'p-oxford|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-oxford-jeans.png'),
+  'p-oxford|p-chinos': require('../../assets/images/fit/shoeless/woman/combo-oxford-chinos.png'),
+  'p-polo|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-polo-jeans.png'),
+  'p-linen|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-linen-jeans.png'),
+  'p-tee-stripe|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-polo-jeans.png'),
+};
+
+export const FITTED_TRIPLE_SHOELESS: Record<string, ImageSourcePropType> = {
+  'p-bomber|p-tshirt|p-jeans': require('../../assets/images/fit/shoeless/man/combo-tshirt-jeans-bomber.png'),
+  'p-denim-jkt|p-tshirt|p-jeans': require('../../assets/images/fit/shoeless/man/combo-tshirt-jeans-denim.png'),
+};
+
+export const FITTED_TRIPLE_SHOELESS_WOMAN: Record<string, ImageSourcePropType> = {
+  'p-bomber|p-tshirt|p-jeans': require('../../assets/images/fit/shoeless/woman/combo-tshirt-jeans-bomber.png'),
+};
+
+/** שמלה בלי נעליים — אישה */
+export const FITTED_DRESS_SHOELESS_WOMAN: ImageSourcePropType = require('../../assets/images/fit/shoeless/woman/p-dress.png');
 
 /** קומבו טי+ג׳ינס עם פריימי 180° */
 export const COMBO_TSHIRT_JEANS: Partial<Record<TurnYaw, ImageSourcePropType>> = {
@@ -226,10 +328,101 @@ const FITTED_TURN_LOOKS: Record<
     90: require('../../assets/images/fit/turn/man_tshirt_jeans_90.png'),
     180: require('../../assets/images/fit/turn/man_tshirt_jeans_180.png'),
   },
+  'woman|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_tshirt_jeans_180.png'),
+  },
   'woman|p-linen|p-jeans': {
     0: require('../../assets/images/fit/turn/woman_linen_jeans_0.png'),
     90: require('../../assets/images/fit/turn/woman_linen_jeans_90.png'),
     180: require('../../assets/images/fit/turn/woman_linen_jeans_180.png'),
+  },
+  'man|p-linen|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_linen_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_linen_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_linen_jeans_180.png'),
+  },
+  'man|p-polo|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_polo_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_polo_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_polo_jeans_180.png'),
+  },
+  'woman|p-polo|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_polo_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_polo_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_polo_jeans_180.png'),
+  },
+  'man|p-blazer|p-oxford|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_blazer_oxford_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_blazer_oxford_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_blazer_oxford_jeans_180.png'),
+  },
+  'woman|p-blazer|p-oxford|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_blazer_oxford_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_blazer_oxford_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_blazer_oxford_jeans_180.png'),
+  },
+  'man|p-hoodie|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_hoodie_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_hoodie_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_hoodie_jeans_180.png'),
+  },
+  'woman|p-hoodie|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_hoodie_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_hoodie_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_hoodie_jeans_180.png'),
+  },
+  'man|p-turtleneck|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_turtleneck_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_turtleneck_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_turtleneck_jeans_180.png'),
+  },
+  'woman|p-turtleneck|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_turtleneck_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_turtleneck_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_turtleneck_jeans_180.png'),
+  },
+  'man|p-oxford|p-chinos': {
+    0: require('../../assets/images/fit/turn/man_oxford_chinos_0.png'),
+    90: require('../../assets/images/fit/turn/man_oxford_chinos_90.png'),
+    180: require('../../assets/images/fit/turn/man_oxford_chinos_180.png'),
+  },
+  'woman|p-dress': {
+    0: require('../../assets/images/fit/turn/woman_dress_0.png'),
+    90: require('../../assets/images/fit/turn/woman_dress_90.png'),
+    180: require('../../assets/images/fit/turn/woman_dress_180.png'),
+  },
+  // —— תלת־שכבתי עם מעיל (פריימי סיבוב) ——
+  'man|p-bomber|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_bomber_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_bomber_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_bomber_tshirt_jeans_180.png'),
+  },
+  'woman|p-bomber|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_bomber_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_bomber_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_bomber_tshirt_jeans_180.png'),
+  },
+  'man|p-denim-jkt|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_denim_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_denim_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_denim_tshirt_jeans_180.png'),
+  },
+  'woman|p-denim-jkt|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_denim_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_denim_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_denim_tshirt_jeans_180.png'),
+  },
+  'man|p-leather|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/man_leather_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/man_leather_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/man_leather_tshirt_jeans_180.png'),
+  },
+  'woman|p-leather|p-tshirt|p-jeans': {
+    0: require('../../assets/images/fit/turn/woman_leather_tshirt_jeans_0.png'),
+    90: require('../../assets/images/fit/turn/woman_leather_tshirt_jeans_90.png'),
+    180: require('../../assets/images/fit/turn/woman_leather_tshirt_jeans_180.png'),
   },
 };
 
@@ -241,14 +434,76 @@ function fittedTurnKey(
   const bottomId = pieceCatalogId(layers.bottom);
   const outerId = pieceCatalogId(layers.outer);
   const dressId = pieceCatalogId(layers.dress);
+  // שמלה עם פריימי סיבוב (אישה)
+  if (dressId === 'p-dress' || dressId === 'p-skirt') {
+    return `${persona}|p-dress`;
+  }
   if (dressId) return null;
   if (outerId === 'p-suit') return `${persona}|p-suit`;
+
+  const top = catalogAliasTarget(topId ?? '') || topId;
+  const bottom = catalogAliasTarget(bottomId ?? '') || bottomId;
+  // outer: שומרים id אמיתי לבלייזר/מעיל; alias רק לגיבוי turn
+  const outerRaw = outerId;
+  const outer = outerRaw ? catalogAliasTarget(outerRaw) : null;
+
+  // תלת־שכבתי עם מעיל — פריימי סיבוב מצוירים
+  if (outerRaw && top === 'p-tshirt' && bottom === 'p-jeans') {
+    if (
+      outerRaw === 'p-bomber' ||
+      outerRaw === 'p-denim-jkt' ||
+      outerRaw === 'p-leather' ||
+      outer === 'p-bomber' ||
+      outer === 'p-denim-jkt' ||
+      outer === 'p-leather'
+    ) {
+      const oKey =
+        outerRaw === 'p-bomber' ||
+        outerRaw === 'p-denim-jkt' ||
+        outerRaw === 'p-leather'
+          ? outerRaw
+          : outer!;
+      return `${persona}|${oKey}|p-tshirt|p-jeans`;
+    }
+  }
+  // בלייזר + אוקספורד + ג׳ינס (לפני alias ל־denim)
+  if (
+    (outerRaw === 'p-blazer' || outer === 'p-blazer') &&
+    top === 'p-oxford' &&
+    bottom === 'p-jeans'
+  ) {
+    return `${persona}|p-blazer|p-oxford|p-jeans`;
+  }
+
+  // מעיל אחר מעל שכבות — בלי turn frames ייעודיים
   if (outerId) return null;
-  if (topId === 'p-tshirt' && bottomId === 'p-jeans') {
+
+  if (
+    (topId === 'p-tshirt' ||
+      topId === 'p-tshirt-white' ||
+      topId === 'p-tshirt-navy' ||
+      top === 'p-tshirt') &&
+    bottom === 'p-jeans'
+  ) {
     return `${persona}|p-tshirt|p-jeans`;
   }
-  if (topId === 'p-linen' && bottomId === 'p-jeans') {
+  if (
+    (topId === 'p-hoodie' || topId === 'p-hoodie-black' || top === 'p-hoodie') &&
+    bottom === 'p-jeans'
+  ) {
+    return `${persona}|p-hoodie|p-jeans`;
+  }
+  if ((top === 'p-turtleneck' || topId === 'p-cardigan') && bottom === 'p-jeans') {
+    return `${persona}|p-turtleneck|p-jeans`;
+  }
+  if (top === 'p-oxford' && bottom === 'p-chinos') {
+    return `${persona}|p-oxford|p-chinos`;
+  }
+  if (top === 'p-linen' && bottom === 'p-jeans') {
     return `${persona}|p-linen|p-jeans`;
+  }
+  if ((top === 'p-polo' || topId === 'p-tee-stripe') && bottom === 'p-jeans') {
+    return `${persona}|p-polo|p-jeans`;
   }
   return null;
 }
@@ -308,7 +563,7 @@ export const GARMENT_LAYER_IMAGES: Record<string, ImageSourcePropType> = {
   'p-shorts': require('../../assets/images/layers/cutouts/shorts.png'),
   'p-cargo': require('../../assets/images/layers/cutouts/cargo.png'),
   'p-sport': require('../../assets/images/layers/cutouts/sport.png'),
-  'p-chinos': require('../../assets/images/layers/cutouts/cargo.png'),
+  'p-chinos': require('../../assets/images/layers/cutouts/chinos.png'),
   'p-swim': require('../../assets/images/layers/cutouts/swim.png'),
   'p-denim-jkt': require('../../assets/images/layers/cutouts/denim-jkt.png'),
   'p-leather': require('../../assets/images/layers/cutouts/leather.png'),
@@ -321,10 +576,14 @@ export const GARMENT_LAYER_IMAGES: Record<string, ImageSourcePropType> = {
   'p-dress': require('../../assets/images/layers/cutouts/dress.png'),
   'p-skirt': require('../../assets/images/layers/cutouts/dress.png'),
   'p-sneakers': require('../../assets/images/layers/cutouts/sneakers.png'),
-  'p-sandals': require('../../assets/images/layers/cutouts/sneakers.png'),
-  'p-boots': require('../../assets/images/layers/cutouts/sneakers.png'),
+  'p-sandals': require('../../assets/images/layers/cutouts/sandals.png'),
+  'p-boots': require('../../assets/images/layers/cutouts/boots.png'),
+  'p-heels': require('../../assets/images/layers/cutouts/heels.png'),
+  'p-flipflops': require('../../assets/images/layers/cutouts/flipflops.png'),
   'p-hat': require('../../assets/images/layers/cutouts/hat.png'),
   'p-cap': require('../../assets/images/layers/cutouts/hat.png'),
+  'p-beanie': require('../../assets/images/layers/cutouts/beanie.png'),
+  'p-glasses': require('../../assets/images/layers/cutouts/glasses.png'),
   'p-suit': require('../../assets/images/fit/turn/man_suit_0.png'),
   'p-blazer': require('../../assets/images/layers/cutouts/denim-jkt.png'),
   'p-blazer-open': require('../../assets/images/layers/cutouts/denim-jkt-open.png'),
@@ -333,19 +592,87 @@ export const GARMENT_LAYER_IMAGES: Record<string, ImageSourcePropType> = {
   'p-joggers': require('../../assets/images/layers/cutouts/sport.png'),
   'p-cardigan': require('../../assets/images/layers/cutouts/turtleneck.png'),
   'p-tee-stripe': require('../../assets/images/layers/cutouts/polo.png'),
+  'p-tank': require('../../assets/images/layers/cutouts/tank.png'),
   'p-tshirt-white': require('../../assets/images/layers/cutouts/oxford.png'),
   'p-tshirt-navy': require('../../assets/images/layers/cutouts/tshirt.png'),
   'p-hoodie-black': require('../../assets/images/layers/cutouts/hoodie.png'),
   'p-hoodie-black-open': require('../../assets/images/layers/cutouts/hoodie-open.png'),
   'p-jeans-black': require('../../assets/images/layers/cutouts/jeans.png'),
   'p-jeans-light': require('../../assets/images/layers/cutouts/jeans.png'),
+  'p-boxers': require('../../assets/images/layers/cutouts/boxers.png'),
+  'p-bra': require('../../assets/images/layers/cutouts/bra.png'),
+};
+
+/**
+ * Cutouts מיושרים לפרופורציות אישה (כתפיים/מותן/רגליים) — לא מתיחה של גבר.
+ * מפתחות זהים ל־GARMENT_LAYER_IMAGES; חסר → נפילה לגבר.
+ */
+export const GARMENT_LAYER_IMAGES_WOMAN: Record<string, ImageSourcePropType> = {
+  'p-tshirt': require('../../assets/images/layers/cutouts/woman/tshirt.png'),
+  'p-hoodie': require('../../assets/images/layers/cutouts/woman/hoodie.png'),
+  'p-hoodie-open': require('../../assets/images/layers/cutouts/woman/hoodie-open.png'),
+  'p-oxford': require('../../assets/images/layers/cutouts/woman/oxford.png'),
+  'p-turtleneck': require('../../assets/images/layers/cutouts/woman/turtleneck.png'),
+  'p-polo': require('../../assets/images/layers/cutouts/woman/polo.png'),
+  'p-linen': require('../../assets/images/layers/cutouts/woman/linen.png'),
+  'p-tank': require('../../assets/images/layers/cutouts/woman/tank.png'),
+  'p-jeans': require('../../assets/images/layers/cutouts/woman/jeans.png'),
+  'p-shorts': require('../../assets/images/layers/cutouts/woman/shorts.png'),
+  'p-cargo': require('../../assets/images/layers/cutouts/woman/cargo.png'),
+  'p-sport': require('../../assets/images/layers/cutouts/woman/sport.png'),
+  'p-chinos': require('../../assets/images/layers/cutouts/woman/chinos.png'),
+  'p-swim': require('../../assets/images/layers/cutouts/woman/swim.png'),
+  'p-denim-jkt': require('../../assets/images/layers/cutouts/woman/denim-jkt.png'),
+  'p-denim-jkt-open': require('../../assets/images/layers/cutouts/woman/denim-jkt-open.png'),
+  'p-leather': require('../../assets/images/layers/cutouts/woman/leather.png'),
+  'p-leather-open': require('../../assets/images/layers/cutouts/woman/leather-open.png'),
+  'p-bomber': require('../../assets/images/layers/cutouts/woman/bomber.png'),
+  'p-bomber-open': require('../../assets/images/layers/cutouts/woman/bomber-open.png'),
+  'p-blazer': require('../../assets/images/layers/cutouts/woman/blazer.png'),
+  'p-blazer-open': require('../../assets/images/layers/cutouts/woman/blazer-open.png'),
+  'p-coat': require('../../assets/images/layers/cutouts/woman/leather.png'),
+  'p-coat-open': require('../../assets/images/layers/cutouts/woman/leather-open.png'),
+  'p-dress': require('../../assets/images/layers/cutouts/woman/dress.png'),
+  'p-skirt': require('../../assets/images/layers/cutouts/woman/dress.png'),
+  'p-sneakers': require('../../assets/images/layers/cutouts/woman/sneakers.png'),
+  'p-sandals': require('../../assets/images/layers/cutouts/woman/sandals.png'),
+  'p-boots': require('../../assets/images/layers/cutouts/woman/boots.png'),
+  'p-heels': require('../../assets/images/layers/cutouts/woman/heels.png'),
+  'p-flipflops': require('../../assets/images/layers/cutouts/woman/flipflops.png'),
+  'p-hat': require('../../assets/images/layers/cutouts/woman/hat.png'),
+  'p-cap': require('../../assets/images/layers/cutouts/woman/hat.png'),
+  'p-beanie': require('../../assets/images/layers/cutouts/woman/beanie.png'),
+  'p-glasses': require('../../assets/images/layers/cutouts/woman/glasses.png'),
+  'p-joggers': require('../../assets/images/layers/cutouts/woman/sport.png'),
+  'p-cardigan': require('../../assets/images/layers/cutouts/woman/turtleneck.png'),
+  'p-tee-stripe': require('../../assets/images/layers/cutouts/woman/polo.png'),
+  'p-tshirt-white': require('../../assets/images/layers/cutouts/woman/oxford.png'),
+  'p-tshirt-navy': require('../../assets/images/layers/cutouts/woman/tshirt.png'),
+  'p-hoodie-black': require('../../assets/images/layers/cutouts/woman/hoodie.png'),
+  'p-hoodie-black-open': require('../../assets/images/layers/cutouts/woman/hoodie-open.png'),
+  'p-jeans-black': require('../../assets/images/layers/cutouts/woman/jeans.png'),
+  'p-jeans-light': require('../../assets/images/layers/cutouts/woman/jeans.png'),
+  'p-boxers': require('../../assets/images/layers/cutouts/woman/boxers.png'),
+  'p-bra': require('../../assets/images/layers/cutouts/woman/bra.png'),
 };
 
 const LAYER_KEYS_DESC = Object.keys(GARMENT_LAYER_IMAGES).sort(
   (a, b) => b.length - a.length,
 );
+const LAYER_KEYS_WOMAN_DESC = Object.keys(GARMENT_LAYER_IMAGES_WOMAN).sort(
+  (a, b) => b.length - a.length,
+);
 
-export function layerImageForPieceId(pieceId: string): ImageSourcePropType | null {
+export function layerImageForPieceId(
+  pieceId: string,
+  persona: AvatarPersona = 'man',
+): ImageSourcePropType | null {
+  const female = persona === 'woman' || persona === 'teenGirl' || persona === 'girl';
+  if (female) {
+    for (const key of LAYER_KEYS_WOMAN_DESC) {
+      if (pieceId.includes(key)) return GARMENT_LAYER_IMAGES_WOMAN[key];
+    }
+  }
   for (const key of LAYER_KEYS_DESC) {
     if (pieceId.includes(key)) return GARMENT_LAYER_IMAGES[key];
   }
@@ -373,35 +700,55 @@ const CATALOG_ALIASES: Record<string, string> = {
   'p-joggers': 'p-sport',
 };
 
+/**
+ * מזהה קטלוג אמיתי מתוך piece.id (בלי לקרוס ל־alias).
+ * Aliases משמשים רק ב־fittedLookForId / combo lookup כשאין נכס ייעודי.
+ * אחרת בלייזר→denim וכו׳ מבטלים turn frames / cutouts ייעודיים.
+ */
 export function catalogIdFromPieceId(pieceId: string): string | null {
-  // aliases קודם (ארוכים יותר)
-  const aliasKeys = Object.keys(CATALOG_ALIASES).sort((a, b) => b.length - a.length);
-  for (const k of aliasKeys) {
-    if (pieceId.includes(k)) return CATALOG_ALIASES[k];
-  }
-
   const keys = [
+    // ארוכים קודם — וריאנטים לפני הבסיס
+    'p-tshirt-white',
+    'p-tshirt-navy',
+    'p-hoodie-black',
+    'p-jeans-black',
+    'p-jeans-light',
+    'p-tee-stripe',
+    'p-denim-jkt',
+    'p-turtleneck',
+    'p-cardigan',
+    'p-flipflops',
+    'p-underwear',
     'p-tshirt',
     'p-hoodie',
     'p-oxford',
-    'p-turtleneck',
     'p-polo',
     'p-linen',
+    'p-tank',
     'p-jeans',
     'p-shorts',
     'p-cargo',
     'p-sport',
+    'p-joggers',
     'p-chinos',
     'p-swim',
-    'p-denim-jkt',
     'p-leather',
     'p-bomber',
+    'p-blazer',
+    'p-coat',
     'p-suit',
     'p-dress',
+    'p-skirt',
     'p-sneakers',
     'p-boots',
+    'p-heels',
+    'p-sandals',
     'p-hat',
-    'p-underwear',
+    'p-cap',
+    'p-beanie',
+    'p-glasses',
+    'p-boxers',
+    'p-bra',
     'p-socks',
     'w-black-shirt',
     'w-white-oxford',
@@ -427,6 +774,11 @@ export function catalogIdFromPieceId(pieceId: string): string | null {
     }
   }
   return null;
+}
+
+/** Alias לנכס חסר — לא מחליף את מזהה הקטלוג עצמו */
+export function catalogAliasTarget(catalogId: string): string {
+  return CATALOG_ALIASES[catalogId] ?? catalogId;
 }
 
 export function nearestTurnYaw(yaw: number): TurnYaw {
@@ -480,8 +832,8 @@ export function turnBaseForPersona(
 }
 
 /**
- * מחזיר Fitted Look לפי מזהה קטלוג.
- * פותר aliases, לא זורק — מחזיר null רק אם אין שום placeholder.
+ * Fitted Look לפי מזהה קטלוג.
+ * אישה: רק נכסי אישה (בלי גוף גבר). גבר: נכסי גבר.
  */
 export function fittedLookForId(
   catalogId: string,
@@ -493,16 +845,12 @@ export function fittedLookForId(
       return (
         FITTED_LOOKS_WOMAN[catalogId] ??
         FITTED_LOOKS_WOMAN[aliased] ??
-        FITTED_LOOKS_MAN[catalogId] ??
-        FITTED_LOOKS_MAN[aliased] ??
         null
       );
     }
     return (
       FITTED_LOOKS_MAN[catalogId] ??
       FITTED_LOOKS_MAN[aliased] ??
-      FITTED_LOOKS_WOMAN[catalogId] ??
-      FITTED_LOOKS_WOMAN[aliased] ??
       null
     );
   } catch {
@@ -561,9 +909,11 @@ function pieceCatalogId(
   return piece ? catalogIdFromPieceId(piece.id) : null;
 }
 
+/** תחתון בסיס בלבד — בוקסרים/חזיה כן מוצגים כשכבות */
 function isUnderwearPiece(piece: OutfitPiece | undefined): boolean {
   if (!piece) return false;
   const id = catalogIdFromPieceId(piece.id);
+  if (id === 'p-boxers' || id === 'p-bra') return false;
   return piece.category === 'Underwear' || id === 'p-underwear';
 }
 
@@ -573,10 +923,13 @@ function isSocksPiece(piece: OutfitPiece | undefined): boolean {
   return piece.category === 'Socks' || id === 'p-socks';
 }
 
-function openFrontLayerForId(catalogId: string): ImageSourcePropType | null {
+function openFrontLayerForId(
+  catalogId: string,
+  persona: AvatarPersona = 'man',
+): ImageSourcePropType | null {
   return (
-    layerImageForPieceId(`${catalogId}-open`) ??
-    layerImageForPieceId(catalogId.replace(/^p-/, '') + '-open')
+    layerImageForPieceId(`${catalogId}-open`, persona) ??
+    layerImageForPieceId(catalogId.replace(/^p-/, '') + '-open', persona)
   );
 }
 
@@ -589,6 +942,11 @@ function pushOverlayLayer(
   opts?: {
     /** Outerwear מעל Top — cutout פתוח + חוקי יישור גלובליים */
     hasTopUnderOuter?: boolean;
+    /**
+     * בשכבות מרובות מעדיפים cutout נקי (בלי ידיים/עור כפול מ־baked overlays).
+     * Fitted baked נשאר לגיבוי כשאין cutout.
+     */
+    preferCleanCutout?: boolean;
   },
 ) {
   if (!piece || isUnderwearPiece(piece) || isSocksPiece(piece)) return;
@@ -598,17 +956,24 @@ function pushOverlayLayer(
   const slot = piece.slot;
   const hasTopUnder = Boolean(opts?.hasTopUnderOuter && slot === 'outer');
   const useOpenFront = shouldUseOpenFrontOuter(id, hasTopUnder);
+  const preferClean = Boolean(opts?.preferCleanCutout);
 
-  // Fitted baked overlay קודם (מעיל יושב על הגוף). Open-front / cutout רק כשאין baked.
   const baked = fittedOverlayForId(id, persona);
+  const clean =
+    layerImageForPieceId(id, persona) ??
+    layerImageForPieceId(piece.id, persona) ??
+    null;
+  const open = useOpenFront ? openFrontLayerForId(id, persona) : null;
+
+  // P0A: open-front > clean cutout (stack) > baked > clean fallback
   const o =
-    (useOpenFront ? openFrontLayerForId(id) : null) ??
-    baked ??
-    layerImageForPieceId(id) ??
-    layerImageForPieceId(piece.id);
+    open ??
+    (preferClean ? clean ?? baked : baked ?? clean) ??
+    null;
   if (!o) return;
 
-  const mode = baked && !useOpenFront ? 'baked' : 'cutout';
+  const usedBaked = Boolean(baked && o === baked && !useOpenFront);
+  const mode = usedBaked ? 'baked' : 'cutout';
   // Standard Fit + Anchor / Outerwear Alignment — רשת 480×900
   const layout = slotLayoutFor(persona, slot, mode);
   const fit = garmentFitTransform(
@@ -629,7 +994,7 @@ function pushOverlayLayer(
     zIndex: fit.zIndex,
     anchor: fit.anchor,
     slot,
-    key: `${id}-anch-${fit.anchor}-${slot}-${useOpenFront ? 'open' : baked ? 'b' : 'c'}`,
+    key: `${id}-anch-${fit.anchor}-${slot}-${useOpenFront ? 'open' : usedBaked ? 'b' : 'c'}`,
   });
 }
 
@@ -641,19 +1006,22 @@ function resolveOverlayOnlyStack(
 ): ResolvedOutfit {
   const overlays: ResolvedOverlay[] = [];
   const hasTopUnderOuter = Boolean(layers.top && layers.outer);
-  // סדר ציור / zIndex: מכנסיים → שמלה → חולצה → עליונית → נעליים → כובע
+  const stackOpts = { preferCleanCutout: true as const };
+  // סדר ציור / zIndex: מכנסיים → שמלה → חולצה → עליונית → נעליים → כובע → משקפיים
   if (!isUnderwearPiece(layers.bottom)) {
-    pushOverlayLayer(overlays, layers.bottom, heightCm, persona);
+    pushOverlayLayer(overlays, layers.bottom, heightCm, persona, undefined, stackOpts);
   }
-  pushOverlayLayer(overlays, layers.dress, heightCm, persona);
-  pushOverlayLayer(overlays, layers.top, heightCm, persona);
+  pushOverlayLayer(overlays, layers.dress, heightCm, persona, undefined, stackOpts);
+  pushOverlayLayer(overlays, layers.top, heightCm, persona, undefined, stackOpts);
   pushOverlayLayer(overlays, layers.outer, heightCm, persona, undefined, {
     hasTopUnderOuter,
+    preferCleanCutout: true,
   });
   if (!isSocksPiece(layers.shoes)) {
-    pushOverlayLayer(overlays, layers.shoes, heightCm, persona, ['p-socks']);
+    pushOverlayLayer(overlays, layers.shoes, heightCm, persona, ['p-socks'], stackOpts);
   }
-  pushOverlayLayer(overlays, layers.hat, heightCm, persona);
+  pushOverlayLayer(overlays, layers.hat, heightCm, persona, undefined, stackOpts);
+  pushOverlayLayer(overlays, layers.glasses, heightCm, persona, undefined, stackOpts);
   return {
     hero: null,
     heroTracksYaw: false,
@@ -661,6 +1029,81 @@ function resolveOverlayOnlyStack(
     heroFit: null,
     overlays,
     overlayOnly: true,
+  };
+}
+
+/**
+ * P0A+: Fitted Look של הפריט הראשי + שכבות נלוות.
+ * אישה בלי נכס ייעודי → תמיד בסיס אישה + cutouts (לא גוף גבר).
+ */
+function resolveFittedHeroWithCompanions(
+  layers: OutfitLayers,
+  heightCm: number,
+  persona: AvatarPersona,
+  female: boolean,
+): ResolvedOutfit {
+  const topId = pieceCatalogId(layers.top);
+  const bottomId = pieceCatalogId(layers.bottom);
+  const outerId = pieceCatalogId(layers.outer);
+  const dressId = pieceCatalogId(layers.dress);
+  const realBottom = bottomId && bottomId !== 'p-underwear' ? bottomId : null;
+
+  // אישה: אם אין Fitted Look בבעלותה — רק overlay על בסיס האישה
+  if (female) {
+    const ownedTop = topId && WOMAN_OWNED_FITTED_IDS.has(topId);
+    const ownedBottom = realBottom && WOMAN_OWNED_FITTED_IDS.has(realBottom);
+    const ownedOuter = outerId && WOMAN_OWNED_FITTED_IDS.has(outerId);
+    const ownedDress = dressId && WOMAN_OWNED_FITTED_IDS.has(dressId);
+    if (!ownedTop && !ownedBottom && !ownedOuter && !ownedDress) {
+      return resolveOverlayOnlyStack(layers, heightCm, persona);
+    }
+  }
+
+  const topHero = topId ? fittedLookForId(topId, female) : null;
+  const bottomHero =
+    realBottom ? fittedLookForId(realBottom, female) : null;
+  const outerHero = outerId ? fittedLookForId(outerId, female) : null;
+  const dressHero = dressId ? fittedLookForId(dressId, female) : null;
+
+  // עדיפות hero: שמלה → חולצה → מעיל → תחתון
+  const hero =
+    dressHero ?? topHero ?? outerHero ?? bottomHero ?? null;
+  if (!hero) {
+    return resolveOverlayOnlyStack(layers, heightCm, persona);
+  }
+
+  const heroIsTop = Boolean(topHero && hero === topHero);
+  const heroIsBottom = Boolean(bottomHero && hero === bottomHero && !heroIsTop);
+  const heroIsOuter = Boolean(outerHero && hero === outerHero && !heroIsTop && !heroIsBottom);
+  const heroIsDress = Boolean(dressHero && hero === dressHero);
+
+  const extras: ResolvedOverlay[] = [];
+  const stackOpts = { preferCleanCutout: true as const };
+
+  // אל תכפיל את מה שכבר מצויר ב־hero
+  if (!heroIsDress && !heroIsBottom && realBottom && layers.bottom) {
+    pushOverlayLayer(extras, layers.bottom, heightCm, persona, undefined, stackOpts);
+  }
+  if (!heroIsDress && !heroIsTop && layers.top) {
+    pushOverlayLayer(extras, layers.top, heightCm, persona, undefined, stackOpts);
+  }
+  if (!heroIsOuter && layers.outer) {
+    pushOverlayLayer(extras, layers.outer, heightCm, persona, undefined, {
+      hasTopUnderOuter: Boolean(layers.top),
+      preferCleanCutout: true,
+    });
+  }
+  // Fitted hero מלא כבר כולל רגליים — נעליים רק ב־overlay-only
+  pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, stackOpts);
+  pushOverlayLayer(extras, layers.glasses, heightCm, persona, undefined, stackOpts);
+
+  return {
+    hero,
+    heroTracksYaw: false,
+    heroScale: 1,
+    heroFit: null,
+    overlays: extras,
+    overlayOnly: false,
   };
 }
 
@@ -675,12 +1118,22 @@ export function resolveOutfitLook(
   heightCm = 165,
   persona: AvatarPersona = 'man',
 ): ResolvedOutfit {
-  // Perfect-Fit מצויר (גוף+בגד) עם פריימי סיבוב — כשיש לוק ייעודי
-  const turnHero = fittedTurnLook(persona, layers, yaw);
+  const wantsShoeSwap =
+    Boolean(layers.shoes) && !isSocksPiece(layers.shoes);
+
+  // Perfect-Fit מצויר (גוף+בגד) עם פריימי סיבוב — כשיש לוק ייעודי.
+  // אם מחליפים נעליים — מעדיפים קומבו shoeless (בלי כפילות נעליים מצוירות).
+  const turnHero = wantsShoeSwap ? null : fittedTurnLook(persona, layers, yaw);
   if (turnHero) {
     const extras: ResolvedOverlay[] = [];
-    // הלוק המלא כולל נעליים; רק כובע כשכבה נוספת
-    pushOverlayLayer(extras, layers.hat, heightCm, persona);
+    // P0A: לוק סיבוב מצויר כבר כולל רגליים/נעליים — לא מדביקים cutout נעליים (כפילות)
+    // כובע + משקפיים כן מעל הלוק
+    pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
+      preferCleanCutout: true,
+    });
+    pushOverlayLayer(extras, layers.glasses, heightCm, persona, undefined, {
+      preferCleanCutout: true,
+    });
     return {
       hero: turnHero,
       heroTracksYaw: true,
@@ -701,11 +1154,15 @@ export function resolveOutfitLook(
   const outerId = pieceCatalogId(layers.outer);
   const dressId = pieceCatalogId(layers.dress);
 
-  // תחתונים בלבד / בלי בגדים — רק בסיס
+  // תחתונים בלבד / בלי בגדים — רק בסיס (בוקסרים/חזיה/משקפיים כן נחשבים לבושים)
+  const visibleUnderwear =
+    bottomId === 'p-boxers' || topId === 'p-bra';
   if (
+    !visibleUnderwear &&
     (!topId && !outerId && !dressId && (!bottomId || bottomId === 'p-underwear')) &&
     (!layers.shoes || isSocksPiece(layers.shoes)) &&
-    !layers.hat
+    !layers.hat &&
+    !layers.glasses
   ) {
     return {
       hero: null,
@@ -717,11 +1174,16 @@ export function resolveOutfitLook(
     };
   }
 
-  /** Fitted Look בלבד — כובע אופציונלי; אם אין hero → overlay stack בטוח */
+  /**
+   * Fitted / Combo hero מלא — כבר כולל רגליים.
+   * ברירת מחדל: בלי cutout נעליים (מונע כפילות סניקרס+עקבים).
+   * כובע/משקפיים נשארים כשכבות.
+   */
   const withFittedHero = (
     hero: ImageSourcePropType | null,
     heroTracksYaw: boolean,
     _heroPiece: OutfitPiece | undefined,
+    opts?: { skipShoes?: boolean },
   ): ResolvedOutfit => {
     const extras: ResolvedOverlay[] = [];
     const safeHero: ImageSourcePropType | null =
@@ -737,7 +1199,20 @@ export function resolveOutfitLook(
       // Fallback — לא קורסים; בסיס persona + שכבות cutout 1:1
       return resolveOverlayOnlyStack(layers, heightCm, persona);
     }
-    pushOverlayLayer(extras, layers.hat, heightCm, persona);
+    // shoeless hero → הצג cutout נעליים; אחרת אל תכפיל נעליים מצוירות
+    const skipShoes =
+      opts?.skipShoes !== undefined ? opts.skipShoes : !wantsShoeSwap;
+    if (!skipShoes && !isSocksPiece(layers.shoes)) {
+      pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
+        preferCleanCutout: true,
+      });
+    }
+    pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
+      preferCleanCutout: true,
+    });
+    pushOverlayLayer(extras, layers.glasses, heightCm, persona, undefined, {
+      preferCleanCutout: true,
+    });
     return {
       hero: safeHero,
       heroTracksYaw,
@@ -749,17 +1224,28 @@ export function resolveOutfitLook(
   };
 
   if (dressId) {
-    return withFittedHero(
-      fittedLookForId(dressId, female),
-      false,
-      layers.dress,
-    );
+    const dressHero =
+      wantsShoeSwap && female
+        ? FITTED_DRESS_SHOELESS_WOMAN
+        : fittedLookForId(dressId, female);
+    return withFittedHero(dressHero, false, layers.dress, {
+      skipShoes: !wantsShoeSwap,
+    });
   }
 
   const realBottom = bottomId && bottomId !== 'p-underwear' ? bottomId : null;
 
-  /** קומבו Fitted לפי מזהים (+ aliases) */
-  const comboFor = (
+  const comboTable = female ? FITTED_COMBOS_WOMAN : FITTED_COMBOS;
+  const tripleTable = female ? FITTED_TRIPLE_COMBOS_WOMAN : FITTED_TRIPLE_COMBOS;
+  const shoelessComboTable = female
+    ? FITTED_COMBOS_SHOELESS_WOMAN
+    : FITTED_COMBOS_SHOELESS;
+  const shoelessTripleTable = female
+    ? FITTED_TRIPLE_SHOELESS_WOMAN
+    : FITTED_TRIPLE_SHOELESS;
+
+  const lookupComboTable = (
+    table: Record<string, ImageSourcePropType>,
     upperId: string | null,
     lowerId: string | null,
   ): ImageSourcePropType | null => {
@@ -767,19 +1253,67 @@ export function resolveOutfitLook(
     const u = CATALOG_ALIASES[upperId] ?? upperId;
     const l = CATALOG_ALIASES[lowerId] ?? lowerId;
     return (
-      FITTED_COMBOS[`${upperId}|${lowerId}`] ??
-      FITTED_COMBOS[`${u}|${l}`] ??
-      FITTED_COMBOS[`${upperId}|${l}`] ??
-      FITTED_COMBOS[`${u}|${lowerId}`] ??
+      table[`${upperId}|${lowerId}`] ??
+      table[`${u}|${l}`] ??
+      table[`${upperId}|${l}`] ??
+      table[`${u}|${lowerId}`] ??
       null
     );
+  };
+
+  /** קומבו Fitted לפי persona (+ aliases); עם נעליים → shoeless קודם */
+  const comboFor = (
+    upperId: string | null,
+    lowerId: string | null,
+  ): ImageSourcePropType | null => {
+    if (wantsShoeSwap) {
+      const bare = lookupComboTable(shoelessComboTable, upperId, lowerId);
+      if (bare) return bare;
+    }
+    return lookupComboTable(comboTable, upperId, lowerId);
+  };
+
+  const lookupTripleTable = (
+    table: Record<string, ImageSourcePropType>,
+    outer: string | null,
+    top: string | null,
+    bottom: string | null,
+  ): ImageSourcePropType | null => {
+    if (!outer || !top || !bottom) return null;
+    const o = CATALOG_ALIASES[outer] ?? outer;
+    const t = CATALOG_ALIASES[top] ?? top;
+    const b = CATALOG_ALIASES[bottom] ?? bottom;
+    const keys = [
+      `${outer}|${top}|${bottom}`,
+      `${o}|${t}|${b}`,
+      `${o}|${top}|${bottom}`,
+      `${outer}|${t}|${bottom}`,
+      `${outer}|${top}|${b}`,
+    ];
+    for (const k of keys) {
+      if (table[k]) return table[k];
+    }
+    return null;
+  };
+
+  const tripleComboFor = (
+    outer: string | null,
+    top: string | null,
+    bottom: string | null,
+  ): ImageSourcePropType | null => {
+    if (wantsShoeSwap) {
+      const bare = lookupTripleTable(shoelessTripleTable, outer, top, bottom);
+      if (bare) return bare;
+    }
+    return lookupTripleTable(tripleTable, outer, top, bottom);
   };
 
   const hasCombo = (upper: string, lower: string) =>
     Boolean(comboFor(upper, lower));
 
-  // טי+ג׳ינס עם פריימי סיבוב (בלי מעיל) — לפני החלטת A1 הכללית
+  // טי+ג׳ינס עם פריימי סיבוב — גבר בלבד (לא מחליפים אישה בגוף גבר)
   if (
+    persona === 'man' &&
     !outerId &&
     realBottom === 'p-jeans' &&
     (topId === 'p-tshirt' ||
@@ -797,44 +1331,97 @@ export function resolveOutfitLook(
     if (hero) return withFittedHero(hero, true, layers.top);
   }
 
-  // A1: קומבו לזוג / overlay כשיש כמה שכבות בלי קומבו מלא (כולל top+bottom+outer)
+  // צד/גב: לא מחליפים ל־overlay על בסיס מסתובב (נראה כהעלמת בגדים).
+  // משאירים את אותו לוק חזית (קומבו / fitted / companions) לשני המינים.
+  const yawFrame = nearestTurnYaw(yaw);
+  if (yawFrame !== 0) {
+    const turnTriple = tripleComboFor(outerId, topId, realBottom);
+    if (turnTriple) {
+      return withFittedHero(turnTriple, false, layers.outer ?? layers.top);
+    }
+    const turnCombo =
+      comboFor(topId, realBottom) ??
+      (!topId ? comboFor(outerId, realBottom) : null);
+    if (turnCombo) {
+      return withFittedHero(turnCombo, false, layers.top ?? layers.outer);
+    }
+    // תמיד חזית מצוירת / companions — גם כשאין turn frames
+    return resolveFittedHeroWithCompanions(
+      layers,
+      heightCm,
+      persona,
+      female,
+    );
+  }
+
+  // תלת־שכבתי מצויר — חולצה נראית מתחת למעיל
+  const triple = tripleComboFor(outerId, topId, realBottom);
+  if (triple) {
+    return withFittedHero(triple, false, layers.outer ?? layers.top);
+  }
+
+  // A1: קומבו לזוג / overlay כשיש כמה שכבות בלי קומבו מלא
   const mode = outfitPresentationMode(
     { topId, bottomId, outerId, dressId },
     hasCombo,
   );
 
+  // בלי קומבו מצויר: Fitted Look ראשי + שכבות נלוות (לא בסיס חשוף שמוחק בגדים)
   if (mode === 'overlay') {
-    return resolveOverlayOnlyStack(layers, heightCm, persona);
+    return resolveFittedHeroWithCompanions(layers, heightCm, persona, female);
   }
 
   if (mode === 'combo') {
-    // מעיל+תחתון מצוירים יחד — גם כשיש חולצה (המעיל חייב לשבת על הגוף)
-    const outerBottom = comboFor(outerId, realBottom);
-    if (outerBottom) {
-      return withFittedHero(outerBottom, false, layers.outer);
-    }
+    // קומבו חולצה+תחתון; אם יש מעיל בלי triple — open-front cutout מעל
     const topBottom = comboFor(topId, realBottom);
-    if (topBottom && !outerId) {
+    if (topBottom) {
+      if (outerId && layers.outer) {
+        const extras: ResolvedOverlay[] = [];
+        pushOverlayLayer(extras, layers.outer, heightCm, persona, undefined, {
+          hasTopUnderOuter: true,
+          preferCleanCutout: true,
+        });
+        if (wantsShoeSwap) {
+          pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
+            preferCleanCutout: true,
+          });
+        }
+        pushOverlayLayer(extras, layers.hat, heightCm, persona, undefined, {
+          preferCleanCutout: true,
+        });
+        pushOverlayLayer(extras, layers.glasses, heightCm, persona, undefined, {
+          preferCleanCutout: true,
+        });
+        return {
+          hero: topBottom,
+          heroTracksYaw: false,
+          heroScale: 1,
+          heroFit: null,
+          overlays: extras,
+          overlayOnly: false,
+        };
+      }
       return withFittedHero(topBottom, false, layers.top);
     }
-    // הגנה — אם אין נכס בפועל, Fitted Look של המעיל / שכבות
-    if (outerId) {
-      return withFittedHero(
-        fittedLookForId(outerId, female),
-        false,
-        layers.outer,
-      );
+    // מעיל+תחתון מצוירים — רק כשאין Top
+    const outerBottom = comboFor(outerId, realBottom);
+    if (outerBottom && !topId) {
+      return withFittedHero(outerBottom, false, layers.outer);
     }
-    return resolveOverlayOnlyStack(layers, heightCm, persona);
+    // אין נכס קומבו בפועל — אל תמחק שכבות עם מעיל בלבד
+    return resolveFittedHeroWithCompanions(layers, heightCm, persona, female);
   }
 
-  // עליונית — Fitted Look מצויר על הדמות (לא cutout צף)
-  if (mode === 'outer-priority' || outerId) {
+  // מעיל לבד בלבד — לא כשיש שכבות אחרות
+  if (mode === 'outer-priority' && outerId && !topId && !realBottom && !dressId) {
     return withFittedHero(
-      fittedLookForId(outerId!, female),
+      fittedLookForId(outerId, female),
       false,
       layers.outer,
     );
+  }
+  if (outerId && (topId || realBottom || dressId)) {
+    return resolveFittedHeroWithCompanions(layers, heightCm, persona, female);
   }
 
   // פריט יחיד — Fitted Look

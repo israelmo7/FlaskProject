@@ -8,6 +8,7 @@ Canvas: **480×900 PNG RGBA**. Anchors (px): head y≈49 · shoulders y≈157 ·
 | File | Status |
 |------|--------|
 | `bases/man.png` + `turn/man_*.png` | **A2 done** — shirtless + boxers + barefoot (480×900 RGBA). Fit via `scripts/fit-man-shirtless-bases.py`. |
+| `layers/cutouts/*-open.png` | **P0A** — true transparent chest placket (regen: `scripts/build-open-front-cutouts.py`). |
 | `bases/woman.png` + turn | Barefoot + bra/underwear (clean enough for try-on) |
 | Kids/teens | Legacy assets remain; UI personas are man/woman only |
 
@@ -32,6 +33,13 @@ python3 scripts/build-open-front-cutouts.py
 |------|---------------------|--------|
 | `fit/man/combo-oxford-jeans.png` | `p-oxford\|p-jeans` | Painted asset kept |
 | `fit/man/combo-bomber-jeans.png` | `p-bomber\|p-jeans` | Painted asset kept |
+
+### P0A Triple Combos (Top+Bottom+Outer)
+| File | `FITTED_TRIPLE_COMBOS` key | Status |
+|------|---------------------------|--------|
+| `fit/man/combo-tshirt-jeans-bomber.png` | `p-bomber\|p-tshirt\|p-jeans` | Shirt visible under open bomber |
+| `fit/man/combo-tshirt-jeans-denim.png` | `p-denim-jkt\|p-tshirt\|p-jeans` | Shirt under open denim |
+| `fit/man/combo-tshirt-cargo-leather.png` | `p-leather\|p-tshirt\|p-cargo` | Shirt under open leather |
 
 ## Next artist upload priority
 1. True bare bases (no tank/boxers/shoes) — man + woman first  

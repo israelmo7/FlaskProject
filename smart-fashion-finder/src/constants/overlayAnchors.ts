@@ -40,6 +40,7 @@ export const CANONICAL_ANCHORS: Record<AnchorId, BodyAnchor> = {
 /** מיפוי קטגוריית סלוט → עוגן גוף */
 export const SLOT_ANCHOR: Record<OutfitSlot, AnchorId> = {
   hat: 'head',
+  glasses: 'head',
   top: 'shoulders',
   outer: 'shoulders',
   dress: 'shoulders',
@@ -55,6 +56,7 @@ export const SLOT_Z_INDEX: Record<OutfitSlot, number> = {
   outer: 40,
   shoes: 50,
   hat: 60,
+  glasses: 70,
 };
 
 export type OverlayAnchorLayout = {
@@ -96,6 +98,8 @@ const SLOT_NUDGE_BAKED: Record<OutfitSlot, Nudge> = {
   dress: { scaleX: 1, scaleY: 1.01, translateX: 0, translateY: 0.01 },
   shoes: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.012 },
   hat: { scaleX: 1, scaleY: 1, translateX: 0, translateY: -0.014 },
+  // cutout כבר ממורכז על הראש ברשת 480×900 — בלי scale שמושך למרכז הגוף
+  glasses: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.01 },
 };
 
 /**
@@ -103,13 +107,17 @@ const SLOT_NUDGE_BAKED: Record<OutfitSlot, Nudge> = {
  * Outer: רק הזזה למטה (בלי scale — scale ממרכז דוחף צווארון לפנים).
  * Bottom: למעלה + scale מתון לכיסוי בוקסר.
  */
+/** cutouts על רשת Standard Fit 480×900 — נדנוד מינימלי בלבד */
 const SLOT_NUDGE_CUTOUT: Record<OutfitSlot, Nudge> = {
-  bottom: { scaleX: 1.03, scaleY: 1.05, translateX: 0, translateY: -0.03 },
-  top: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.022 },
-  outer: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.08 },
-  dress: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.022 },
-  shoes: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.05 },
-  hat: { scaleX: 1, scaleY: 1, translateX: 0, translateY: -0.012 },
+  // כיסוי מלא יותר על כתפיים / מותניים / רגליים
+  bottom: { scaleX: 1.02, scaleY: 1.03, translateX: 0, translateY: -0.012 },
+  top: { scaleX: 1.02, scaleY: 1.01, translateX: 0, translateY: 0.006 },
+  outer: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0 },
+  dress: { scaleX: 1.01, scaleY: 1.01, translateX: 0, translateY: 0.006 },
+  // נעליים/כובע/משקפיים כבר ממוקמים על רשת 480×900
+  shoes: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.006 },
+  hat: { scaleX: 1, scaleY: 1, translateX: 0, translateY: -0.004 },
+  glasses: { scaleX: 1, scaleY: 1, translateX: 0, translateY: 0.004 },
 };
 
 /** התאמות עדינות לפי persona (יחסי גוף שונים) */
@@ -117,10 +125,12 @@ const PERSONA_Y_BIAS: Record<AvatarPersona, Partial<Record<OutfitSlot, number>>>
   {
     man: {},
     woman: {
-      bottom: -0.01,
-      top: 0.005,
-      outer: 0.01,
-      hat: -0.008,
+      bottom: -0.012,
+      top: 0.004,
+      outer: 0.008,
+      shoes: 0.01,
+      hat: 0.004,
+      glasses: 0.01,
     },
     teenBoy: {
       bottom: 0.01,

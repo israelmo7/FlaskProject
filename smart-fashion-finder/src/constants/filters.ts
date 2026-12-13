@@ -16,6 +16,7 @@ export const CATEGORY_OPTIONS = [
   'Dresses',
   'Underwear',
   'Hats',
+  'Accessories',
   'Socks',
   'Shoes',
 ] as const;

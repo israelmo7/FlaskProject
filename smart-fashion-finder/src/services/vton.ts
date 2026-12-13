@@ -1,12 +1,53 @@
-import type { AvatarPersona } from '@/types';
+import type { AvatarPersona, GarmentCategory } from '@/types';
 
-/** POC garments that can call the VTON proxy */
-export const VTON_POC_GARMENT_IDS = ['p-tshirt', 'p-denim-jkt'] as const;
+/** קטגוריות חנות שמתאימות ל־VTON (לא נעליים/כובע/אקססוריז) */
+const VTON_CATEGORIES: readonly GarmentCategory[] = [
+  'Shirts',
+  'Outerwear',
+  'Pants',
+  'Dresses',
+] as const;
+
+/** POC + הרחבה — מזהי קטלוג עם נכס מקומי בשרת */
+export const VTON_POC_GARMENT_IDS = [
+  'p-tshirt',
+  'p-denim-jkt',
+  'p-hoodie',
+  'p-oxford',
+  'p-polo',
+  'p-linen',
+  'p-turtleneck',
+  'p-jeans',
+  'p-cargo',
+  'p-chinos',
+  'p-shorts',
+  'p-bomber',
+  'p-leather',
+  'p-blazer',
+  'p-coat',
+  'p-dress',
+  'p-skirt',
+  'p-suit',
+  'p-tank',
+  'p-tee-stripe',
+  'p-sport',
+  'p-swim',
+  'p-joggers',
+] as const;
 export type VtonPocGarmentId = (typeof VTON_POC_GARMENT_IDS)[number];
 
 export function isVtonPocGarment(catalogId: string | null | undefined): boolean {
   if (!catalogId) return false;
   return (VTON_POC_GARMENT_IDS as readonly string[]).includes(catalogId);
+}
+
+/** פריט חנות מחוץ לארון הסטודיו / כל בגד עליון־תחתון־שמלה */
+export function isVtonShopGarment(opts: {
+  catalogId?: string | null;
+  category?: GarmentCategory | null;
+}): boolean {
+  if (opts.category && VTON_CATEGORIES.includes(opts.category)) return true;
+  return isVtonPocGarment(opts.catalogId);
 }
 
 export type VtonRequest = {
@@ -15,6 +56,8 @@ export type VtonRequest = {
   category?: 'upper_body' | 'lower_body' | 'dresses';
   garmentDes?: string;
   yaw?: number;
+  /** URL ציבורי / static לתמונת מוצר חנות (מעבר לארון הסטודיו) */
+  garmentImageUrl?: string;
 };
 
 export type VtonResponse = {
@@ -32,6 +75,14 @@ const DEFAULT_BASE =
 
 export function vtonApiBase(): string {
   return DEFAULT_BASE.replace(/\/$/, '');
+}
+
+export function vtonCategoryForGarment(
+  category: GarmentCategory | undefined,
+): 'upper_body' | 'lower_body' | 'dresses' {
+  if (category === 'Dresses') return 'dresses';
+  if (category === 'Pants') return 'lower_body';
+  return 'upper_body';
 }
 
 /**

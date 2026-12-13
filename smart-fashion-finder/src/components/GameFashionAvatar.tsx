@@ -11,7 +11,6 @@ import { isFemalePersona } from '@/constants/avatar';
 import {
   catalogIdFromPieceId,
   nearestTurnYaw,
-  personaHasPaintedTurn,
   resolveOutfitLook,
   turnBaseForPersona,
   type ResolvedOverlay,
@@ -31,6 +30,7 @@ function overlayLayerStyle(
     position: 'absolute' as const,
     width,
     height,
+    opacity: 1,
     zIndex: ov.zIndex ?? SLOT_Z_INDEX[ov.slot] ?? 0,
     transform: [
       { translateX: (ov.translateX || 0) * width },
@@ -62,6 +62,7 @@ function layersKey(layers: OutfitLayers): string {
     layers.dress?.id,
     layers.shoes?.id,
     layers.hat?.id,
+    layers.glasses?.id,
   ].join('|');
 }
 
@@ -70,15 +71,21 @@ function hasOuterClothes(layers: OutfitLayers): boolean {
     ? catalogIdFromPieceId(layers.bottom.id)
     : null;
   const shoesId = layers.shoes ? catalogIdFromPieceId(layers.shoes.id) : null;
-  const realBottom = layers.bottom && bottomId !== 'p-underwear';
+  const topId = layers.top ? catalogIdFromPieceId(layers.top.id) : null;
+  const realBottom =
+    layers.bottom &&
+    bottomId !== 'p-underwear';
   const realShoes = layers.shoes && shoesId !== 'p-socks';
   return Boolean(
     layers.top ||
       layers.outer ||
       layers.dress ||
       layers.hat ||
+      layers.glasses ||
       realBottom ||
-      realShoes,
+      realShoes ||
+      topId === 'p-bra' ||
+      bottomId === 'p-boxers',
   );
 }
 
@@ -99,7 +106,6 @@ export function GameFashionAvatar({
   vtonHeroUri = null,
 }: Props) {
   const female = isFemalePersona(profile.persona);
-  const paintedTurn = personaHasPaintedTurn(profile.persona);
   const controlled = typeof controlledYaw === 'number';
 
   const [internalYaw, setInternalYaw] = useState(0);
@@ -176,25 +182,43 @@ export function GameFashionAvatar({
 
   const facingBack = yaw > 90;
   const frame = nearestTurnYaw(yaw);
-  const mirrorOverlays = facingBack && !paintedTurn;
-  const baseSrc = turnBaseForPersona(profile.persona, yaw);
-  const viewLabel = facingBack ? he.backViewHint : '';
-  const overlayFlip = mirrorOverlays ? -1 : 1;
 
   const useVton = Boolean(vtonHeroUri);
   const useFittedHero =
     useVton || Boolean(resolved.hero && !resolved.overlayOnly);
+
+  /**
+   * P0A: cutouts מצוירים לחזית על רשת 480×900.
+   * כשאין Fitted/turn hero — לא מסובבים את בסיס הגוף מתחת לבגד חזית
+   * (נראה כבגד שקוף/שבור על גב). משאירים חזית מלאה; פריימי סיבוב מצוירים
+   * מכסים את הלוקים המרכזיים.
+   */
+  const lockFrontOverlayStack =
+    clothed && resolved.overlayOnly && !useVton && !resolved.heroTracksYaw;
+  const baseYaw = lockFrontOverlayStack ? 0 : yaw;
+  const baseSrc = turnBaseForPersona(profile.persona, baseYaw);
+  const viewLabel =
+    facingBack && !lockFrontOverlayStack && resolved.heroTracksYaw
+      ? he.backViewHint
+      : facingBack && !resolved.heroTracksYaw
+        ? he.backViewHint
+        : '';
+
   const heroSource = useVton
     ? { uri: vtonHeroUri! }
     : resolved.hero
       ? resolved.hero
       : null;
 
-  // מעל Fitted Look / VTON: רק כובע (הלוק עצמו כולל את שאר הבגד)
-  const accessoryOverlays =
-    useFittedHero && !useVton
-      ? resolved.overlays.filter((ov) => ov.slot === 'hat')
+  // תמיד מציגים overlays כשיש בגדים — גם מעל Fitted וגם על בסיס (מונע העלמה)
+  const clothingOverlays =
+    clothed && !useVton
+      ? [...resolved.overlays].sort(
+          (a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0),
+        )
       : [];
+  // לא משקפים cutouts — הם חזית; Fitted/turn hero מטפל בסיבוב
+  const clothingFlip = 1;
 
   return (
     <View
@@ -221,42 +245,25 @@ export function GameFashionAvatar({
             key={`hero-${useVton ? 'vton' : 'fit'}-${profile.persona}-${frame}`}
             source={heroSource}
             resizeMode="contain"
-            style={{ position: 'absolute', width, height }}
+            style={{ position: 'absolute', width, height, opacity: 1 }}
           />
         ) : (
           <Image
             key={`base-${profile.persona}-${frame}`}
             source={baseSrc}
             resizeMode="contain"
-            style={{ position: 'absolute', width, height }}
+            style={{ position: 'absolute', width, height, opacity: 1 }}
           />
         )}
 
-        {/* שכבות בגד — Anchor Points (hips→bottom, shoulders→top/outer, …) */}
-        {clothed && !useFittedHero
-          ? [...resolved.overlays]
-              .sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0))
-              .map((ov, i) => (
-                <Image
-                  key={`ov-${ov.key}-${i}-${frame}`}
-                  source={ov.src}
-                  resizeMode="contain"
-                  style={overlayLayerStyle(ov, width, height, overlayFlip)}
-                />
-              ))
-          : null}
-
-        {accessoryOverlays
-          .slice()
-          .sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0))
-          .map((ov, i) => (
-            <Image
-              key={`acc-${ov.key}-${i}-${frame}`}
-              source={ov.src}
-              resizeMode="contain"
-              style={overlayLayerStyle(ov, width, height, 1)}
-            />
-          ))}
+        {clothingOverlays.map((ov, i) => (
+          <Image
+            key={`ov-${ov.key}-${i}-${frame}-${useFittedHero ? 'fit' : 'base'}`}
+            source={ov.src}
+            resizeMode="contain"
+            style={overlayLayerStyle(ov, width, height, clothingFlip)}
+          />
+        ))}
       </View>
 
       {showHint ? (
