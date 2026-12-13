@@ -441,31 +441,59 @@ function fittedTurnKey(
   if (dressId) return null;
   if (outerId === 'p-suit') return `${persona}|p-suit`;
 
-  const top = CATALOG_ALIASES[topId ?? ''] ?? topId;
-  const bottom = CATALOG_ALIASES[bottomId ?? ''] ?? bottomId;
-  const outer = CATALOG_ALIASES[outerId ?? ''] ?? outerId;
+  const top = catalogAliasTarget(topId ?? '') || topId;
+  const bottom = catalogAliasTarget(bottomId ?? '') || bottomId;
+  // outer: שומרים id אמיתי לבלייזר/מעיל; alias רק לגיבוי turn
+  const outerRaw = outerId;
+  const outer = outerRaw ? catalogAliasTarget(outerRaw) : null;
 
   // תלת־שכבתי עם מעיל — פריימי סיבוב מצוירים
-  if (outer && top === 'p-tshirt' && bottom === 'p-jeans') {
-    if (outer === 'p-bomber' || outer === 'p-denim-jkt' || outer === 'p-leather') {
-      return `${persona}|${outer}|p-tshirt|p-jeans`;
+  if (outerRaw && top === 'p-tshirt' && bottom === 'p-jeans') {
+    if (
+      outerRaw === 'p-bomber' ||
+      outerRaw === 'p-denim-jkt' ||
+      outerRaw === 'p-leather' ||
+      outer === 'p-bomber' ||
+      outer === 'p-denim-jkt' ||
+      outer === 'p-leather'
+    ) {
+      const oKey =
+        outerRaw === 'p-bomber' ||
+        outerRaw === 'p-denim-jkt' ||
+        outerRaw === 'p-leather'
+          ? outerRaw
+          : outer!;
+      return `${persona}|${oKey}|p-tshirt|p-jeans`;
     }
   }
-  // בלייזר + אוקספורד + ג׳ינס
-  if (outer === 'p-blazer' && top === 'p-oxford' && bottom === 'p-jeans') {
+  // בלייזר + אוקספורד + ג׳ינס (לפני alias ל־denim)
+  if (
+    (outerRaw === 'p-blazer' || outer === 'p-blazer') &&
+    top === 'p-oxford' &&
+    bottom === 'p-jeans'
+  ) {
     return `${persona}|p-blazer|p-oxford|p-jeans`;
   }
 
   // מעיל אחר מעל שכבות — בלי turn frames ייעודיים
   if (outerId) return null;
 
-  if (top === 'p-tshirt' && bottom === 'p-jeans') {
+  if (
+    (topId === 'p-tshirt' ||
+      topId === 'p-tshirt-white' ||
+      topId === 'p-tshirt-navy' ||
+      top === 'p-tshirt') &&
+    bottom === 'p-jeans'
+  ) {
     return `${persona}|p-tshirt|p-jeans`;
   }
-  if (top === 'p-hoodie' && bottom === 'p-jeans') {
+  if (
+    (topId === 'p-hoodie' || topId === 'p-hoodie-black' || top === 'p-hoodie') &&
+    bottom === 'p-jeans'
+  ) {
     return `${persona}|p-hoodie|p-jeans`;
   }
-  if ((top === 'p-turtleneck' || top === 'p-cardigan') && bottom === 'p-jeans') {
+  if ((top === 'p-turtleneck' || topId === 'p-cardigan') && bottom === 'p-jeans') {
     return `${persona}|p-turtleneck|p-jeans`;
   }
   if (top === 'p-oxford' && bottom === 'p-chinos') {
@@ -474,7 +502,7 @@ function fittedTurnKey(
   if (top === 'p-linen' && bottom === 'p-jeans') {
     return `${persona}|p-linen|p-jeans`;
   }
-  if ((top === 'p-polo' || top === 'p-tee-stripe') && bottom === 'p-jeans') {
+  if ((top === 'p-polo' || topId === 'p-tee-stripe') && bottom === 'p-jeans') {
     return `${persona}|p-polo|p-jeans`;
   }
   return null;
@@ -672,18 +700,28 @@ const CATALOG_ALIASES: Record<string, string> = {
   'p-joggers': 'p-sport',
 };
 
+/**
+ * מזהה קטלוג אמיתי מתוך piece.id (בלי לקרוס ל־alias).
+ * Aliases משמשים רק ב־fittedLookForId / combo lookup כשאין נכס ייעודי.
+ * אחרת בלייזר→denim וכו׳ מבטלים turn frames / cutouts ייעודיים.
+ */
 export function catalogIdFromPieceId(pieceId: string): string | null {
-  // aliases קודם (ארוכים יותר)
-  const aliasKeys = Object.keys(CATALOG_ALIASES).sort((a, b) => b.length - a.length);
-  for (const k of aliasKeys) {
-    if (pieceId.includes(k)) return CATALOG_ALIASES[k];
-  }
-
   const keys = [
+    // ארוכים קודם — וריאנטים לפני הבסיס
+    'p-tshirt-white',
+    'p-tshirt-navy',
+    'p-hoodie-black',
+    'p-jeans-black',
+    'p-jeans-light',
+    'p-tee-stripe',
+    'p-denim-jkt',
+    'p-turtleneck',
+    'p-cardigan',
+    'p-flipflops',
+    'p-underwear',
     'p-tshirt',
     'p-hoodie',
     'p-oxford',
-    'p-turtleneck',
     'p-polo',
     'p-linen',
     'p-tank',
@@ -691,23 +729,26 @@ export function catalogIdFromPieceId(pieceId: string): string | null {
     'p-shorts',
     'p-cargo',
     'p-sport',
+    'p-joggers',
     'p-chinos',
     'p-swim',
-    'p-denim-jkt',
     'p-leather',
     'p-bomber',
+    'p-blazer',
+    'p-coat',
     'p-suit',
     'p-dress',
+    'p-skirt',
     'p-sneakers',
     'p-boots',
     'p-heels',
-    'p-flipflops',
+    'p-sandals',
     'p-hat',
+    'p-cap',
     'p-beanie',
     'p-glasses',
     'p-boxers',
     'p-bra',
-    'p-underwear',
     'p-socks',
     'w-black-shirt',
     'w-white-oxford',
@@ -733,6 +774,11 @@ export function catalogIdFromPieceId(pieceId: string): string | null {
     }
   }
   return null;
+}
+
+/** Alias לנכס חסר — לא מחליף את מזהה הקטלוג עצמו */
+export function catalogAliasTarget(catalogId: string): string {
+  return CATALOG_ALIASES[catalogId] ?? catalogId;
 }
 
 export function nearestTurnYaw(yaw: number): TurnYaw {

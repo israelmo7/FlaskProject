@@ -357,6 +357,15 @@ assert(
     ),
   'woman cutouts + shoeless + polo/blazer turn PNGs on disk',
 );
+assert(
+  avatarAssetsSrc.includes('בלי לקרוס ל־alias') &&
+    avatarAssetsSrc.includes("'p-blazer'") &&
+    avatarAssetsSrc.includes('catalogAliasTarget') &&
+    !/for \(const k of aliasKeys\) \{\s*if \(pieceId\.includes\(k\)\) return CATALOG_ALIASES\[k\];/m.test(
+      avatarAssetsSrc,
+    ),
+  'catalogIdFromPieceId keeps real ids (blazer not collapsed to denim)',
+);
 
 const shirtA: OutfitPiece = {
   id: 'p-tshirt-M',
