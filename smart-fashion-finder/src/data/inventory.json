@@ -1623,6 +1623,2118 @@
           "qty": 4
         }
       ]
+    },
+    {
+      "id": "inv-cat-025",
+      "storeId": "store-zara-gc",
+      "name": "Black Tee",
+      "category": "Shirts",
+      "subcategory": "טי שירט",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 89,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-026",
+      "storeId": "store-castro-gc",
+      "name": "Black Tee",
+      "category": "Shirts",
+      "subcategory": "טי שירט",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 89,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-027",
+      "storeId": "store-hm-lev",
+      "name": "Black Tee",
+      "category": "Shirts",
+      "subcategory": "טי שירט",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 89,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-028",
+      "storeId": "store-fox-city",
+      "name": "Black Tee",
+      "category": "Shirts",
+      "subcategory": "טי שירט",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 89,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-029",
+      "storeId": "store-golf-gc",
+      "name": "Black Tee",
+      "category": "Shirts",
+      "subcategory": "טי שירט",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 89,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-030",
+      "storeId": "store-local-atelier",
+      "name": "Black Tee",
+      "category": "Shirts",
+      "subcategory": "טי שירט",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 89,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-031",
+      "storeId": "store-zara-gc",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-032",
+      "storeId": "store-castro-gc",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-033",
+      "storeId": "store-hm-lev",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-034",
+      "storeId": "store-fox-city",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-035",
+      "storeId": "store-golf-gc",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-036",
+      "storeId": "store-local-atelier",
+      "name": "Black Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 199,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-037",
+      "storeId": "store-zara-gc",
+      "name": "White Oxford",
+      "category": "Shirts",
+      "subcategory": "אוקספורד",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Men",
+      "price": 149,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-038",
+      "storeId": "store-castro-gc",
+      "name": "White Oxford",
+      "category": "Shirts",
+      "subcategory": "אוקספורד",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Men",
+      "price": 149,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-039",
+      "storeId": "store-hm-lev",
+      "name": "White Oxford",
+      "category": "Shirts",
+      "subcategory": "אוקספורד",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Men",
+      "price": 149,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-040",
+      "storeId": "store-fox-city",
+      "name": "White Oxford",
+      "category": "Shirts",
+      "subcategory": "אוקספורד",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Men",
+      "price": 149,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-041",
+      "storeId": "store-golf-gc",
+      "name": "White Oxford",
+      "category": "Shirts",
+      "subcategory": "אוקספורד",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Men",
+      "price": 149,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-042",
+      "storeId": "store-local-atelier",
+      "name": "White Oxford",
+      "category": "Shirts",
+      "subcategory": "אוקספורד",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Men",
+      "price": 149,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-043",
+      "storeId": "store-zara-gc",
+      "name": "Blue Jeans",
+      "category": "Pants",
+      "subcategory": "ג׳ינס",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 219,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-044",
+      "storeId": "store-castro-gc",
+      "name": "Blue Jeans",
+      "category": "Pants",
+      "subcategory": "ג׳ינס",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 219,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-045",
+      "storeId": "store-hm-lev",
+      "name": "Blue Jeans",
+      "category": "Pants",
+      "subcategory": "ג׳ינס",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 219,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-046",
+      "storeId": "store-fox-city",
+      "name": "Blue Jeans",
+      "category": "Pants",
+      "subcategory": "ג׳ינס",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 219,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-047",
+      "storeId": "store-golf-gc",
+      "name": "Blue Jeans",
+      "category": "Pants",
+      "subcategory": "ג׳ינס",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 219,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-048",
+      "storeId": "store-local-atelier",
+      "name": "Blue Jeans",
+      "category": "Pants",
+      "subcategory": "ג׳ינס",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 219,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-049",
+      "storeId": "store-zara-gc",
+      "name": "Light Wash Shorts",
+      "category": "Pants",
+      "subcategory": "מכנסיים קצרים",
+      "color": "Light Wash",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 159,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-050",
+      "storeId": "store-castro-gc",
+      "name": "Light Wash Shorts",
+      "category": "Pants",
+      "subcategory": "מכנסיים קצרים",
+      "color": "Light Wash",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 159,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-051",
+      "storeId": "store-hm-lev",
+      "name": "Light Wash Shorts",
+      "category": "Pants",
+      "subcategory": "מכנסיים קצרים",
+      "color": "Light Wash",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 159,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-052",
+      "storeId": "store-fox-city",
+      "name": "Light Wash Shorts",
+      "category": "Pants",
+      "subcategory": "מכנסיים קצרים",
+      "color": "Light Wash",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 159,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-053",
+      "storeId": "store-golf-gc",
+      "name": "Light Wash Shorts",
+      "category": "Pants",
+      "subcategory": "מכנסיים קצרים",
+      "color": "Light Wash",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 159,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-054",
+      "storeId": "store-local-atelier",
+      "name": "Light Wash Shorts",
+      "category": "Pants",
+      "subcategory": "מכנסיים קצרים",
+      "color": "Light Wash",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 159,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-055",
+      "storeId": "store-zara-gc",
+      "name": "Black Bomber",
+      "category": "Outerwear",
+      "subcategory": "בומבר",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 299,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-056",
+      "storeId": "store-castro-gc",
+      "name": "Black Bomber",
+      "category": "Outerwear",
+      "subcategory": "בומבר",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 299,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-057",
+      "storeId": "store-hm-lev",
+      "name": "Black Bomber",
+      "category": "Outerwear",
+      "subcategory": "בומבר",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 299,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-058",
+      "storeId": "store-fox-city",
+      "name": "Black Bomber",
+      "category": "Outerwear",
+      "subcategory": "בומבר",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 299,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-059",
+      "storeId": "store-golf-gc",
+      "name": "Black Bomber",
+      "category": "Outerwear",
+      "subcategory": "בומבר",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 299,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-060",
+      "storeId": "store-local-atelier",
+      "name": "Black Bomber",
+      "category": "Outerwear",
+      "subcategory": "בומבר",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 299,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-061",
+      "storeId": "store-zara-gc",
+      "name": "Brown Leather Jacket",
+      "category": "Outerwear",
+      "subcategory": "ז׳קט עור",
+      "color": "Brown",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 350,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-062",
+      "storeId": "store-castro-gc",
+      "name": "Brown Leather Jacket",
+      "category": "Outerwear",
+      "subcategory": "ז׳קט עור",
+      "color": "Brown",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 350,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-063",
+      "storeId": "store-hm-lev",
+      "name": "Brown Leather Jacket",
+      "category": "Outerwear",
+      "subcategory": "ז׳קט עור",
+      "color": "Brown",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 350,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-064",
+      "storeId": "store-fox-city",
+      "name": "Brown Leather Jacket",
+      "category": "Outerwear",
+      "subcategory": "ז׳קט עור",
+      "color": "Brown",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 350,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-065",
+      "storeId": "store-golf-gc",
+      "name": "Brown Leather Jacket",
+      "category": "Outerwear",
+      "subcategory": "ז׳קט עור",
+      "color": "Brown",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 350,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-066",
+      "storeId": "store-local-atelier",
+      "name": "Brown Leather Jacket",
+      "category": "Outerwear",
+      "subcategory": "ז׳קט עור",
+      "color": "Brown",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 350,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-067",
+      "storeId": "store-zara-gc",
+      "name": "Denim Jacket",
+      "category": "Outerwear",
+      "subcategory": "ג׳קט דנים",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 279,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-068",
+      "storeId": "store-castro-gc",
+      "name": "Denim Jacket",
+      "category": "Outerwear",
+      "subcategory": "ג׳קט דנים",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 279,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-069",
+      "storeId": "store-hm-lev",
+      "name": "Denim Jacket",
+      "category": "Outerwear",
+      "subcategory": "ג׳קט דנים",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 279,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-070",
+      "storeId": "store-fox-city",
+      "name": "Denim Jacket",
+      "category": "Outerwear",
+      "subcategory": "ג׳קט דנים",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 279,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-071",
+      "storeId": "store-golf-gc",
+      "name": "Denim Jacket",
+      "category": "Outerwear",
+      "subcategory": "ג׳קט דנים",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 279,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-072",
+      "storeId": "store-local-atelier",
+      "name": "Denim Jacket",
+      "category": "Outerwear",
+      "subcategory": "ג׳קט דנים",
+      "color": "Blue",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 279,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-073",
+      "storeId": "store-zara-gc",
+      "name": "Black Dress",
+      "category": "Dresses",
+      "subcategory": "שמלה",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Women",
+      "price": 249,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-074",
+      "storeId": "store-castro-gc",
+      "name": "Black Dress",
+      "category": "Dresses",
+      "subcategory": "שמלה",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Women",
+      "price": 249,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-075",
+      "storeId": "store-hm-lev",
+      "name": "Black Dress",
+      "category": "Dresses",
+      "subcategory": "שמלה",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Women",
+      "price": 249,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-076",
+      "storeId": "store-fox-city",
+      "name": "Black Dress",
+      "category": "Dresses",
+      "subcategory": "שמלה",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Women",
+      "price": 249,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-077",
+      "storeId": "store-golf-gc",
+      "name": "Black Dress",
+      "category": "Dresses",
+      "subcategory": "שמלה",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Women",
+      "price": 249,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-078",
+      "storeId": "store-local-atelier",
+      "name": "Black Dress",
+      "category": "Dresses",
+      "subcategory": "שמלה",
+      "color": "Black",
+      "pattern": "Solid",
+      "gender": "Women",
+      "price": 249,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-079",
+      "storeId": "store-zara-gc",
+      "name": "White Sneakers",
+      "category": "Shoes",
+      "subcategory": "סניקרס",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 329,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-080",
+      "storeId": "store-castro-gc",
+      "name": "White Sneakers",
+      "category": "Shoes",
+      "subcategory": "סניקרס",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 329,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-081",
+      "storeId": "store-hm-lev",
+      "name": "White Sneakers",
+      "category": "Shoes",
+      "subcategory": "סניקרס",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 329,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-082",
+      "storeId": "store-fox-city",
+      "name": "White Sneakers",
+      "category": "Shoes",
+      "subcategory": "סניקרס",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 329,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-083",
+      "storeId": "store-golf-gc",
+      "name": "White Sneakers",
+      "category": "Shoes",
+      "subcategory": "סניקרס",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 329,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-084",
+      "storeId": "store-local-atelier",
+      "name": "White Sneakers",
+      "category": "Shoes",
+      "subcategory": "סניקרס",
+      "color": "White",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 329,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-085",
+      "storeId": "store-zara-gc",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-086",
+      "storeId": "store-castro-gc",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-087",
+      "storeId": "store-hm-lev",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-088",
+      "storeId": "store-fox-city",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-089",
+      "storeId": "store-golf-gc",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "in_stock",
+      "stockCount": 11,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 3
+        },
+        {
+          "size": "M",
+          "qty": 3
+        },
+        {
+          "size": "L",
+          "qty": 3
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        }
+      ],
+      "catalogHint": true
+    },
+    {
+      "id": "inv-cat-090",
+      "storeId": "store-local-atelier",
+      "name": "Beige Hoodie",
+      "category": "Shirts",
+      "subcategory": "קפוצ׳ון",
+      "color": "Beige",
+      "pattern": "Solid",
+      "gender": "Unisex",
+      "price": 179,
+      "stockStatus": "low_stock",
+      "stockCount": 2,
+      "sizeStock": [
+        {
+          "size": "S",
+          "qty": 1
+        },
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 0
+        },
+        {
+          "size": "XL",
+          "qty": 0
+        }
+      ],
+      "catalogHint": true
     }
   ],
   "recentSearches": [

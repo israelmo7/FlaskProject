@@ -803,6 +803,16 @@ assert(
   'Atelier leather jacket has exact brandId',
 );
 
+// מלאי מיושר לקטלוג — חולצות שחורות למעבר מחנות/צ׳אט
+const blackShirts = inventory.filter(
+  (i) => i.category === 'Shirts' && /black/i.test(i.color),
+);
+assert(blackShirts.length >= 3, `black shirts in inventory for store handoff, got ${blackShirts.length}`);
+const blueJeans = inventory.filter(
+  (i) => i.category === 'Pants' && /blue/i.test(i.color),
+);
+assert(blueJeans.length >= 1, `blue jeans inventory rows, got ${blueJeans.length}`);
+
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed`);
   process.exit(1);
