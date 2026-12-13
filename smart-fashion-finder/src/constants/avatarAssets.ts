@@ -216,9 +216,9 @@ export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
 
 /** קומבואים מצוירים — אישה בלבד */
 export const FITTED_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
-  'p-tshirt|p-jeans': require('../../assets/images/fit/woman/p-tshirt.png'),
+  'p-tshirt|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans.png'),
   'p-oxford|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
-  'p-tshirt-white|p-jeans': require('../../assets/images/fit/woman/combo-oxford-jeans.png'),
+  'p-tshirt-white|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans.png'),
   'p-linen|p-jeans': require('../../assets/images/fit/woman/combo-linen-jeans.png'),
   'p-hoodie|p-jeans': require('../../assets/images/fit/woman/combo-hoodie-jeans.png'),
   'p-hoodie-black|p-jeans': require('../../assets/images/fit/woman/combo-hoodie-jeans.png'),
@@ -316,6 +316,26 @@ export const FITTED_TRIPLE_SHOELESS_WOMAN: Record<string, ImageSourcePropType> =
 /** שמלה / חצאית בלי נעליים — אישה */
 export const FITTED_DRESS_SHOELESS_WOMAN: ImageSourcePropType = require('../../assets/images/fit/shoeless/woman/p-dress.png');
 export const FITTED_SKIRT_SHOELESS_WOMAN: ImageSourcePropType = require('../../assets/images/fit/shoeless/woman/p-skirt.png');
+
+/**
+ * קומבואים מצוירים עם נעל ספציפית (עקבים/מגפיים) — עדיפים על shoeless+cutout.
+ * מפתח: topId|bottomId|shoeId
+ */
+export const FITTED_SHOE_COMBOS: Record<string, ImageSourcePropType> = {
+  'p-tshirt|p-jeans|p-boots': require('../../assets/images/fit/man/combo-tshirt-jeans-boots.png'),
+  'p-tshirt|p-jeans|p-sneakers': require('../../assets/images/fit/man/combo-tshirt-jeans_0.png'),
+  'p-tshirt-white|p-jeans|p-sneakers': require('../../assets/images/fit/man/combo-tshirt-jeans_0.png'),
+  'p-polo|p-jeans|p-sneakers': require('../../assets/images/fit/man/combo-polo-jeans.png'),
+  'p-hoodie|p-jeans|p-sneakers': require('../../assets/images/fit/man/combo-hoodie-jeans.png'),
+};
+
+export const FITTED_SHOE_COMBOS_WOMAN: Record<string, ImageSourcePropType> = {
+  'p-tshirt|p-jeans|p-heels': require('../../assets/images/fit/woman/combo-tshirt-jeans-heels.png'),
+  'p-tshirt-white|p-jeans|p-heels': require('../../assets/images/fit/woman/combo-tshirt-jeans-heels.png'),
+  'p-tshirt|p-jeans|p-sneakers': require('../../assets/images/fit/woman/combo-tshirt-jeans.png'),
+  'p-tshirt-white|p-jeans|p-sneakers': require('../../assets/images/fit/woman/combo-tshirt-jeans.png'),
+  'p-polo|p-jeans|p-sneakers': require('../../assets/images/fit/woman/combo-polo-jeans.png'),
+};
 
 /** קומבו טי+ג׳ינס עם פריימי 180° */
 export const COMBO_TSHIRT_JEANS: Partial<Record<TurnYaw, ImageSourcePropType>> = {
@@ -997,6 +1017,11 @@ function isSocksPiece(piece: OutfitPiece | undefined): boolean {
   return piece.category === 'Socks' || id === 'p-socks';
 }
 
+/** סניקרס/סנדלים — כבר מצוירים על רוב הקומבואים; לא מחליפים ל־cutout צף */
+function isPaintedDefaultShoe(catalogId: string | null): boolean {
+  return catalogId === 'p-sneakers' || catalogId === 'p-sandals';
+}
+
 function openFrontLayerForId(
   catalogId: string,
   persona: AvatarPersona = 'man',
@@ -1200,12 +1225,19 @@ export function resolveOutfitLook(
   heightCm = 165,
   persona: AvatarPersona = 'man',
 ): ResolvedOutfit {
-  const wantsShoeSwap =
+  const shoeId = pieceCatalogId(layers.shoes);
+  const hasRealShoes =
     Boolean(layers.shoes) && !isSocksPiece(layers.shoes);
+  /**
+   * החלפת נעליים ל־cutout רק לעקבים/מגפיים וכו׳.
+   * סניקרס כבר מצוירים על הקומבו — cutout צף שובר את הלוק.
+   */
+  const wantsShoeSwap =
+    hasRealShoes && !isPaintedDefaultShoe(shoeId);
 
   // Perfect-Fit מצויר (גוף+בגד) עם פריימי סיבוב — כשיש לוק ייעודי.
-  // אם מחליפים נעליים — מעדיפים קומבו shoeless (בלי כפילות נעליים מצוירות).
-  const turnHero = wantsShoeSwap ? null : fittedTurnLook(persona, layers, yaw);
+  // עם נעליים אמיתיות ננעלים לחזית (פריימי סיבוב לרוב בלי אותה נעל).
+  const turnHero = hasRealShoes ? null : fittedTurnLook(persona, layers, yaw);
   if (turnHero) {
     const extras: ResolvedOverlay[] = [];
     // P0A: לוק סיבוב מצויר כבר כולל רגליים/נעליים — לא מדביקים cutout נעליים (כפילות)
@@ -1256,6 +1288,28 @@ export function resolveOutfitLook(
     };
   }
 
+  const realBottom = bottomId && bottomId !== 'p-underwear' ? bottomId : null;
+  const shoeComboTable = female ? FITTED_SHOE_COMBOS_WOMAN : FITTED_SHOE_COMBOS;
+
+  /** לוק מצויר עם נעל ספציפית (עקבים/מגפיים/סניקרס) */
+  const shoeComboFor = (
+    upperId: string | null,
+    lowerId: string | null,
+    shoes: string | null,
+  ): ImageSourcePropType | null => {
+    if (!upperId || !lowerId || !shoes) return null;
+    const u = CATALOG_ALIASES[upperId] ?? upperId;
+    const l = CATALOG_ALIASES[lowerId] ?? lowerId;
+    const s = CATALOG_ALIASES[shoes] ?? shoes;
+    return (
+      shoeComboTable[`${upperId}|${lowerId}|${shoes}`] ??
+      shoeComboTable[`${u}|${l}|${s}`] ??
+      shoeComboTable[`${u}|${lowerId}|${shoes}`] ??
+      shoeComboTable[`${upperId}|${l}|${s}`] ??
+      null
+    );
+  };
+
   /**
    * Fitted / Combo hero מלא — כבר כולל רגליים.
    * ברירת מחדל: בלי cutout נעליים (מונע כפילות סניקרס+עקבים).
@@ -1281,9 +1335,13 @@ export function resolveOutfitLook(
       // Fallback — לא קורסים; בסיס persona + שכבות cutout 1:1
       return resolveOverlayOnlyStack(layers, heightCm, persona);
     }
-    // shoeless hero → הצג cutout נעליים; אחרת אל תכפיל נעליים מצוירות
+    // לוק מצויר עם נעליים / סניקרס על הקומבו → בלי cutout צף
+    // shoeless + עקבים/מגפיים → כן cutout
     const skipShoes =
-      opts?.skipShoes !== undefined ? opts.skipShoes : !wantsShoeSwap;
+      opts?.skipShoes !== undefined
+        ? opts.skipShoes
+        : !wantsShoeSwap ||
+          Boolean(shoeComboFor(topId, realBottom, shoeId));
     if (!skipShoes && !isSocksPiece(layers.shoes)) {
       pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
         preferCleanCutout: true,
@@ -1318,8 +1376,6 @@ export function resolveOutfitLook(
     });
   }
 
-  const realBottom = bottomId && bottomId !== 'p-underwear' ? bottomId : null;
-
   const comboTable = female ? FITTED_COMBOS_WOMAN : FITTED_COMBOS;
   const tripleTable = female ? FITTED_TRIPLE_COMBOS_WOMAN : FITTED_TRIPLE_COMBOS;
   const shoelessComboTable = female
@@ -1346,11 +1402,15 @@ export function resolveOutfitLook(
     );
   };
 
-  /** קומבו Fitted לפי persona (+ aliases); עם נעליים → shoeless קודם */
+  /** קומבו Fitted לפי persona (+ aliases); עקבים/מגפיים → shoeless קודם */
   const comboFor = (
     upperId: string | null,
     lowerId: string | null,
   ): ImageSourcePropType | null => {
+    if (hasRealShoes) {
+      const withShoes = shoeComboFor(upperId, lowerId, shoeId);
+      if (withShoes) return withShoes;
+    }
     if (wantsShoeSwap) {
       const bare = lookupComboTable(shoelessComboTable, upperId, lowerId);
       if (bare) return bare;
@@ -1397,6 +1457,7 @@ export function resolveOutfitLook(
     Boolean(comboFor(upper, lower));
 
   // טי+ג׳ינס עם פריימי סיבוב — גבר בלבד (לא מחליפים אישה בגוף גבר)
+  // עם נעליים: חזית מצוירת (סניקרס/מגפיים) — בלי כפילות cutout / פריימי ישנים בלי נעל
   if (
     persona === 'man' &&
     !outerId &&
@@ -1404,6 +1465,15 @@ export function resolveOutfitLook(
     (topId === 'p-tshirt' ||
       CATALOG_ALIASES[topId ?? ''] === 'p-tshirt')
   ) {
+    if (hasRealShoes) {
+      const shod = comboFor(topId, realBottom);
+      if (shod) {
+        return withFittedHero(shod, false, layers.top, {
+          // painted shoe combo → אל תדביק cutout; shoeless+alt → כן
+          skipShoes: Boolean(shoeComboFor(topId, realBottom, shoeId)),
+        });
+      }
+    }
     const frame = nearestTurnYaw(yaw);
     const hero =
       COMBO_TSHIRT_JEANS[frame] ??
@@ -1466,7 +1536,11 @@ export function resolveOutfitLook(
           hasTopUnderOuter: true,
           preferCleanCutout: true,
         });
-        if (wantsShoeSwap) {
+        // רק כשאין לוק מצויר עם הנעל — אחרת cutout צף מעל מגפיים/עקבים מצוירים
+        if (
+          wantsShoeSwap &&
+          !shoeComboFor(topId, realBottom, shoeId)
+        ) {
           pushOverlayLayer(extras, layers.shoes, heightCm, persona, ['p-socks'], {
             preferCleanCutout: true,
           });

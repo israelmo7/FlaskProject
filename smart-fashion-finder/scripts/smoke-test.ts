@@ -352,6 +352,35 @@ assert(
   'shoeless painted looks enable clean footwear overlay swap',
 );
 assert(
+  avatarAssetsSrc.includes('FITTED_SHOE_COMBOS') &&
+    avatarAssetsSrc.includes('FITTED_SHOE_COMBOS_WOMAN') &&
+    avatarAssetsSrc.includes('isPaintedDefaultShoe') &&
+    avatarAssetsSrc.includes("combo-tshirt-jeans-heels.png") &&
+    avatarAssetsSrc.includes("combo-tshirt-jeans-boots.png") &&
+    avatarAssetsSrc.includes(
+      "'p-tshirt-white|p-jeans': require('../../assets/images/fit/woman/combo-tshirt-jeans.png')",
+    ),
+  'painted sneaker/heel/boot combos; woman white-tee not aliased to oxford',
+);
+assert(
+  existsSync(
+    join(__smokeDir, '../assets/images/fit/man/combo-polo-jeans.png'),
+  ) &&
+    existsSync(
+      join(__smokeDir, '../assets/images/fit/woman/combo-tshirt-jeans.png'),
+    ) &&
+    existsSync(
+      join(
+        __smokeDir,
+        '../assets/images/fit/woman/combo-tshirt-jeans-heels.png',
+      ),
+    ) &&
+    existsSync(
+      join(__smokeDir, '../assets/images/fit/man/combo-tshirt-jeans-boots.png'),
+    ),
+  'painted shod combo PNGs on disk (sneakers/heels/boots)',
+);
+assert(
   existsSync(
     join(__smokeDir, '../assets/images/layers/cutouts/woman/tshirt.png'),
   ) &&
