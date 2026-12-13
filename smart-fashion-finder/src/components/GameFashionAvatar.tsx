@@ -219,6 +219,8 @@ export function GameFashionAvatar({
       : [];
   // לא משקפים cutouts — הם חזית; Fitted/turn hero מטפל בסיבוב
   const clothingFlip = 1;
+  /** Hero shoeless + cutout נעליים — מסתירים כפות רגליים חשופות מתחת לנעל (מונע double-feet) */
+  const hasShoeOverlay = clothingOverlays.some((o) => o.slot === 'shoes');
 
   return (
     <View
@@ -255,6 +257,22 @@ export function GameFashionAvatar({
             style={{ position: 'absolute', width, height, opacity: 1 }}
           />
         )}
+
+        {hasShoeOverlay ? (
+          <View
+            pointerEvents="none"
+            style={{
+              position: 'absolute',
+              // כיסוי כפות רגליים מצוירות ב־hero לפני שכבת הנעליים
+              bottom: height * 0.012,
+              left: width * 0.26,
+              width: width * 0.48,
+              height: height * 0.11,
+              borderRadius: width * 0.12,
+              backgroundColor: '#F0E8DC',
+            }}
+          />
+        ) : null}
 
         {clothingOverlays.map((ov, i) => (
           <Image

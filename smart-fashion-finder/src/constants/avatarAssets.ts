@@ -209,6 +209,9 @@ export const FITTED_COMBOS: Record<string, ImageSourcePropType> = {
   'p-linen|p-jeans': require('../../assets/images/fit/man/combo-oxford-jeans.png'),
   'p-blazer|p-jeans': require('../../assets/images/fit/man/combo-blazer-jeans.png'),
   'p-coat|p-jeans': require('../../assets/images/fit/man/combo-coat-jeans.png'),
+  // צבעים — טי לבנה + ג׳ינס שחור (מונע שכבת cutout שבורה על לוק מלא)
+  'p-tshirt-white|p-jeans-black': require('../../assets/images/fit/man/combo-tshirt-white-jeans-black.png'),
+  'p-tshirt-white|p-jeans': require('../../assets/images/fit/man/p-tshirt-white.png'),
 };
 
 /** קומבואים מצוירים — אישה בלבד */
@@ -276,6 +279,8 @@ export const FITTED_COMBOS_SHOELESS: Record<string, ImageSourcePropType> = {
   'p-blazer|p-jeans': require('../../assets/images/fit/shoeless/man/combo-blazer-jeans.png'),
   'p-leather|p-jeans': require('../../assets/images/fit/shoeless/man/combo-leather-jeans.png'),
   'p-coat|p-jeans': require('../../assets/images/fit/shoeless/man/p-coat.png'),
+  'p-tshirt-white|p-jeans-black': require('../../assets/images/fit/shoeless/man/combo-tshirt-white-jeans-black.png'),
+  'p-tshirt-white|p-jeans': require('../../assets/images/fit/shoeless/man/combo-tshirt-jeans.png'),
 };
 
 export const FITTED_COMBOS_SHOELESS_WOMAN: Record<string, ImageSourcePropType> = {
@@ -1034,10 +1039,18 @@ function pushOverlayLayer(
     null;
   const open = useOpenFront ? openFrontLayerForId(id, persona) : null;
 
+  // נעליים: מעדיפים overlay מיושר לרגליים (baked) על cutout מוצר רחב שצף לצדדים
+  const preferBakedShoes = slot === 'shoes' && Boolean(baked);
+
   // P0A: open-front > clean cutout (stack) > baked > clean fallback
+  // (shoes: baked first when available)
   const o =
     open ??
-    (preferClean ? clean ?? baked : baked ?? clean) ??
+    (preferBakedShoes
+      ? baked ?? clean
+      : preferClean
+        ? clean ?? baked
+        : baked ?? clean) ??
     null;
   if (!o) return;
 
@@ -1508,10 +1521,10 @@ export function resolveOutfitLook(
     );
   }
 
-  if (layers.shoes || layers.hat) {
+  if (layers.shoes || layers.hat || layers.glasses) {
     const piece = isSocksPiece(layers.shoes)
-      ? layers.hat
-      : layers.shoes || layers.hat;
+      ? layers.hat || layers.glasses
+      : layers.shoes || layers.hat || layers.glasses;
     const heroId = pieceCatalogId(piece);
     return withFittedHero(
       heroId ? fittedLookForId(heroId, female) : null,
