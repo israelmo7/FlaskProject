@@ -13,6 +13,7 @@ import {
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StockBadge } from '@/components/StockBadge';
 import type { ProductCard } from '@/data/catalog';
 import { he } from '@/i18n/he';
 import {
@@ -20,6 +21,7 @@ import {
   replyToUser,
   type ChatIntent,
   type ChatMessage,
+  type ChatProductResult,
 } from '@/services/fashionChat';
 import { formatPriceILS } from '@/utils/stock';
 
@@ -35,6 +37,19 @@ export default function ChatScreen() {
     requestAnimationFrame(() => listRef.current?.scrollToEnd({ animated: true }));
   };
 
+  const openStoresForProduct = (p: ProductCard) => {
+    router.push({
+      pathname: '/stores',
+      params: {
+        category: p.category,
+        color: p.color,
+        subcategory: p.subcategory,
+        size: 'M',
+        label: p.title,
+      },
+    });
+  };
+
   const send = (raw: string) => {
     const text = raw.trim();
     if (!text || typing) return;
@@ -48,6 +63,32 @@ export default function ChatScreen() {
       setIntent({ keywords: [] });
       setInput('');
       scrollToEnd();
+      return;
+    }
+
+    // מעבר לחנויות לפי התוצאה האחרונה / כוונה
+    if (/מצא מלאי|חנויות|מלאי בחנויות/i.test(text)) {
+      const lastProducts = [...messages]
+        .reverse()
+        .find((m) => m.role === 'assistant' && m.products?.length)?.products;
+      const first = lastProducts?.[0];
+      setMessages((prev) => [
+        ...prev,
+        { id: `u-${Date.now()}`, role: 'user', text },
+        {
+          id: `a-${Date.now()}`,
+          role: 'assistant',
+          text: first
+            ? `מעבירים לחנויות עם מלאי עבור «${first.title}»…`
+            : 'בחרו קודם פריט מהתוצאות, ואז אפשר למצוא מלאי בחנויות.',
+          suggestions: first ? undefined : ['חולצה שחורה', 'ג׳ינס כחול'],
+        },
+      ]);
+      setInput('');
+      scrollToEnd();
+      if (first) {
+        setTimeout(() => openStoresForProduct(first), 350);
+      }
       return;
     }
 
@@ -92,6 +133,9 @@ export default function ChatScreen() {
         <Text className="mt-0.5 text-center font-body text-xs text-ink-muted">
           {he.chatSubtitle}
         </Text>
+        <Text className="mt-1 text-center font-body text-[10px] text-teal">
+          {he.chatStockHint}
+        </Text>
       </View>
 
       <FlatList
@@ -103,7 +147,13 @@ export default function ChatScreen() {
         contentContainerClassName="grow px-4 py-4 pb-6"
         contentContainerStyle={{ flexGrow: 1 }}
         onContentSizeChange={scrollToEnd}
-        renderItem={({ item }) => <Bubble message={item} onProduct={onProductPress} />}
+        renderItem={({ item }) => (
+          <Bubble
+            message={item}
+            onProduct={onProductPress}
+            onFindStock={openStoresForProduct}
+          />
+        )}
         ListFooterComponent={
           typing ? (
             <View className="mb-3 max-w-[80%] self-start rounded-2xl bg-white px-4 py-3">
@@ -155,9 +205,11 @@ export default function ChatScreen() {
 function Bubble({
   message,
   onProduct,
+  onFindStock,
 }: {
   message: ChatMessage;
   onProduct: (p: ProductCard) => void;
+  onFindStock: (p: ProductCard) => void;
 }) {
   const mine = message.role === 'user';
   return (
@@ -175,37 +227,73 @@ function Bubble({
       {message.products && message.products.length > 0 ? (
         <View className="mt-2 gap-2">
           {message.products.map((p) => (
-            <Pressable
+            <ChatProductCard
               key={p.id}
-              onPress={() => onProduct(p)}
-              className="flex-row items-center overflow-hidden rounded-2xl border border-[#E8E4DE] bg-white"
-            >
-              <Image
-                source={p.image}
-                resizeMode="contain"
-                style={{ width: 72, height: 72, backgroundColor: '#FAF8F5' }}
-              />
-              <View className="flex-1 items-end px-3 py-2">
-                <Text className="font-bodyBold text-sm text-ink" numberOfLines={1}>
-                  {p.title}
-                </Text>
-                <Text className="mt-0.5 font-body text-xs text-ink-muted">
-                  {p.brand ?? ''} {p.storeName ? `· ${p.storeName}` : ''}
-                </Text>
-                <Text className="mt-1 font-bodyBold text-sm text-teal">
-                  {typeof p.price === 'number' ? formatPriceILS(p.price) : '—'}
-                </Text>
-              </View>
-              <Ionicons
-                name="chevron-back"
-                size={16}
-                color="#8A847C"
-                style={{ marginLeft: 4, marginRight: 8 }}
-              />
-            </Pressable>
+              product={p}
+              onProduct={onProduct}
+              onFindStock={onFindStock}
+            />
           ))}
         </View>
       ) : null}
+    </View>
+  );
+}
+
+function ChatProductCard({
+  product,
+  onProduct,
+  onFindStock,
+}: {
+  product: ChatProductResult;
+  onProduct: (p: ProductCard) => void;
+  onFindStock: (p: ProductCard) => void;
+}) {
+  return (
+    <View className="overflow-hidden rounded-2xl border border-[#E8E4DE] bg-white">
+      <Pressable
+        onPress={() => onProduct(product)}
+        className="flex-row items-center"
+      >
+        <Image
+          source={product.image}
+          resizeMode="contain"
+          style={{ width: 72, height: 72, backgroundColor: '#FAF8F5' }}
+        />
+        <View className="flex-1 items-end px-3 py-2">
+          <Text className="font-bodyBold text-sm text-ink" numberOfLines={1}>
+            {product.title}
+          </Text>
+          <Text className="mt-0.5 font-body text-xs text-ink-muted">
+            {product.brand ?? ''}
+          </Text>
+          <View className="mt-1 flex-row items-center gap-2">
+            <StockBadge status={product.stockStatus} compact />
+            <Text className="font-bodyBold text-sm text-teal">
+              {typeof product.price === 'number' ? formatPriceILS(product.price) : '—'}
+            </Text>
+          </View>
+        </View>
+        <Ionicons
+          name="chevron-back"
+          size={16}
+          color="#8A847C"
+          style={{ marginLeft: 4, marginRight: 8 }}
+        />
+      </Pressable>
+      <Pressable
+        onPress={() => onFindStock(product)}
+        className="flex-row items-center justify-center border-t border-[#EFEBE4] bg-[#FAF8F5] py-2.5"
+        accessibilityLabel={he.findStockInStores}
+      >
+        <Ionicons name="storefront-outline" size={16} color="#E07A4F" />
+        <Text className="mr-2 font-bodyBold text-xs text-[#E07A4F]">
+          {he.findStockInStores}
+          {product.storesWithStock > 0
+            ? ` · ${he.stockAtStores.replace('{n}', String(product.storesWithStock))}`
+            : ''}
+        </Text>
+      </Pressable>
     </View>
   );
 }

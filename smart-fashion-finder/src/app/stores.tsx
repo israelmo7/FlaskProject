@@ -36,6 +36,12 @@ export default function StoresScreen() {
     gender?: string;
     preferredSize?: string;
     onTheWay?: string;
+    /** מעבר ישיר מפרטי מוצר / צ׳אט — בלי payload מלא */
+    category?: string;
+    color?: string;
+    subcategory?: string;
+    size?: string;
+    label?: string;
   }>();
   const { coords, label, permissionDenied } = useUserLocation();
 
@@ -46,10 +52,34 @@ export default function StoresScreen() {
     analysis = null;
   }
 
-  const preferredSize = params.preferredSize ?? 'All';
+  // פריט מקטלוג / צ׳אט: בונים ניתוח מינימלי מפרמטרים שטוחים
+  if (!analysis && params.category) {
+    const size = params.size || params.preferredSize || 'M';
+    analysis = {
+      id: `direct-${Date.now()}`,
+      category: params.category as GarmentAnalysis['category'],
+      subcategory: params.subcategory || params.label || params.category,
+      color: params.color || 'Black',
+      pattern: 'Solid',
+      fit: 'Regular',
+      gender: (params.gender as GarmentAnalysis['gender']) || 'Unisex',
+      estimatedPriceMin: 80,
+      estimatedPriceMax: 400,
+      confidence: 0.85,
+      boundingBoxes: [],
+      source: 'avatar',
+      size,
+    };
+  }
+
+  const preferredSize =
+    params.preferredSize ?? params.size ?? analysis?.size ?? 'All';
   const onTheWay = params.onTheWay === '1';
   const [onlyMySize, setOnlyMySize] = useState(
-    Boolean(params.preferredSize && params.preferredSize !== 'All'),
+    Boolean(
+      (params.preferredSize && params.preferredSize !== 'All') ||
+        Boolean(params.size),
+    ),
   );
 
   const filters: SearchFilters = useMemo(

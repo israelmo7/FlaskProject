@@ -364,6 +364,15 @@ export default function HomeScreen() {
           }}
           onFindNearMe={goToStores}
           onSaveLook={onSaveLook}
+          onClearOutfit={() => {
+            setLayers(() => ({}));
+            setVtonHeroUri(null);
+            setVtonStatus(null);
+          }}
+          onDressCta={() => {
+            // מיקוד לקטלוג — פתיחת מגירת קטגוריות
+            setMenuOpen(true);
+          }}
           vtonHeroUri={vtonHeroUri}
           vtonStatus={vtonStatus}
         />

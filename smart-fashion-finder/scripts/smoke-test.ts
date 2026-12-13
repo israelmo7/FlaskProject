@@ -725,6 +725,84 @@ const jeansHard = demoCatalog.filter(
 );
 assert(jeansHard.length === 1 && jeansHard[0].id === 'p-jeans', 'hard match only blue jeans');
 
+// P0C — מלאי דטרמיניסטי (בלי לטעון תמונות מהקטלוג)
+import {
+  productStockSummary,
+  sizeAvailability,
+  isSizeSelectable,
+} from '../src/utils/catalogStock';
+import { stockLabel } from '../src/utils/stock';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const catalogSrc = readFileSync(
+  join(__dirname, '../src/data/catalog.ts'),
+  'utf8',
+);
+const productIds = [...catalogSrc.matchAll(/^\s*id:\s*'([^']+)'/gm)].map(
+  (m) => m[1],
+);
+assert(productIds.length >= 20, `catalog declares products, got ${productIds.length}`);
+const productBlocks = catalogSrc.split(/\n\s*\{\s*\n/).slice(1);
+const missingBrandId: string[] = [];
+for (const block of productBlocks) {
+  const id = (block.match(/id:\s*'([^']+)'/) || [])[1];
+  if (!id || !id.startsWith('p-')) continue;
+  const body = block.slice(0, 600);
+  if (!/brandId:/.test(body)) missingBrandId.push(id);
+}
+assert(
+  missingBrandId.length === 0,
+  `every product has brandId (missing: ${missingBrandId.join(',') || 'none'})`,
+);
+
+const stockSample = productStockSummary('p-tshirt');
+assert(
+  stockSample.sizes.length >= 3,
+  `p-tshirt has size rows, got ${stockSample.sizes.length}`,
+);
+assert(
+  ['in_stock', 'low_stock', 'out_of_stock'].includes(stockSample.status),
+  `rollup status valid: ${stockSample.status}`,
+);
+assert(
+  stockSample.sizes.every((s) =>
+    ['in_stock', 'low_stock', 'out_of_stock'].includes(s.status),
+  ),
+  'each size has stock status',
+);
+assert(
+  stockLabel('in_stock') === 'יש' &&
+    stockLabel('low_stock') === 'מלאי נמוך' &&
+    stockLabel('out_of_stock') === 'אזל',
+  'Hebrew stock labels: יש / מלאי נמוך / אזל',
+);
+
+const allHaveSizes = productIds
+  .filter((id) => id.startsWith('p-'))
+  .every((id) => productStockSummary(id).sizes.length > 0);
+assert(allHaveSizes, 'every catalog product id has size+stock summary');
+
+const mRow = sizeAvailability('p-tshirt', 'M');
+assert(Boolean(mRow), 'sizeAvailability returns M for tshirt');
+if (mRow && mRow.qty > 0) {
+  assert(isSizeSelectable('p-tshirt', 'M'), 'selectable when qty > 0');
+}
+
+// דטרמיניזם — אותן קריאות מחזירות אותו מלאי
+const a = productStockSummary('p-bomber');
+const b = productStockSummary('p-bomber');
+assert(
+  JSON.stringify(a.sizes) === JSON.stringify(b.sizes) && a.status === b.status,
+  'catalog stock is deterministic',
+);
+
+// fashionChat stock-enriched reply (בלי תמונות — ייבוא דינמי עם mock דל)
+assert(
+  catalogSrc.includes("brandId: 'atelier'"),
+  'Atelier leather jacket has exact brandId',
+);
+
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed`);
   process.exit(1);

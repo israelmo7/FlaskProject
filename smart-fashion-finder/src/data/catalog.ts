@@ -14,6 +14,8 @@ export type ProductCard = {
   /** מזהה שכבה להלבשת הבובה (אופציונלי) */
   layerId?: string;
   brand?: string;
+  /** מזהה מותג מדויק (תואם BRANDS.id) */
+  brandId?: string;
   storeName?: string;
   storeId?: string;
   /** כתובת חנות לתצוגה */
@@ -22,6 +24,33 @@ export type ProductCard = {
   latitude?: number;
   longitude?: number;
 };
+
+const BRAND_NAME_TO_ID: Record<string, string> = {
+  zara: 'zara',
+  castro: 'castro',
+  'h&m': 'hm',
+  bershka: 'bershka',
+  mango: 'mango',
+  renuar: 'renuar',
+  'american eagle': 'ae',
+  adidas: 'adidas',
+  nike: 'nike',
+  fox: 'fox',
+  golf: 'golf',
+  'pull&bear': 'pullbear',
+  'foot locker': 'footlocker',
+  victoria: 'victoria',
+  'אלי וגדי': 'eli-gadi',
+  רמי: 'rami',
+  'terminal x': 'fox',
+  'atelier carmel': 'atelier',
+  atelier: 'atelier',
+};
+
+export function brandIdForName(brand?: string): string | undefined {
+  if (!brand) return undefined;
+  return BRAND_NAME_TO_ID[brand.toLowerCase()] ?? BRAND_NAME_TO_ID[brand];
+}
 
 type InvStore = {
   id: string;
@@ -71,6 +100,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'טי שירט',
     brand: 'Zara',
+    brandId: 'zara',
     layerId: 'w-black-shirt',
     ...storeFields('store-zara-german'),
   },
@@ -83,6 +113,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Beige',
     subcategory: 'אוברסייז',
     brand: 'Castro',
+    brandId: 'castro',
     ...storeFields('store-castro-kiryat'),
   },
   {
@@ -94,6 +125,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'White',
     subcategory: 'אוקספורד',
     brand: 'H&M',
+    brandId: 'hm',
     layerId: 'w-white-oxford',
     ...storeFields('store-hm-technion'),
   },
@@ -106,6 +138,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Navy',
     subcategory: 'גולף',
     brand: 'Golf',
+    brandId: 'golf',
     ...storeFields('store-golf-checkpost'),
   },
   {
@@ -117,6 +150,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Olive Green',
     subcategory: 'פולו',
     brand: 'Castro',
+    brandId: 'castro',
     ...storeFields('store-castro-gc'),
   },
   {
@@ -128,6 +162,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Beige',
     subcategory: 'פשתן',
     brand: 'H&M',
+    brandId: 'hm',
     ...storeFields('store-hm-lev'),
   },
   {
@@ -139,6 +174,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Blue',
     subcategory: 'ג׳ינס',
     brand: 'Zara',
+    brandId: 'zara',
     layerId: 'w-blue-jeans',
     ...storeFields('store-zara-gc'),
   },
@@ -151,6 +187,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Light Wash',
     subcategory: 'ג׳ינס קצר',
     brand: 'Pull&Bear',
+    brandId: 'pullbear',
     ...storeFields('store-pullbear-ck'),
   },
   {
@@ -162,6 +199,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Olive Green',
     subcategory: 'קרגו',
     brand: 'Terminal X',
+    brandId: 'fox',
     layerId: 'w-olive-cargo',
     ...storeFields('store-terminal-x'),
   },
@@ -174,6 +212,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Navy',
     subcategory: 'מכנס ספורט',
     brand: 'Adidas',
+    brandId: 'adidas',
     ...storeFields('store-adidas-carmel'),
   },
   {
@@ -185,6 +224,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Khaki',
     subcategory: 'צ׳ינו',
     brand: 'Fox',
+    brandId: 'fox',
     ...storeFields('store-fox-city'),
   },
   {
@@ -196,6 +236,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Navy',
     subcategory: 'בגד ים',
     brand: 'Nike',
+    brandId: 'nike',
     ...storeFields('store-nike-batgalim'),
   },
   {
@@ -207,6 +248,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Light Wash',
     subcategory: 'ג׳קט ג׳ינס',
     brand: 'Castro',
+    brandId: 'castro',
     layerId: 'w-denim-jacket',
     ...storeFields('store-castro-gc'),
   },
@@ -219,6 +261,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Brown',
     subcategory: 'ז׳קט עור',
     brand: 'Atelier Carmel',
+    brandId: 'atelier',
     ...storeFields('store-local-atelier'),
   },
   {
@@ -230,6 +273,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'בומבר',
     brand: 'Zara',
+    brandId: 'zara',
     ...storeFields('store-zara-german'),
   },
   {
@@ -241,6 +285,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Brown',
     subcategory: 'שמלה',
     brand: 'Victoria',
+    brandId: 'victoria',
     ...storeFields('store-victoria-carmel'),
   },
   {
@@ -252,6 +297,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'White',
     subcategory: 'סניקרס',
     brand: 'Nike',
+    brandId: 'nike',
     layerId: 'w-sneakers',
     ...storeFields('store-footlocker-lev'),
   },
@@ -264,6 +310,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Brown',
     subcategory: 'מגפיים',
     brand: 'רמי',
+    brandId: 'rami',
     ...storeFields('store-rami-hadar'),
   },
   {
@@ -275,6 +322,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'כובע',
     brand: 'Zara',
+    brandId: 'zara',
     layerId: 'w-hat',
     ...storeFields('store-eli-neve'),
   },
@@ -287,6 +335,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Charcoal',
     subcategory: 'הלבשה תחתונה',
     brand: 'Fox',
+    brandId: 'fox',
     ...storeFields('store-fox-city'),
   },
   {
@@ -298,6 +347,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'White',
     subcategory: 'גרביים',
     brand: 'Adidas',
+    brandId: 'adidas',
     ...storeFields('store-adidas-carmel'),
   },
   // ——— הרחבת קטלוג ———
@@ -310,6 +360,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'White',
     subcategory: 'טי שירט',
     brand: 'Bershka',
+    brandId: 'bershka',
     ...storeFields('store-pullbear-ck'),
   },
   {
@@ -321,6 +372,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Navy',
     subcategory: 'טי שירט',
     brand: 'Mango',
+    brandId: 'mango',
     ...storeFields('store-hm-lev'),
   },
   {
@@ -332,6 +384,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'אוברסייז',
     brand: 'Nike',
+    brandId: 'nike',
     ...storeFields('store-nike-batgalim'),
   },
   {
@@ -343,6 +396,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Navy',
     subcategory: 'חולצת פסים',
     brand: 'Renuar',
+    brandId: 'renuar',
     ...storeFields('store-golf-checkpost'),
   },
   {
@@ -354,6 +408,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Beige',
     subcategory: 'קרדיגן',
     brand: 'Mango',
+    brandId: 'mango',
     ...storeFields('store-hm-technion'),
   },
   {
@@ -365,6 +420,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'ג׳ינס',
     brand: 'American Eagle',
+    brandId: 'ae',
     ...storeFields('store-zara-german'),
   },
   {
@@ -376,6 +432,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Light Wash',
     subcategory: 'ג׳ינס',
     brand: 'Bershka',
+    brandId: 'bershka',
     ...storeFields('store-castro-kiryat'),
   },
   {
@@ -387,6 +444,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Charcoal',
     subcategory: 'מכנס ספורט',
     brand: 'Adidas',
+    brandId: 'adidas',
     ...storeFields('store-adidas-carmel'),
   },
   {
@@ -398,6 +456,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'חליפה',
     brand: 'Renuar',
+    brandId: 'renuar',
     ...storeFields('store-golf-gc'),
   },
   {
@@ -409,6 +468,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Navy',
     subcategory: 'בלייזר',
     brand: 'Renuar',
+    brandId: 'renuar',
     ...storeFields('store-golf-gc'),
   },
   {
@@ -420,6 +480,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'מעיל',
     brand: 'Mango',
+    brandId: 'mango',
     ...storeFields('store-hm-lev'),
   },
   {
@@ -431,6 +492,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Black',
     subcategory: 'חצאית',
     brand: 'Victoria',
+    brandId: 'victoria',
     ...storeFields('store-victoria-carmel'),
   },
   {
@@ -442,6 +504,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Navy',
     subcategory: 'כובע מצחייה',
     brand: 'Nike',
+    brandId: 'nike',
     ...storeFields('store-nike-batgalim'),
   },
   {
@@ -453,6 +516,7 @@ export const PRODUCTS: ProductCard[] = [
     color: 'Beige',
     subcategory: 'סנדלים',
     brand: 'H&M',
+    brandId: 'hm',
     ...storeFields('store-hm-technion'),
   },
 ];
@@ -544,6 +608,7 @@ export const BRANDS: BrandCircle[] = [
   { id: 'victoria', name: 'Victoria', color: '#F8EEF1', ink: '#8B4557', wordmark: 'Victoria', initials: 'VI' },
   { id: 'eli-gadi', name: 'אלי וגדי', color: '#E8F0EA', ink: '#2E5A3C', wordmark: 'אלי וגדי', initials: 'אג' },
   { id: 'rami', name: 'רמי', color: '#E8EEF5', ink: '#1E3A5F', wordmark: 'רמי', initials: 'רמ' },
+  { id: 'atelier', name: 'Atelier Carmel', color: '#2C241B', ink: '#F5EDE3', wordmark: 'Atelier', initials: 'AC' },
 ];
 
 export const PILOT_AREAS = [

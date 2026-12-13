@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -16,6 +16,8 @@ type Props = {
   compact?: boolean;
   hideMeta?: boolean;
   vtonHeroUri?: string | null;
+  /** פתיחת מודל סיבוב מבחוץ (כפתור «סיבוב») */
+  expandSignal?: number;
 };
 
 function isVisibleWorn(piece: OutfitPiece): boolean {
@@ -38,10 +40,15 @@ export function DressableFigure({
   compact = false,
   hideMeta = false,
   vtonHeroUri = null,
+  expandSignal = 0,
 }: Props) {
   const [expanded, setExpanded] = useState(false);
   const personaLabel =
     PERSONA_OPTIONS.find((p) => p.id === profile.persona)?.label ?? '';
+
+  useEffect(() => {
+    if (expandSignal > 0) setExpanded(true);
+  }, [expandSignal]);
 
   const dollW = compact ? 172 : 208;
   const dollH = compact ? 310 : 372;

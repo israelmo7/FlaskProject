@@ -9,12 +9,18 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { StockBadge } from '@/components/StockBadge';
 import { SIZE_OPTIONS_BY_CATEGORY } from '@/constants/avatar';
 import type { ProductCard } from '@/data/catalog';
 import { he } from '@/i18n/he';
 import { isVtonShopGarment } from '@/services/vton';
+import {
+  isSizeSelectable,
+  productStockSummary,
+} from '@/utils/catalogStock';
 import { openNavigation } from '@/utils/contact';
 import { formatPriceILS } from '@/utils/stock';
+import { router } from 'expo-router';
 
 type Props = {
   product: ProductCard | null;
@@ -26,6 +32,8 @@ type Props = {
   onVtonTryOn?: (product: ProductCard, size: string) => void;
   vtonLoading?: boolean;
   preferredSize?: string;
+  /** מעבר לחיפוש מלאי בחנויות למידה שנבחרה */
+  onFindStock?: (product: ProductCard, size: string) => void;
 };
 
 function pickInitialSize(
@@ -50,6 +58,7 @@ export function ProductDetailSheet({
   onVtonTryOn,
   vtonLoading = false,
   preferredSize = 'M',
+  onFindStock,
 }: Props) {
   const { height } = useWindowDimensions();
   const [liked, setLiked] = useState(false);
@@ -63,23 +72,42 @@ export function ProductDetailSheet({
     return SIZE_OPTIONS_BY_CATEGORY[product.category] ?? ['S', 'M', 'L', 'XL'];
   }, [product]);
 
+  const stock = useMemo(
+    () => (product ? productStockSummary(product.id, product) : null),
+    [product],
+  );
+
+  const selectedAvail = useMemo(() => {
+    if (!stock) return null;
+    return stock.sizes.find((s) => s.size === selectedSize) ?? null;
+  }, [stock, selectedSize]);
+
   // אתחול מידה רק בפתיחת מוצר חדש — לא לדרוס בחירה כש־preferredSize מתעדכן
   useEffect(() => {
     if (!visible || !product) return;
     if (openedProductId.current === product.id) return;
     openedProductId.current = product.id;
     setLiked(false);
-    setSelectedSize(pickInitialSize(product.category, preferredSize));
+    const initial = pickInitialSize(product.category, preferredSize);
+    // אם המידה הראשונית אזלה — עבור למידה זמינה
+    const summary = productStockSummary(product.id, product);
+    if (isSizeSelectable(product.id, initial)) {
+      setSelectedSize(initial);
+    } else {
+      const firstIn = summary.sizes.find((s) => s.qty > 0)?.size;
+      setSelectedSize(firstIn ?? initial);
+    }
   }, [visible, product?.id, product?.category, preferredSize]);
 
   useEffect(() => {
     if (!visible) openedProductId.current = null;
   }, [visible]);
 
-  if (!product) return null;
+  if (!product || !stock) return null;
 
   const canNavigate =
     typeof product.latitude === 'number' && typeof product.longitude === 'number';
+  const sizeSoldOut = selectedAvail ? selectedAvail.qty <= 0 : false;
 
   const onNavigate = () => {
     if (!canNavigate) return;
@@ -88,6 +116,25 @@ export function ProductDetailSheet({
       product.longitude!,
       product.storeName || product.title,
     );
+  };
+
+  const goFindStock = () => {
+    const size = selectedSizeRef.current;
+    if (onFindStock) {
+      onFindStock(product, size);
+      return;
+    }
+    onClose();
+    router.push({
+      pathname: '/stores',
+      params: {
+        category: product.category,
+        color: product.color,
+        subcategory: product.subcategory,
+        size,
+        label: product.title,
+      },
+    });
   };
 
   return (
@@ -138,36 +185,80 @@ export function ProductDetailSheet({
                   ? formatPriceILS(product.price)
                   : '—'}
               </Text>
-              <Text className="font-bodyMedium text-sm text-ink-muted">
-                {he.sizeLabel}: {selectedSize}
-              </Text>
+              <StockBadge
+                status={selectedAvail?.status ?? stock.status}
+                extra={
+                  stock.storesWithStock > 0
+                    ? he.stockAtStores.replace('{n}', String(stock.storesWithStock))
+                    : undefined
+                }
+              />
             </View>
 
             <Text className="mb-2 mt-4 text-right font-bodyMedium text-xs text-ink-muted">
               {he.chooseSizeHint}
             </Text>
             <View className="flex-row flex-wrap justify-end">
-              {sizeOptions.map((size) => {
-                const active = selectedSize === size;
+              {stock.sizes.map((row) => {
+                const active = selectedSize === row.size;
+                const soldOut = row.qty <= 0;
                 return (
                   <Pressable
-                    key={size}
-                    onPress={() => setSelectedSize(size)}
-                    className={`mb-2 ml-2 min-w-[44px] items-center rounded-md px-3 py-2 ${
-                      active ? 'bg-teal' : 'bg-[#F3F0EB]'
+                    key={row.size}
+                    disabled={soldOut}
+                    onPress={() => setSelectedSize(row.size)}
+                    className={`mb-2 ml-2 min-w-[52px] items-center rounded-md px-3 py-2 ${
+                      soldOut
+                        ? 'bg-[#EDE8E0] opacity-55'
+                        : active
+                          ? 'bg-teal'
+                          : 'bg-[#F3F0EB]'
+                    }`}
+                    accessibilityState={{ disabled: soldOut, selected: active }}
+                    accessibilityLabel={`${row.size} · ${
+                      soldOut
+                        ? he.outOfStock
+                        : row.status === 'low_stock'
+                          ? he.lowStock
+                          : he.inStock
                     }`}
                   >
                     <Text
                       className={`font-bodyBold text-sm ${
-                        active ? 'text-white' : 'text-ink'
+                        soldOut
+                          ? 'text-ink-muted line-through'
+                          : active
+                            ? 'text-white'
+                            : 'text-ink'
                       }`}
                     >
-                      {size}
+                      {row.size}
+                    </Text>
+                    <Text
+                      className={`mt-0.5 font-body text-[9px] ${
+                        active && !soldOut ? 'text-white/90' : 'text-ink-muted'
+                      }`}
+                    >
+                      {soldOut
+                        ? he.outOfStock
+                        : row.status === 'low_stock'
+                          ? he.lowStock
+                          : he.inStock}
                     </Text>
                   </Pressable>
                 );
               })}
             </View>
+            {selectedAvail ? (
+              <Text className="mb-1 text-right font-body text-[11px] text-ink-muted">
+                {selectedAvail.qty <= 0
+                  ? he.sizeOutOfStock
+                  : selectedAvail.status === 'low_stock'
+                    ? he.sizeLowStock
+                    : he.sizeInStock}
+                {selectedAvail.qty > 0 ? ` · ${selectedAvail.qty}` : ''}
+              </Text>
+            ) : null}
 
             <View className="mt-2 gap-2 rounded-2xl bg-[#F7F4EF] px-4 py-3">
               <Row label={he.brandLabel} value={product.brand || '—'} />
@@ -183,15 +274,27 @@ export function ProductDetailSheet({
               <Row label={he.category} value={product.subcategory} />
             </View>
 
+            <Pressable
+              onPress={goFindStock}
+              className="mt-4 flex-row items-center justify-center rounded-2xl bg-[#E07A4F] py-3.5"
+              accessibilityRole="button"
+              accessibilityLabel={he.findStockInStores}
+            >
+              <Ionicons name="storefront-outline" size={18} color="#fff" />
+              <Text className="mr-2 font-bodyBold text-[15px] text-white">
+                {he.findStockInStores}
+              </Text>
+            </Pressable>
+
             {canNavigate ? (
               <Pressable
                 onPress={onNavigate}
-                className="mt-4 flex-row items-center justify-center rounded-2xl bg-[#E07A4F] py-3.5"
+                className="mt-2 flex-row items-center justify-center rounded-2xl border border-[#E07A4F] bg-white py-3"
                 accessibilityRole="button"
                 accessibilityLabel={he.navigate}
               >
-                <Ionicons name="navigate" size={18} color="#fff" />
-                <Text className="mr-2 font-bodyBold text-[15px] text-white">
+                <Ionicons name="navigate" size={18} color="#E07A4F" />
+                <Text className="mr-2 font-bodyBold text-[15px] text-[#E07A4F]">
                   {he.navigate}
                 </Text>
               </Pressable>
@@ -199,12 +302,16 @@ export function ProductDetailSheet({
 
             <View className="mt-3 flex-row gap-3">
               <Pressable
+                disabled={sizeSoldOut}
                 onPress={() => {
+                  if (sizeSoldOut) return;
                   const size = selectedSizeRef.current;
                   onAddToCart(product, size);
                   onClose();
                 }}
-                className="flex-1 flex-row items-center justify-center rounded-2xl border border-[#D9D3C9] bg-white py-3.5"
+                className={`flex-1 flex-row items-center justify-center rounded-2xl border border-[#D9D3C9] py-3.5 ${
+                  sizeSoldOut ? 'bg-[#F3F0EB] opacity-60' : 'bg-white'
+                }`}
               >
                 <Ionicons name="cart-outline" size={18} color="#12161C" />
                 <Text className="mr-2 font-bodyBold text-sm text-ink">
@@ -212,12 +319,16 @@ export function ProductDetailSheet({
                 </Text>
               </Pressable>
               <Pressable
+                disabled={sizeSoldOut}
                 onPress={() => {
+                  if (sizeSoldOut) return;
                   const size = selectedSizeRef.current;
                   onDressAvatar(product, size);
                   onClose();
                 }}
-                className="flex-1 flex-row items-center justify-center rounded-2xl bg-ink py-3.5"
+                className={`flex-1 flex-row items-center justify-center rounded-2xl py-3.5 ${
+                  sizeSoldOut ? 'bg-[#9A9590]' : 'bg-ink'
+                }`}
               >
                 <Ionicons name="body-outline" size={18} color="#fff" />
                 <Text className="mr-2 font-bodyBold text-sm text-white">
