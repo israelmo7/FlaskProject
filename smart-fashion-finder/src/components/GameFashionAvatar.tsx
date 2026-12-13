@@ -264,11 +264,12 @@ export function GameFashionAvatar({
             style={{
               position: 'absolute',
               // כיסוי כפות רגליים מצוירות ב־hero לפני שכבת הנעליים
-              bottom: height * 0.012,
-              left: width * 0.26,
-              width: width * 0.48,
-              height: height * 0.11,
-              borderRadius: width * 0.12,
+              // אישה: רגליים מעט גבוהות יותר ביחס למסגרת — כיסוי רחב/גבוה יותר
+              bottom: height * (female ? 0.008 : 0.01),
+              left: width * (female ? 0.22 : 0.26),
+              width: width * (female ? 0.56 : 0.48),
+              height: height * (female ? 0.14 : 0.115),
+              borderRadius: width * 0.14,
               backgroundColor: '#F0E8DC',
             }}
           />
