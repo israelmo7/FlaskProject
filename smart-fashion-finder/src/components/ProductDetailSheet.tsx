@@ -12,7 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { SIZE_OPTIONS_BY_CATEGORY } from '@/constants/avatar';
 import type { ProductCard } from '@/data/catalog';
 import { he } from '@/i18n/he';
-import { isVtonPocGarment } from '@/services/vton';
+import { isVtonShopGarment } from '@/services/vton';
 import { openNavigation } from '@/utils/contact';
 import { formatPriceILS } from '@/utils/stock';
 
@@ -226,7 +226,11 @@ export function ProductDetailSheet({
               </Pressable>
             </View>
 
-            {onVtonTryOn && isVtonPocGarment(product.id) ? (
+            {onVtonTryOn &&
+            isVtonShopGarment({
+              catalogId: product.id,
+              category: product.category,
+            }) ? (
               <View className="mt-3">
                 <Pressable
                   disabled={vtonLoading}

@@ -30,6 +30,7 @@ function overlayLayerStyle(
     position: 'absolute' as const,
     width,
     height,
+    opacity: 1,
     zIndex: ov.zIndex ?? SLOT_Z_INDEX[ov.slot] ?? 0,
     transform: [
       { translateX: (ov.translateX || 0) * width },
@@ -244,14 +245,14 @@ export function GameFashionAvatar({
             key={`hero-${useVton ? 'vton' : 'fit'}-${profile.persona}-${frame}`}
             source={heroSource}
             resizeMode="contain"
-            style={{ position: 'absolute', width, height }}
+            style={{ position: 'absolute', width, height, opacity: 1 }}
           />
         ) : (
           <Image
             key={`base-${profile.persona}-${frame}`}
             source={baseSrc}
             resizeMode="contain"
-            style={{ position: 'absolute', width, height }}
+            style={{ position: 'absolute', width, height, opacity: 1 }}
           />
         )}
 

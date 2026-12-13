@@ -206,8 +206,11 @@ assert(boyOuter.scaleX >= 1.02, 'kids outerwear wider sleeve coverage');
 assert(manOuter.scaleX >= 1, 'adult outerwear at least identity sleeve scale');
 
 // Fitted Look key coverage — parse avatarAssets.ts (avoid require() of PNGs in Node)
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __smokeDir = dirname(fileURLToPath(import.meta.url));
 
 const CATALOG_IDS = [
   'p-tshirt',
@@ -311,6 +314,48 @@ assert(
   avatarAssetsSrc.includes("'man|p-turtleneck|p-jeans'") &&
     avatarAssetsSrc.includes("'woman|p-turtleneck|p-jeans'"),
   'painted turn frames wired for turtleneck+jeans man+woman',
+);
+assert(
+  avatarAssetsSrc.includes("'man|p-polo|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-polo|p-jeans'") &&
+    avatarAssetsSrc.includes("'man|p-linen|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-linen|p-jeans'") &&
+    avatarAssetsSrc.includes("'man|p-blazer|p-oxford|p-jeans'") &&
+    avatarAssetsSrc.includes("'woman|p-blazer|p-oxford|p-jeans'"),
+  'painted turn frames wired for polo/linen/blazer man+woman',
+);
+assert(
+  avatarAssetsSrc.includes('GARMENT_LAYER_IMAGES_WOMAN') &&
+    avatarAssetsSrc.includes("cutouts/woman/tshirt.png") &&
+    avatarAssetsSrc.includes("cutouts/woman/bomber-open.png"),
+  'woman-specific cutouts wired separately from man alignment',
+);
+assert(
+  avatarAssetsSrc.includes('FITTED_COMBOS_SHOELESS') &&
+    avatarAssetsSrc.includes('FITTED_COMBOS_SHOELESS_WOMAN') &&
+    avatarAssetsSrc.includes('wantsShoeSwap'),
+  'shoeless painted looks enable clean footwear overlay swap',
+);
+assert(
+  existsSync(
+    join(__smokeDir, '../assets/images/layers/cutouts/woman/tshirt.png'),
+  ) &&
+    existsSync(
+      join(
+        __smokeDir,
+        '../assets/images/fit/shoeless/woman/combo-tshirt-jeans.png',
+      ),
+    ) &&
+    existsSync(
+      join(__smokeDir, '../assets/images/fit/turn/man_polo_jeans_90.png'),
+    ) &&
+    existsSync(
+      join(
+        __smokeDir,
+        '../assets/images/fit/turn/woman_blazer_oxford_jeans_180.png',
+      ),
+    ),
+  'woman cutouts + shoeless + polo/blazer turn PNGs on disk',
 );
 
 const shirtA: OutfitPiece = {
