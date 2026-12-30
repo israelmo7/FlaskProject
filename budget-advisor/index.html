@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f2942" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%2310b981' font-family='Arial'%3E%E2%82%AA%3C/text%3E%3C/svg%3E" />
   <title>יועץ כלכלי חכם</title>
   <style>
     :root {
@@ -109,6 +110,7 @@
     .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: flex-end; }
     .field { flex: 1 1 130px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
     .field.wide { flex-basis: 220px; }
+    .field.date { flex-basis: 160px; }
     .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
     input, select, button {
@@ -302,7 +304,7 @@
             <label for="expenseNote">תיאור (אופציונלי)</label>
             <input type="text" id="expenseNote" placeholder="תיאור קצר" maxlength="80" />
           </div>
-          <div class="field">
+          <div class="field date">
             <label for="expenseDate">תאריך</label>
             <input type="date" id="expenseDate" />
           </div>
@@ -469,7 +471,8 @@
     const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
     const sum = (arr, f) => round2(arr.reduce((s, x) => s + f(x), 0));
     const moneyFmt = new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS", minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    const money = n => moneyFmt.format(round2(n) || 0);
+    const centsFmt = new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const money = n => { const v = round2(n) || 0; return (Number.isInteger(v) ? moneyFmt : centsFmt).format(v); };
     const pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) : 0);
 
     // ---------- חודשים ----------
@@ -910,7 +913,7 @@
       if (available >= need) {
         return h("span", { class: "positive" }, h("strong", {}, "אפשרי! "), `${basis} מכסה את החיסכון החודשי.`);
       }
-      let advice = "כדאי לצמצם הוצאות.";
+      let advice = remaining ? "כדאי לצמצם הוצאות." : "כדאי להאריך את התקופה של אחד היעדים או לצמצם הוצאות.";
       if (available > 0 && remaining) {
         const n = Math.ceil(remaining / available);
         advice = n <= MAX_MONTHS ? `אפשר לפרוס את היעד על ${monthsText(n)} או לצמצם הוצאות.` : "כדאי להקטין את היעד או לצמצם הוצאות.";
