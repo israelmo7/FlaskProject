@@ -27,6 +27,7 @@
     }
 
     [hidden] { display: none !important; }
+    html { scroll-padding: 70px 0 80px; }
 
     body {
       margin: 0;
@@ -55,13 +56,12 @@
       top: 0;
       z-index: 5;
       background: var(--bg);
-      padding: 8px 0;
-      margin-bottom: 8px;
+      padding: 6px 0;
     }
     .month-nav { display: flex; gap: 8px; align-items: center; }
     .month-nav select { flex: 1; min-width: 0; font-weight: 700; text-align: center; color: var(--primary); }
     .month-nav button { min-width: 44px; }
-    .quick-nav { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; }
+    .quick-nav { display: flex; gap: 6px; overflow-x: auto; margin: 2px 0 12px; scrollbar-width: none; }
     .quick-nav a {
       white-space: nowrap;
       font-size: 0.85rem;
@@ -80,25 +80,25 @@
       margin-bottom: 16px;
       border: 1px solid var(--border);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-      scroll-margin-top: 110px;
+      
     }
     .card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--primary); }
     .card h3 { margin: 16px 0 8px; font-size: 1rem; color: var(--primary); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .grid-3.small { margin-bottom: 10px; }
     @media (max-width: 520px) {
       body { padding: 10px; }
       .card { padding: 14px; }
       .grid-3 { grid-template-columns: 1fr; }
-      .grid-3.small { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .grid-3.small { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
       .grid-3.small .stat-box { padding: 8px 4px; }
       .grid-3.small .value { font-size: 0.95rem; }
     }
 
     .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
     .stat-box .label { font-size: 0.8rem; color: var(--muted); }
-    .stat-box .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .stat-box .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
     .grid-3.small .stat-box .value { font-size: 1rem; }
 
     .positive { color: var(--accent-dark); }
@@ -209,8 +209,9 @@
       max-width: calc(100% - 24px);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
       font-size: 0.92rem;
+      pointer-events: none;
     }
-    .toast button { background: transparent; color: #6ee7b7; }
+    .toast button { background: transparent; color: #6ee7b7; pointer-events: auto; }
 
     footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 18px; padding-bottom: 60px; }
   </style>
@@ -229,7 +230,8 @@
         <button type="button" id="nextMonth" aria-label="החודש הבא">←</button>
         <button type="button" id="thisMonth" class="btn-secondary" hidden>היום</button>
       </div>
-      <nav class="quick-nav" aria-label="ניווט מהיר">
+    </div>
+    <nav class="quick-nav" aria-label="ניווט מהיר">
         <a href="#summary">סיכום</a>
         <a href="#expenses">הוצאות</a>
         <a href="#fixed">הוצאות קבועות</a>
@@ -237,8 +239,7 @@
         <a href="#advice">המלצות</a>
         <a href="#history">היסטוריה</a>
         <a href="#backup">גיבוי</a>
-      </nav>
-    </div>
+    </nav>
 
     <div id="storageBanner" class="banner" role="alert" hidden></div>
 
@@ -549,6 +550,7 @@
         note: cleanText(f.note, 80) || cleanCat(f.category),
         start: f.start,
         end: isMonth(f.end) ? f.end : null,
+        installments: f.installments === true && isMonth(f.end),
         amounts: cleanSchedule(f.amounts, false),
         skips: Array.isArray(f.skips) ? [...new Set(f.skips.filter(isMonth))] : []
       })).filter(f => isMonth(f.start) && f.amounts.length && (!f.end || f.end >= f.start));
@@ -651,13 +653,22 @@
     const incomeFor = m => scheduled(state.income, m) || 0;
     const fixedInRange = (f, m) => f.start <= m && (!f.end || m <= f.end);
     const fixedAmountFor = (f, m) => scheduled(f.amounts, m) ?? f.amounts[0].amount;
+    // מספר התשלומים בפועל בטווח חודשים, בלי חודשים שדולגו
+    const paidCount = (f, a, b) => diffMonths(a, b) + 1 - f.skips.filter(m => m >= a && m <= b).length;
+    function endAfter(f, from, count) {
+      let m = from, left = count;
+      for (;;) {
+        if (!f.skips.includes(m) && --left === 0) return m;
+        m = addMonths(m, 1);
+      }
+    }
 
     function monthData(m) {
       const income = incomeFor(m);
       const variable = state.expenses.filter(e => e.date.slice(0, 7) === m);
       const fixed = state.fixed
         .filter(f => fixedInRange(f, m) && !f.skips.includes(m))
-        .map(f => ({ id: f.id, category: f.category, note: f.note, amount: fixedAmountFor(f, m), fixed: true }));
+        .map(f => ({ id: f.id, category: f.category, note: f.note, amount: fixedAmountFor(f, m), fixed: true, installments: f.installments }));
       const items = [...fixed, ...variable];
       const fixedTotal = sum(fixed, e => e.amount);
       const variableTotal = sum(variable, e => e.amount);
@@ -816,7 +827,7 @@
       $("fixedNote").value = f.note;
       $("fixedCategory").value = f.category;
       $("fixedAmount").value = fixedAmountFor(f, from);
-      $("fixedCount").value = f.end ? diffMonths(from, f.end) + 1 : "";
+      $("fixedCount").value = f.end ? paidCount(f, from, f.end) : "";
       $("fixedFormTitle").textContent = "עריכת הוצאה קבועה";
       $("fixedHint").textContent = `שינוי בסכום יחול מ${monthName(from)} והלאה. חודשים קודמים לא ישתנו.`;
       $("fixedCountLabel").textContent = `תשלומים מ${monthName(from)}`;
@@ -840,11 +851,17 @@
         existing.note = note;
         existing.category = category;
         if (round2(amount) !== fixedAmountFor(existing, from)) existing.amounts = setScheduled(existing.amounts, from, round2(amount));
-        existing.end = count ? addMonths(from, count - 1) : null;
+        const oldLeft = existing.end ? paidCount(existing, from, existing.end) : null;
+        if (count !== oldLeft) {
+          existing.end = count ? endAfter(existing, from, count) : null;
+          existing.installments = Boolean(count);
+          if (existing.end) existing.skips = existing.skips.filter(m => m <= existing.end);
+        }
       } else {
         state.fixed.push({
           id: newId(), category, note, start: viewMonth,
           end: count ? addMonths(viewMonth, count - 1) : null,
+          installments: Boolean(count),
           amounts: [{ from: viewMonth, amount: round2(amount) }],
           skips: []
         });
@@ -1070,7 +1087,7 @@
           h("span", { class: "item-side" },
             h("strong", {}, money(e.amount)),
             e.fixed
-              ? h("button", { type: "button", class: "btn-link", "aria-label": `דלג על ${label} החודש`, onclick: () => toggleSkip(e.id) }, "דלג")
+              ? h("button", { type: "button", class: "btn-link", "aria-label": `${e.installments ? "דחה" : "דלג על"} ${label} החודש`, onclick: () => toggleSkip(e.id) }, e.installments ? "דחה" : "דלג")
               : [
                   h("button", { type: "button", class: "btn-link", "aria-label": `ערוך ${label}`, onclick: () => editExpense(e) }, "ערוך"),
                   h("button", { type: "button", class: "btn-delete", "aria-label": `מחק ${label}`, onclick: () => {
@@ -1090,11 +1107,20 @@
       const f = state.fixed.find(x => x.id === id);
       if (!f) return;
       const m = viewMonth;
+      // בהוצאה בתשלומים, דילוג דוחה את התשלום בחודש
+      if (editingFixed === f.id) resetFixedForm();
       if (f.skips.includes(m)) {
         f.skips = f.skips.filter(x => x !== m);
+        if (f.installments) {
+          f.end = addMonths(f.end, -1);
+          f.skips = f.skips.filter(x => x <= f.end);
+        }
         commit(`ההוצאה הוחזרה ל${monthName(m)}`);
       } else {
-        commitWithUndo(`דילגת על "${f.note}" ב${monthName(m)}`, () => f.skips.push(m));
+        commitWithUndo(f.installments ? `התשלום על "${f.note}" נדחה בחודש` : `דילגת על "${f.note}" ב${monthName(m)}`, () => {
+          f.skips.push(m);
+          if (f.installments) f.end = addMonths(f.end, 1);
+        });
       }
     }
 
@@ -1106,17 +1132,18 @@
         let status;
         if (viewMonth < f.start) status = `מתחילה ב${monthName(f.start)}`;
         else if (!active) status = `הסתיימה ב${monthName(f.end)}`;
-        else if (f.end) status = `חודש ${diffMonths(f.start, viewMonth) + 1} מתוך ${diffMonths(f.start, f.end) + 1} · עד ${monthName(f.end)}`;
+        else if (f.installments) status = (skipped ? "התשלום נדחה" : `תשלום ${paidCount(f, f.start, viewMonth)} מתוך ${paidCount(f, f.start, f.end)}`) + ` · עד ${monthName(f.end)}`;
+        else if (f.end) status = `כל חודש עד ${monthName(f.end)}`;
         else status = `כל חודש מאז ${monthName(f.start)}`;
-        if (skipped) status += " · דולגה החודש";
+        if (skipped && !f.installments) status += " · דולגה החודש";
 
         const actions = [];
         if (active || viewMonth < f.start) actions.push(h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => editFixed(f) }, "ערוך"));
-        if (active) actions.push(h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => toggleSkip(f.id) }, skipped ? "החזר לחודש הזה" : "דלג החודש"));
+        if (active) actions.push(h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => toggleSkip(f.id) }, skipped ? "החזר לחודש הזה" : f.installments ? "דחה בחודש" : "דלג החודש"));
         if (active && viewMonth > f.start) {
           actions.push(h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => {
             if (editingFixed === f.id) resetFixedForm();
-            commitWithUndo(`"${f.note}" הופסקה מ${monthName(viewMonth)}`, () => { f.end = addMonths(viewMonth, -1); });
+            commitWithUndo(`"${f.note}" הופסקה מ${monthName(viewMonth)}`, () => { f.end = addMonths(viewMonth, -1); f.installments = false; });
           } }, "הפסק מהחודש"));
         }
         actions.push(h("button", { type: "button", class: "btn-delete", style: "font-size:0.85rem", "aria-label": `מחק את ${f.note} מכל החודשים`, onclick: () => {
@@ -1258,6 +1285,8 @@
       } else if (d.balance < d.income * 0.1) {
         level = "warn";
         tips.push(`היתרה הפנויה נמוכה מ-10% מההכנסה. כדי לחסוך 10% (${money(d.income * 0.1)}) צריך לפנות עוד ${money(d.income * 0.1 - d.balance)} בחודש.`);
+      } else if (totalNeed(d.month) > d.balance) {
+        tips.push(`נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.income)}% מההכנסה).`);
       } else {
         tips.push(`מצוין! נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.income)}% מההכנסה). כדאי להעביר חלק מהסכום אוטומטית לחיסכון בתחילת החודש.`);
       }
