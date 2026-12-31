@@ -14,9 +14,10 @@
       --danger: #ef4444;
       --danger-dark: #b91c1c;
       --warn: #b45309;
-      --bg: #f4f7fa;
+      --saving: #0369a1;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
     }
@@ -27,389 +28,389 @@
     }
 
     [hidden] { display: none !important; }
-    html { scroll-padding: 70px 0 80px; }
+    html { scroll-padding: 12px 0 80px; }
 
     body {
       margin: 0;
-      padding: 16px;
+      padding: 14px 14px 60px;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .container { max-width: 720px; margin: 0 auto; }
+    .container { max-width: 740px; margin: 0 auto; }
 
     header {
       background: var(--primary);
       color: #fff;
-      padding: 20px;
-      border-radius: 14px;
+      padding: 18px;
+      border-radius: 16px;
       text-align: center;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.15);
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.16);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    header p { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+    header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+    header p { margin: 0; font-size: 0.85rem; opacity: 0.85; }
 
     .month-bar {
       position: sticky;
       top: 0;
-      z-index: 5;
+      z-index: 20;
       background: var(--bg);
       padding: 6px 0;
     }
     .month-nav { display: flex; gap: 8px; align-items: center; }
     .month-nav select { flex: 1; min-width: 0; font-weight: 700; text-align: center; color: var(--primary); }
-    .month-nav button { min-width: 44px; }
-    .quick-nav { display: flex; gap: 6px; overflow-x: auto; margin: 2px 0 12px; scrollbar-width: none; }
-    .quick-nav a {
-      white-space: nowrap;
-      font-size: 0.85rem;
-      color: var(--primary);
-      text-decoration: none;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 12px;
+    .month-nav button { min-width: 44px; padding-inline: 10px; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px 0 12px;
     }
+    @media (max-width: 560px) { .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-card .label { font-size: 0.78rem; color: var(--muted); }
+    .stat-card .value { font-size: 1.15rem; font-weight: 700; margin-top: 3px; overflow-wrap: anywhere; }
+
+    .summary-notes { margin: -4px 2px 12px; }
+    .summary-notes p { margin: 2px 0; font-size: 0.86rem; color: var(--muted); }
+    .summary-notes strong { color: var(--text); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 4px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #334155;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
 
     .card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
       border: 1px solid var(--border);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-      
     }
-    .card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--primary); }
-    .card h3 { margin: 16px 0 8px; font-size: 1rem; color: var(--primary); }
+    .card h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--primary); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .card-head h2 { margin: 0; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .grid-3.small { margin-bottom: 10px; }
-    @media (max-width: 520px) {
-      body { padding: 10px; }
-      .card { padding: 14px; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-3.small { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-      .grid-3.small .stat-box { padding: 8px 4px; }
-      .grid-3.small .value { font-size: 0.95rem; }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 12px 6px;
+      margin-bottom: 6px;
+    }
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      border-radius: 10px;
+    }
+    .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .icon-circle.add-new {
+      background: #e2e8f0;
+      color: var(--primary);
+      border: 2px dashed #94a3b8;
+      box-shadow: none;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .icon-item:hover .icon-circle { transform: scale(1.08); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18); }
+    .icon-label {
+      font-size: 0.74rem;
+      color: var(--text);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
     }
 
-    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
-    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
-    .stat-box .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
-    .grid-3.small .stat-box .value { font-size: 1rem; }
+    .entry-list { list-style: none; padding: 0; margin: 0; }
+    .entry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 8px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .entry-row:hover, .entry-row:focus-visible { background: #f8fafc; }
+    .entry-list li:last-child .entry-row { border-bottom: none; }
+    .entry-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .entry-left > div:last-child { min-width: 0; }
+    .entry-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .entry-title { font-weight: 600; font-size: 0.94rem; overflow-wrap: anywhere; }
+    .entry-sub { font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+    .entry-amount { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+    .entry-row.inactive .entry-left, .entry-row.inactive .entry-amount { opacity: 0.55; }
+    .entry-row.inactive .entry-amount { text-decoration: line-through; }
 
+    .amount-expense { color: var(--danger-dark); }
+    .amount-income { color: var(--accent-dark); }
+    .amount-saving { color: var(--saving); }
     .positive { color: var(--accent-dark); }
     .negative { color: var(--danger-dark); }
     .warn { color: var(--warn); }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-    .note { font-size: 0.9rem; color: var(--muted); margin: 4px 0; }
+    .muted { color: var(--muted); }
+    .note { font-size: 0.86rem; color: var(--muted); margin: 4px 0; }
 
-    .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: flex-end; }
-    .field { flex: 1 1 130px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-    .field.wide { flex-basis: 220px; }
-    .field.date { flex-basis: 160px; }
-    .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-
-    input, select, button {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 1rem;
+    button { font: inherit; }
+    .btn-primary, .btn-accent, .btn-danger, .btn-ghost, .btn-secondary {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
       min-height: 44px;
     }
-    input, select { width: 100%; min-width: 0; background: #fff; color: var(--text); }
-    input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); background: #fef2f2; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent-dark); color: #fff; }
+    .btn-danger { background: var(--danger-dark); color: #fff; }
+    .btn-ghost { background: #e2e8f0; color: #334155; }
+    .btn-secondary { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-small { padding: 6px 10px; min-height: 38px; font-size: 0.84rem; }
+    .btn-link { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; padding: 4px 0; min-height: 36px; }
+    button:disabled { opacity: 0.4; cursor: default; }
     :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 
-    button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-      transition: opacity 0.2s;
-    }
-    button:hover { opacity: 0.9; }
-    button:disabled { opacity: 0.4; cursor: default; }
-    button.btn-accent { background: var(--accent-dark); width: 100%; }
-    button.btn-secondary { background: #e2e8f0; color: var(--primary); }
-    button.btn-small { padding: 4px 10px; min-height: 36px; font-size: 0.85rem; }
-    button.btn-link { background: transparent; color: var(--primary); padding: 4px 8px; min-height: 36px; font-size: 0.85rem; }
-    button.btn-delete { background: transparent; color: var(--danger-dark); padding: 4px 8px; min-height: 36px; min-width: 36px; font-size: 0.9rem; }
-
-    .form-error { color: var(--danger-dark); font-size: 0.88rem; margin: -4px 0 8px; }
-    .form-error:empty { display: none; }
-    .banner { background: #fef2f2; border: 1px solid #fecaca; color: var(--danger-dark); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.9rem; }
-
-    ul.expense-list { list-style: none; padding: 0; margin: 10px 0 0; }
-    ul.expense-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 4px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-    }
-    ul.expense-list li:last-child { border-bottom: none; }
-    ul.expense-list li.inactive .item-main { opacity: 0.6; }
-    .item-main { min-width: 0; overflow-wrap: anywhere; }
-    .item-sub { display: block; font-size: 0.8rem; color: var(--muted); }
-    .item-side { display: flex; align-items: center; gap: 2px; white-space: nowrap; flex-shrink: 0; }
-    ul.expense-list li.stack { flex-wrap: wrap; }
-    .actions { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
-    .tag { display: inline-block; font-size: 0.72rem; background: #e0e7ff; color: #3730a3; border-radius: 999px; padding: 0 8px; margin-inline-start: 6px; font-weight: 600; }
+    .saving-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .saving-box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .saving-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .progress-bar { background: #e2e8f0; height: 8px; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
+    .progress-fill { height: 100%; border-radius: 6px; }
 
     .bar-row { margin-bottom: 10px; }
-    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.88rem; margin-bottom: 3px; }
-    .bar-track { background: #e2e8f0; border-radius: 6px; height: 10px; overflow: hidden; }
-    .bar-fill { background: var(--accent); height: 100%; border-radius: 6px; }
-    .bar-fill.top { background: var(--danger); }
-    .bar-fill.fixed { background: var(--primary); }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.86rem; margin-bottom: 3px; }
+    .bar-label span:first-child { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .bar-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .bar-track { background: #e2e8f0; border-radius: 6px; height: 9px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; }
 
-    .advice-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px; margin-top: 10px; font-size: 0.92rem; }
+    .goal-result { margin-top: 8px; font-size: 0.9rem; padding: 10px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
+    .result-line + .result-line { margin-top: 4px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .modal-head h2 { margin: 0; font-size: 1.12rem; color: var(--primary); }
+    .confirm-text { margin: 0 0 6px; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field .hint { font-size: 0.78rem; color: var(--muted); margin: 3px 0 0; }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      min-height: 44px;
+      background: #fff;
+      color: var(--text);
+    }
+    input[aria-invalid="true"] { border-color: var(--danger); background: #fef2f2; }
+
+    .picker-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .emoji-opt, .color-opt { border: 2px solid transparent; cursor: pointer; border-radius: 50%; padding: 0; }
+    .emoji-opt { width: 40px; height: 40px; background: #f1f5f9; font-size: 1.25rem; }
+    .emoji-opt.selected { border-color: var(--primary); background: #dbeafe; }
+    .color-opt { width: 32px; height: 32px; }
+    .color-opt.selected { border-color: #0f172a; transform: scale(1.12); }
+
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .modal-actions button { flex: 1 1 90px; }
+    .form-error { color: var(--danger-dark); font-size: 0.86rem; margin: 4px 0 0; }
+    .form-error:empty { display: none; }
+    .banner { background: #fef2f2; border: 1px solid #fecaca; color: var(--danger-dark); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.9rem; }
+
+    .detail-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row span { color: var(--muted); flex-shrink: 0; }
+    .detail-row strong { text-align: end; overflow-wrap: anywhere; }
+
+    .empty-msg { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 16px 0; }
+
+    .advice-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px; font-size: 0.9rem; margin-top: 10px; }
     .advice-box.level-warn { background: #fffbeb; border-color: #fde68a; }
     .advice-box.level-bad { background: #fef2f2; border-color: #fecaca; }
     .advice-box.level-info { background: #f8fafc; border-color: var(--border); }
-    .advice-box ul { margin: 6px 0 0; padding-right: 18px; padding-left: 0; }
+    .advice-box ul { margin: 6px 0 0; padding-right: 18px; }
     .advice-box li + li { margin-top: 4px; }
 
-    .goal-result { margin-top: 10px; font-size: 0.92rem; padding: 10px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); }
-    .goal { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 12px; }
-    .goal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-    .goal-head strong { overflow-wrap: anywhere; }
-    .goal .form-row { margin: 10px 0 6px; }
-    .goal details { margin-top: 6px; font-size: 0.88rem; }
-    summary { cursor: pointer; color: var(--primary); font-weight: 600; }
-
-    table.history { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .table-wrap { overflow-x: auto; }
+    table.history { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     table.history th, table.history td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
     table.history th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
     table.history tr.current td { background: #f1f5f9; font-weight: 600; }
-    table.history button { padding: 2px 0; }
-    .table-wrap { overflow-x: auto; }
 
-    .toast {
+    .data-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .data-actions button { flex: 1 1 140px; }
+
+    #toast {
       position: fixed;
-      bottom: 16px;
+      bottom: 20px;
       left: 50%;
-      transform: translateX(-50%);
-      background: var(--primary);
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
       color: #fff;
-      border-radius: 10px;
-      padding: 8px 14px;
+      padding: 6px 8px 6px 6px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
       display: flex;
       align-items: center;
-      gap: 12px;
-      z-index: 10;
-      width: max-content;
+      gap: 6px;
       max-width: calc(100% - 24px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-      font-size: 0.92rem;
-      pointer-events: none;
     }
-    .toast button { background: transparent; color: #6ee7b7; pointer-events: auto; }
+    #toast span { padding-inline: 10px; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #toastUndo { background: transparent; color: #6ee7b7; border: none; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 999px; }
+    #toast.undoable #toastUndo { pointer-events: auto; }
 
-    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 18px; padding-bottom: 60px; }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 18px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>יועץ כלכלי חכם</h1>
-      <p>ניהול תקציב חודשי, הוצאות קבועות ויעדי חיסכון — נשמר מקומית על המכשיר שלך</p>
+      <p>בוחרים חודש, לוחצים על אייקון להוספה, ולוחצים על שורה לפירוט, עריכה או מחיקה</p>
     </header>
 
     <div class="month-bar">
       <div class="month-nav">
-        <button type="button" id="prevMonth" aria-label="החודש הקודם">→</button>
+        <button type="button" class="btn-secondary" id="prevMonth" aria-label="החודש הקודם">→</button>
         <select id="monthSelect" aria-label="בחירת חודש"></select>
-        <button type="button" id="nextMonth" aria-label="החודש הבא">←</button>
-        <button type="button" id="thisMonth" class="btn-secondary" hidden>היום</button>
+        <button type="button" class="btn-secondary" id="nextMonth" aria-label="החודש הבא">←</button>
+        <button type="button" class="btn-ghost btn-small" id="thisMonth" hidden>היום</button>
       </div>
     </div>
-    <nav class="quick-nav" aria-label="ניווט מהיר">
-        <a href="#summary">סיכום</a>
-        <a href="#expenses">הוצאות</a>
-        <a href="#fixed">הוצאות קבועות</a>
-        <a href="#goals">יעדים</a>
-        <a href="#advice">המלצות</a>
-        <a href="#history">היסטוריה</a>
-        <a href="#backup">גיבוי</a>
-    </nav>
 
     <div id="storageBanner" class="banner" role="alert" hidden></div>
 
-    <!-- סיכום מהיר -->
-    <section class="card" id="summary">
-      <h2>תמונת מצב — <span class="month-name"></span></h2>
-      <form id="incomeForm" novalidate>
-        <div class="form-row">
-          <div class="field wide">
-            <label for="incomeInput">הכנסה חודשית נטו (₪)</label>
-            <input type="number" id="incomeInput" placeholder="למשל 12000" min="0" step="any" inputmode="decimal" />
-          </div>
-          <button type="submit">עדכן הכנסה</button>
-        </div>
-        <p class="form-error" role="alert"></p>
-      </form>
-      <p class="note" id="incomeHint"></p>
-      <div class="grid-3" style="margin-top: 10px;">
-        <div class="stat-box">
-          <div class="label">סך הוצאות</div>
-          <div class="value" id="totalExpenses">0 ₪</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">יתרה פנויה</div>
-          <div class="value" id="balance">0 ₪</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">אחוז הוצאה מההכנסה</div>
-          <div class="value" id="expenseRatio">—</div>
-        </div>
-      </div>
-      <div class="grid-3 small">
-        <div class="stat-box">
-          <div class="label">הוצאות קבועות</div>
-          <div class="value" id="fixedTotal">0 ₪</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">הוצאות משתנות</div>
-          <div class="value" id="variableTotal">0 ₪</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">הופקד לחיסכון</div>
-          <div class="value" id="savedTotal">0 ₪</div>
-        </div>
-      </div>
-      <div id="summaryNotes"></div>
+    <div class="summary-grid" aria-live="polite">
+      <div class="stat-card"><div class="label">הכנסות</div><div class="value amount-income" id="sumIncome">0 ₪</div></div>
+      <div class="stat-card"><div class="label">הוצאות (כולל קבועות)</div><div class="value amount-expense" id="sumExpense">0 ₪</div></div>
+      <div class="stat-card"><div class="label">הופקד לחיסכון</div><div class="value amount-saving" id="sumSaving">0 ₪</div></div>
+      <div class="stat-card"><div class="label">יתרה פנויה</div><div class="value" id="sumBalance">0 ₪</div></div>
+    </div>
+    <div class="summary-notes" id="summaryNotes"></div>
+
+    <div class="tabs" role="tablist" aria-label="סוג הנתונים">
+      <button type="button" class="tab-btn active" role="tab" data-tab="expenses" aria-selected="true">הוצאות</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="fixed" aria-selected="false">הוצאות קבועות</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="income" aria-selected="false">הכנסות</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="savings" aria-selected="false">חיסכון</button>
+    </div>
+
+    <div id="tabContent"></div>
+
+    <section class="card" id="breakdownCard">
+      <h2>לאן הלך הכסף החודש</h2>
+      <div id="breakdown"></div>
     </section>
 
-    <!-- הוספת הוצאות -->
-    <section class="card" id="expenses">
-      <h2 id="expenseFormTitle">הוספת הוצאה</h2>
-      <form id="expenseForm" novalidate>
-        <div class="form-row">
-          <div class="field">
-            <label for="categorySelect">קטגוריה</label>
-            <select id="categorySelect"></select>
-          </div>
-          <div class="field">
-            <label for="expenseAmount">סכום (₪)</label>
-            <input type="number" id="expenseAmount" placeholder="0" min="0" step="any" inputmode="decimal" />
-          </div>
-          <div class="field">
-            <label for="expenseNote">תיאור (אופציונלי)</label>
-            <input type="text" id="expenseNote" placeholder="תיאור קצר" maxlength="80" />
-          </div>
-          <div class="field date">
-            <label for="expenseDate">תאריך</label>
-            <input type="date" id="expenseDate" />
-          </div>
-          <button type="submit" id="expenseSubmit">הוסף</button>
-          <button type="button" class="btn-secondary" id="expenseCancel" hidden>ביטול</button>
-        </div>
-        <p class="form-error" role="alert"></p>
-      </form>
-      <div class="field" id="filterWrap" hidden>
-        <label for="filterSelect">סינון לפי קטגוריה</label>
-        <select id="filterSelect"></select>
-      </div>
-      <ul class="expense-list" id="expenseList"></ul>
-      <p class="note" id="expenseEmpty">עדיין לא נרשמו הוצאות בחודש הזה.</p>
+    <section class="card">
+      <h2>ניתוח תקציב חכם</h2>
+      <button type="button" class="btn-primary" style="width:100%" id="adviceBtn">נתח את המצב שלי</button>
+      <div id="adviceBox" aria-live="polite"></div>
     </section>
 
-    <!-- הוצאות קבועות -->
-    <section class="card" id="fixed">
-      <h2 id="fixedFormTitle">הוצאות קבועות</h2>
-      <p class="note" id="fixedHint">שכר דירה, ביטוחים, מנויים ותשלומים נכנסים אוטומטית לכל חודש מחודש ההתחלה.</p>
-      <form id="fixedForm" novalidate style="margin-top: 10px;">
-        <div class="form-row">
-          <div class="field">
-            <label for="fixedNote">שם ההוצאה</label>
-            <input type="text" id="fixedNote" placeholder="למשל שכר דירה" maxlength="80" />
-          </div>
-          <div class="field">
-            <label for="fixedCategory">קטגוריה</label>
-            <select id="fixedCategory"></select>
-          </div>
-          <div class="field">
-            <label for="fixedAmount">סכום חודשי (₪)</label>
-            <input type="number" id="fixedAmount" placeholder="0" min="0" step="any" inputmode="decimal" />
-          </div>
-          <div class="field">
-            <label for="fixedCount" id="fixedCountLabel">מספר תשלומים (אופציונלי)</label>
-            <input type="number" id="fixedCount" placeholder="ללא הגבלה" min="1" max="600" step="1" inputmode="numeric" />
-          </div>
-          <button type="submit" id="fixedSubmit">הוסף הוצאה קבועה</button>
-          <button type="button" class="btn-secondary" id="fixedCancel" hidden>ביטול</button>
-        </div>
-        <p class="form-error" role="alert"></p>
-      </form>
-      <ul class="expense-list" id="fixedList"></ul>
-      <p class="note" id="fixedEmpty">עדיין לא הוגדרו הוצאות קבועות.</p>
-    </section>
-
-    <!-- גרף חלוקה לפי קטגוריות -->
-    <section class="card" id="breakdown">
-      <h2>חלוקת הוצאות (איפה הכסף נעלם?)</h2>
-      <div id="chartContainer"></div>
-    </section>
-
-    <!-- מתכנן מטרות -->
-    <section class="card" id="goals">
-      <h2 id="goalFormTitle">יעדי חיסכון</h2>
-      <form id="goalForm" novalidate>
-        <div class="form-row">
-          <div class="field wide">
-            <label for="goalName">מטרה</label>
-            <input type="text" id="goalName" placeholder="למשל: רכב, טיול, קרן חירום" maxlength="60" />
-          </div>
-          <div class="field">
-            <label for="goalAmount">סכום יעד (₪)</label>
-            <input type="number" id="goalAmount" placeholder="0" min="0" step="any" inputmode="decimal" />
-          </div>
-          <div class="field">
-            <label for="goalMonths" id="goalMonthsLabel">תוך כמה חודשים</label>
-            <input type="number" id="goalMonths" placeholder="12" min="1" max="600" step="1" inputmode="numeric" />
-          </div>
-          <div class="field">
-            <label for="goalInitial">כבר נחסך (₪, אופציונלי)</label>
-            <input type="number" id="goalInitial" placeholder="0" min="0" step="any" inputmode="decimal" />
-          </div>
-          <button type="submit" id="goalSubmit">שמור יעד</button>
-          <button type="button" class="btn-secondary" id="goalCancel" hidden>ביטול</button>
-        </div>
-        <p class="form-error" role="alert"></p>
-      </form>
-      <div id="goalPreview" aria-live="polite"></div>
-      <div id="goalSummary"></div>
-      <div id="goalList"></div>
-    </section>
-
-    <!-- טיפים וייעוץ -->
-    <section class="card" id="advice">
-      <h2>המלצות לחיסכון</h2>
-      <button type="button" class="btn-accent" id="adviceBtn">נתח את התקציב וקבל טיפים</button>
-      <div id="adviceContainer" aria-live="polite"></div>
-    </section>
-
-    <!-- היסטוריה -->
-    <section class="card" id="history">
+    <section class="card">
       <h2>השוואה בין חודשים</h2>
-      <div class="table-wrap" id="historyContainer"></div>
+      <div class="table-wrap" id="historyBox"></div>
     </section>
 
-    <!-- גיבוי -->
-    <section class="card" id="backup">
-      <h2>גיבוי נתונים</h2>
+    <section class="card">
+      <h2>הנתונים שלי</h2>
       <p class="note">הנתונים שמורים רק בדפדפן הזה. גיבוי לקובץ מאפשר לשחזר אותם או להעביר למכשיר אחר.</p>
-      <div class="form-row" style="margin-top: 10px;">
-        <button type="button" id="exportBtn">הורד גיבוי</button>
-        <button type="button" class="btn-secondary" id="importBtn">שחזר מגיבוי</button>
+      <div class="data-actions">
+        <button type="button" class="btn-primary" id="exportBtn">הורד גיבוי</button>
+        <button type="button" class="btn-ghost" id="importBtn">שחזר מגיבוי</button>
         <input type="file" id="importFile" accept="application/json,.json" hidden />
       </div>
       <p class="form-error" id="backupError" role="alert"></p>
@@ -417,37 +418,192 @@
 
     <footer>
       האפליקציה היא כלי לניהול תקציב ולמידע כללי בלבד ואינה מהווה ייעוץ פיננסי או השקעות מוסמך.<br />
-      כל הנתונים נשמרים מקומית בדפדפן שלך בלבד.
+      כל הנתונים נשמרים מקומית על המכשיר שלך בלבד.
     </footer>
   </div>
 
-  <div class="toast" id="toast" role="status" hidden>
-    <span id="toastText"></span>
-    <button type="button" class="btn-small" id="toastUndo">בטל</button>
+  <div id="toast" role="status"><span id="toastText">נשמר ✓</span><button type="button" id="toastUndo" hidden>בטל</button></div>
+
+  <!-- הוספה / עריכה של רשומה -->
+  <div class="modal-backdrop" id="entryModal">
+    <form class="modal" id="entryForm" novalidate role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+      <div class="modal-head"><div class="entry-dot" id="entryIcon"></div><h2 id="entryTitle">הוספה</h2></div>
+      <div class="field">
+        <label for="inputAmount">סכום (₪)</label>
+        <input type="number" id="inputAmount" placeholder="לדוגמה: 65" min="0" step="any" inputmode="decimal" />
+      </div>
+      <div class="field" id="countField" hidden>
+        <label for="inputCount" id="countLabel">מספר תשלומים (אופציונלי)</label>
+        <input type="number" id="inputCount" placeholder="ללא הגבלה" min="1" max="600" step="1" inputmode="numeric" />
+        <p class="hint" id="countHint">השאירו ריק להוצאה שחוזרת כל חודש, כמו שכירות. לתשלומים, הזינו כמה תשלומים נשארו.</p>
+      </div>
+      <div class="field" id="locationField">
+        <label for="inputLocation" id="locationLabel">איפה / אצל מי (אופציונלי)</label>
+        <input type="text" id="inputLocation" placeholder="לדוגמה: בורגר סלון / סופר" maxlength="80" />
+      </div>
+      <div class="field" id="dateField">
+        <label for="inputDate">תאריך</label>
+        <input type="date" id="inputDate" />
+      </div>
+      <div class="field">
+        <label for="inputNote">הערה (אופציונלי)</label>
+        <input type="text" id="inputNote" placeholder="פרטים נוספים..." maxlength="120" />
+      </div>
+      <p class="hint" id="fixedHint" hidden></p>
+      <p class="form-error" id="entryError" role="alert"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary" id="saveEntryBtn">שמור</button>
+        <button type="button" class="btn-ghost" data-close="entryModal">ביטול</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- קטגוריה חדשה -->
+  <div class="modal-backdrop" id="newCatModal">
+    <form class="modal" id="catForm" novalidate role="dialog" aria-modal="true" aria-labelledby="catTitle">
+      <div class="modal-head"><div class="entry-dot" id="newCatPreview">⭐</div><h2 id="catTitle">קטגוריה חדשה</h2></div>
+      <div class="field">
+        <label for="newCatName">שם הקטגוריה</label>
+        <input type="text" id="newCatName" placeholder="לדוגמה: ספרים, צעצועים, תחביב..." maxlength="40" />
+      </div>
+      <div class="field"><label id="emojiLabel">בחר אייקון</label><div class="picker-grid" id="emojiPicker" role="group" aria-labelledby="emojiLabel"></div></div>
+      <div class="field"><label id="colorLabel">בחר צבע</label><div class="picker-grid" id="colorPicker" role="group" aria-labelledby="colorLabel"></div></div>
+      <p class="form-error" id="catError" role="alert"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">הוסף</button>
+        <button type="button" class="btn-ghost" data-close="newCatModal">ביטול</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- פירוט -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-head"><div class="entry-dot" id="detailIcon"></div><h2 id="detailTitle">פירוט</h2></div>
+      <div id="detailBody"></div>
+      <div class="modal-actions" id="detailActions"></div>
+    </div>
+  </div>
+
+  <!-- חיסכון חדש / עריכה -->
+  <div class="modal-backdrop" id="savingModal">
+    <form class="modal" id="savingForm" novalidate role="dialog" aria-modal="true" aria-labelledby="savingTitle">
+      <div class="modal-head"><div class="entry-dot" style="background:#0369a1">🏦</div><h2 id="savingTitle">פתח חיסכון חדש</h2></div>
+      <div class="field">
+        <label for="savingNameInput">שם החיסכון</label>
+        <input type="text" id="savingNameInput" placeholder="לדוגמה: קרן חירום, טיול, רכב" maxlength="60" />
+      </div>
+      <div class="field">
+        <label for="savingGoalInput">יעד (אופציונלי, ₪)</label>
+        <input type="number" id="savingGoalInput" placeholder="לא חובה" min="0" step="any" inputmode="decimal" />
+      </div>
+      <div class="field">
+        <label for="savingMonthsInput" id="savingMonthsLabel">תוך כמה חודשים (אופציונלי)</label>
+        <input type="number" id="savingMonthsInput" placeholder="לדוגמה: 12" min="1" max="600" step="1" inputmode="numeric" />
+      </div>
+      <div id="savingPreview" aria-live="polite"></div>
+      <p class="form-error" id="savingError" role="alert"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary" id="savingSubmit">פתח ושמור</button>
+        <button type="button" class="btn-ghost" data-close="savingModal">ביטול</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- אישור -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmText">
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-danger" id="confirmOk">מחק</button>
+        <button type="button" class="btn-ghost" data-close="confirmModal">ביטול</button>
+      </div>
+    </div>
   </div>
 
   <script>
     const STORAGE_KEY = "smart_advisor_state";
+    const LEGACY_V4_KEY = "advisor_v4_state";
     const MAX_AMOUNT = 1000000000;
     const MAX_MONTHS = 600;
     const MIN_MONTH = "2000-01";
     const MAX_MONTH = "2100-12";
 
-    const HOUSING = "שכירות ודיור";
-    const FOOD = "אוכל וקניות";
-    const CAR = "רכב ודלק";
-    const FUN = "בילויים ומנויים";
-    const BILLS = "חשבונות ותקשורת";
-    const INSURANCE = "ביטוחים והלוואות";
-    const HEALTH = "בריאות וחינוך";
-    const OTHER = "אחר";
-    const CATEGORIES = [HOUSING, FOOD, CAR, FUN, BILLS, INSURANCE, HEALTH, OTHER];
-    // קטגוריות שקשה לצמצם בטווח הקצר
-    const RIGID = [HOUSING, INSURANCE, HEALTH];
+    const DEFAULT_CATEGORIES = {
+      expenses: [
+        { id: "food", name: "אוכל בחוץ", icon: "🍴", color: "#f97316" },
+        { id: "burger", name: "מזון מהיר", icon: "🍔", color: "#ea580c" },
+        { id: "cafe", name: "קפה ומאפה", icon: "☕", color: "#b45309" },
+        { id: "delivery", name: "משלוחים", icon: "🛵", color: "#fb923c" },
+        { id: "groceries", name: "קניות סופר", icon: "🛒", color: "#16a34a" },
+        { id: "fuel", name: "דלק", icon: "⛽", color: "#1d4ed8" },
+        { id: "car", name: "רכב וטיפולים", icon: "🚗", color: "#2563eb" },
+        { id: "parking", name: "חניה ואגרה", icon: "🅿️", color: "#3b82f6" },
+        { id: "transit", name: "תחבורה / מונית", icon: "🚕", color: "#0284c7" },
+        { id: "fun", name: "בילויים", icon: "🎉", color: "#9333ea" },
+        { id: "drinks", name: "ברים / שתייה", icon: "🍻", color: "#a855f7" },
+        { id: "movies", name: "סרטים והופעות", icon: "🎬", color: "#7e22ce" },
+        { id: "games", name: "משחקים", icon: "🎮", color: "#6366f1" },
+        { id: "clothes", name: "ביגוד והנעלה", icon: "👕", color: "#ec4899" },
+        { id: "beauty", name: "טיפוח ומספרה", icon: "💇", color: "#db2777" },
+        { id: "sport", name: "ספורט וכושר", icon: "🏋️", color: "#0d9488" },
+        { id: "health", name: "בריאות ותרופות", icon: "💊", color: "#ef4444" },
+        { id: "doctor", name: "רופא / שיניים", icon: "🩺", color: "#dc2626" },
+        { id: "tech", name: "טכנולוגיה", icon: "💻", color: "#4f46e5" },
+        { id: "home", name: "ריהוט ובית", icon: "🛋️", color: "#475569" },
+        { id: "repair", name: "תיקונים וכלים", icon: "🔧", color: "#64748b" },
+        { id: "gifts", name: "מתנות", icon: "🎁", color: "#f43f5e" },
+        { id: "travel", name: "חופשה ונסיעות", icon: "✈️", color: "#0ea5e9" },
+        { id: "hotel", name: "מלון / אירוח", icon: "🏨", color: "#0369a1" },
+        { id: "pets", name: "חיות מחמד", icon: "🐾", color: "#a16207" },
+        { id: "kids", name: "ילדים", icon: "🧸", color: "#f59e0b" },
+        { id: "study", name: "לימודים", icon: "📚", color: "#059669" },
+        { id: "music", name: "מוזיקה", icon: "🎧", color: "#8b5cf6" },
+        { id: "other_exp", name: "אחר", icon: "🏷️", color: "#64748b" }
+      ],
+      fixed: [
+        { id: "rent", name: "שכירות / משכנתא", icon: "🏠", color: "#334155" },
+        { id: "vaad", name: "ועד בית", icon: "🏢", color: "#475569" },
+        { id: "electric", name: "חשמל", icon: "⚡", color: "#eab308" },
+        { id: "water", name: "מים וארנונה", icon: "💧", color: "#0284c7" },
+        { id: "gas", name: "גז", icon: "🔥", color: "#f97316" },
+        { id: "phone", name: "סלולר ואינטרנט", icon: "📱", color: "#0891b2" },
+        { id: "insurance", name: "ביטוחים", icon: "🛡️", color: "#4f46e5" },
+        { id: "subs", name: "מנויים", icon: "🔄", color: "#7c3aed" },
+        { id: "gym", name: "חדר כושר", icon: "💪", color: "#0d9488" },
+        { id: "loan", name: "הלוואה / תשלום", icon: "🏦", color: "#dc2626" },
+        { id: "tv", name: "כבלים / סטרימינג", icon: "📺", color: "#6366f1" },
+        { id: "other_fix", name: "קבוע אחר", icon: "📌", color: "#64748b" }
+      ],
+      income: [
+        { id: "salary", name: "משכורת", icon: "💼", color: "#10b981" },
+        { id: "bonus", name: "בונוס / מענק", icon: "🎁", color: "#059669" },
+        { id: "freelance", name: "עבודה צדדית", icon: "💡", color: "#14b8a6" },
+        { id: "refund", name: "החזר / זיכוי", icon: "↩️", color: "#0d9488" },
+        { id: "gift_inc", name: "מתנה כספית", icon: "🎉", color: "#22c55e" },
+        { id: "sell", name: "מכירת חפצים", icon: "📦", color: "#84cc16" },
+        { id: "invest", name: "רווח / דיבידנד", icon: "📈", color: "#16a34a" },
+        { id: "rent_inc", name: "השכרה", icon: "🔑", color: "#0f766e" },
+        { id: "other_inc", name: "הכנסה אחרת", icon: "💰", color: "#15803d" }
+      ]
+    };
+
+    const EMOJI_CHOICES = ["⭐", "🍕", "🥗", "🛍️", "🧴", "📖", "⚽", "🎸", "🚀", "🛵", "🚲", "💎", "🔧", "🌿", "🎓", "💳"];
+    const COLOR_CHOICES = ["#f97316", "#ef4444", "#ec4899", "#9333ea", "#4f46e5", "#2563eb", "#0284c7", "#0d9488", "#16a34a", "#eab308", "#64748b", "#0f172a"];
+    const SAVING_COLORS = ["#0369a1", "#0284c7", "#4f46e5", "#0d9488", "#0f766e"];
+    const UNKNOWN_CAT = { id: "", name: "ללא קטגוריה", icon: "🏷️", color: "#64748b" };
+
+    // מיפוי הקטגוריות מהגרסאות הקודמות
+    const V2_EXPENSE_MAP = {
+      "שכירות ודיור": ["fixed", "rent"], "אוכל וקניות": ["expenses", "groceries"], "רכב ודלק": ["expenses", "fuel"],
+      "בילויים ומנויים": ["expenses", "fun"], "חשבונות ותקשורת": ["fixed", "phone"], "ביטוחים והלוואות": ["fixed", "insurance"],
+      "בריאות וחינוך": ["expenses", "health"], "אחר": ["expenses", "other_exp"]
+    };
+    const V4_FIXED_IDS = ["rent", "vaad", "electric", "water", "gas", "phone", "insurance", "subs", "gym", "loan", "tv", "other_fix"];
 
     const $ = id => document.getElementById(id);
 
-    // ---------- עזרי DOM ----------
+    // ---------- DOM ----------
     function h(tag, attrs, ...children) {
       const el = document.createElement(tag);
       for (const [k, v] of Object.entries(attrs || {})) {
@@ -463,20 +619,18 @@
       }
       return el;
     }
-
     function fill(el, ...children) {
       el.replaceChildren(...children.flat().filter(c => c !== null && c !== undefined && c !== false));
     }
 
-    // ---------- כסף ----------
+    // ---------- מספרים וחודשים ----------
     const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
     const sum = (arr, f) => round2(arr.reduce((s, x) => s + f(x), 0));
-    const moneyFmt = new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const moneyFmt = new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS", minimumFractionDigits: 0, maximumFractionDigits: 0 });
     const centsFmt = new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS", minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const money = n => { const v = round2(n) || 0; return (Number.isInteger(v) ? moneyFmt : centsFmt).format(v); };
     const pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) : 0);
 
-    // ---------- חודשים ----------
     const pad = n => String(n).padStart(2, "0");
     function todayStr() {
       const d = new Date();
@@ -495,77 +649,183 @@
       const dt = new Date(d + "T00:00:00Z");
       return !isNaN(dt) && dt.toISOString().slice(0, 10) === d;
     }
+    const monthDate = m => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5, 7)) - 1, 1));
     const monthFmt = new Intl.DateTimeFormat("he-IL", { month: "long", year: "numeric", timeZone: "UTC" });
     const shortMonthFmt = new Intl.DateTimeFormat("he-IL", { month: "short", year: "2-digit", timeZone: "UTC" });
-    const monthDate = m => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5, 7)) - 1, 1));
     const monthName = m => monthFmt.format(monthDate(m));
     const monthsText = n => (n === 1 ? "חודש אחד" : n === 2 ? "חודשיים" : `${n} חודשים`);
-    const dateText = d => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}`;
+    const dateText = d => new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
 
     let idCounter = 0;
-    const newId = () => `${Date.now().toString(36)}-${(idCounter++).toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    const newId = () => `${Date.now().toString(36)}${(idCounter++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-    // ---------- מצב ושמירה ----------
-    const emptyState = () => ({ version: 2, income: [], expenses: [], fixed: [], goals: [] });
+    // ---------- מצב ----------
+    const emptyState = () => ({ version: 5, expenses: [], income: [], fixed: [], savings: [], customCategories: { expenses: [], fixed: [], income: [] } });
     let state = emptyState();
     let viewMonth = currentMonth();
-    let editingExpense = null;
-    let editingFixed = null;
-    let editingGoal = null;
+    let activeTab = "expenses";
     let adviceOpen = false;
-    const openDeposits = new Set();
+    let entryCtx = null;
+    let editingSavingId = null;
+    let selectedEmoji = EMOJI_CHOICES[0];
+    let selectedColor = COLOR_CHOICES[5];
+    let confirmAction = null;
 
     const validAmount = (n, allowZero) => typeof n === "number" && isFinite(n) && (allowZero ? n >= 0 : n > 0) && n <= MAX_AMOUNT;
-    const cleanText = (s, max) => (typeof s === "string" ? s.trim().slice(0, max) : "");
-    const cleanCat = c => (CATEGORIES.includes(c) ? c : OTHER);
-    const cleanId = id => (typeof id === "string" && id && id.length < 64 ? id : newId());
+    const cleanText = (s, max) => (typeof s === "string" ? s.trim().slice(0, max) : typeof s === "number" ? String(s).slice(0, max) : "");
+    const cleanId = id => (typeof id === "string" && /^[\w-]{1,63}$/.test(id) ? id : typeof id === "number" && isFinite(id) ? "n" + id : newId());
+    const cleanColor = c => (typeof c === "string" && /^#[0-9a-fA-F]{3,8}$/.test(c) ? c : "#64748b");
+    const cleanIcon = i => (typeof i === "string" && i.trim() && i.length <= 8 ? i : "🏷️");
     const list = a => (Array.isArray(a) ? a.filter(x => x && typeof x === "object") : []);
+    const num = v => (typeof v === "string" && v.trim() !== "" ? Number(v) : v);
 
-    function cleanSchedule(arr, allowZero) {
+    function cleanSchedule(arr) {
       const map = new Map();
-      for (const e of list(arr)) {
-        if (isMonth(e.from) && validAmount(e.amount, allowZero)) map.set(e.from, round2(e.amount));
-      }
+      for (const e of list(arr)) if (isMonth(e.from) && validAmount(num(e.amount))) map.set(e.from, round2(num(e.amount)));
       return [...map].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([from, amount]) => ({ from, amount }));
     }
 
-    // מאמת נתונים שנטענו או יובאו, וממיר נתונים מהגרסה הקודמת
-    function normalize(raw) {
-      if (!raw || typeof raw !== "object" || Array.isArray(raw) || !Array.isArray(raw.expenses)) return null;
+    function cleanEntry(e, type) {
+      const amount = num(e.amount);
+      if (!isDate(e.date) || !validAmount(amount)) return null;
+      return {
+        id: cleanId(e.id), type, catId: cleanText(e.catId, 63) || (type === "income" ? "other_inc" : "other_exp"),
+        amount: round2(amount), location: cleanText(e.location, 80), note: cleanText(e.note, 120), date: e.date
+      };
+    }
+
+    function cleanFixed(f) {
+      if (!isMonth(f.start)) return null;
+      const amounts = cleanSchedule(f.amounts);
+      if (!amounts.length) return null;
+      return {
+        id: cleanId(f.id), catId: cleanText(f.catId, 63) || "other_fix", location: cleanText(f.location, 80), note: cleanText(f.note, 120),
+        start: f.start, end: isMonth(f.end) && f.end >= f.start ? f.end : null,
+        installments: f.installments === true && isMonth(f.end),
+        amounts, skips: Array.isArray(f.skips) ? [...new Set(f.skips.filter(isMonth))] : []
+      };
+    }
+
+    function cleanSaving(s, fallbackMonth) {
+      const start = isMonth(s.start) ? s.start : fallbackMonth;
+      const goal = num(s.goal);
+      return {
+        id: cleanId(s.id), name: cleanText(s.name, 60) || "חיסכון", goal: validAmount(goal) ? round2(goal) : 0,
+        start, deadline: isMonth(s.deadline) && s.deadline >= start ? s.deadline : null,
+        color: cleanColor(s.color), icon: typeof s.icon === "string" && s.icon ? cleanIcon(s.icon) : "🏦",
+        deposits: list(s.deposits).filter(d => isMonth(d.month) && validAmount(num(d.amount))).map(d => ({
+          id: cleanId(d.id), month: d.month, amount: round2(num(d.amount)), note: cleanText(d.note ?? d.location, 120)
+        }))
+      };
+    }
+
+    function cleanCustom(raw) {
+      const out = { expenses: [], fixed: [], income: [] };
+      if (!raw || typeof raw !== "object") return out;
+      for (const type of Object.keys(out)) {
+        for (const c of list(raw[type])) {
+          const name = cleanText(c.name, 40);
+          if (name) out[type].push({ id: cleanId(c.id), name, icon: cleanIcon(c.icon), color: cleanColor(c.color) });
+        }
+      }
+      return out;
+    }
+
+    // נתוני הגרסה הראשונה: הכנסה אחת ורשימת הוצאות בלי תאריכים
+    function migrateV1(raw) {
       const s = emptyState();
-      if (raw.version !== 2) {
-        if (validAmount(raw.income, false)) s.income = [{ from: MIN_MONTH, amount: round2(raw.income) }];
-        s.expenses = list(raw.expenses).filter(e => validAmount(e.amount)).map(e => ({
-          id: newId(), date: todayStr(), category: cleanCat(e.category), note: cleanText(e.note, 80), amount: round2(e.amount)
-        }));
+      const today = todayStr();
+      const inc = num(raw.income);
+      if (validAmount(inc)) s.income.push({ id: newId(), type: "income", catId: "salary", amount: round2(inc), location: "", note: "הועבר מהגרסה הקודמת", date: today });
+      for (const e of list(raw.expenses)) {
+        const amount = num(e.amount);
+        if (!validAmount(amount)) continue;
+        const [type, catId] = V2_EXPENSE_MAP[e.category] || ["expenses", "other_exp"];
+        const note = [e.category, cleanText(e.note, 80)].filter(Boolean).join(" · ");
+        if (type === "fixed") s.fixed.push({ id: newId(), catId, location: "", note, start: today.slice(0, 7), end: null, installments: false, amounts: [{ from: today.slice(0, 7), amount: round2(amount) }], skips: [] });
+        else s.expenses.push({ id: newId(), type: "expenses", catId, amount: round2(amount), location: "", note, date: today });
+      }
+      return s;
+    }
+
+    // נתוני הגרסה עם מעקב חודשי
+    function migrateV2(raw) {
+      const s = emptyState();
+      const months = new Set([currentMonth(), ...list(raw.expenses).map(e => String(e.date).slice(0, 7))]);
+      const schedule = cleanSchedule((Array.isArray(raw.income) ? raw.income : []).map(x => ({ from: x && x.from, amount: num(x && x.amount) })));
+      for (const m of [...months].filter(isMonth).sort()) {
+        let amount = 0;
+        for (const x of schedule) if (x.from <= m) amount = x.amount;
+        if (amount > 0) s.income.push({ id: newId(), type: "income", catId: "salary", amount, location: "", note: "הועבר מהגרסה הקודמת", date: `${m}-01` });
+      }
+      for (const e of list(raw.expenses)) {
+        const amount = num(e.amount);
+        if (!isDate(e.date) || !validAmount(amount)) continue;
+        const [type, catId] = V2_EXPENSE_MAP[e.category] || ["expenses", "other_exp"];
+        if (type === "fixed") {
+          const m = e.date.slice(0, 7);
+          s.fixed.push({ id: newId(), catId, location: "", note: cleanText(e.note, 120), start: m, end: m, installments: false, amounts: [{ from: m, amount: round2(amount) }], skips: [] });
+        } else {
+          s.expenses.push({ id: cleanId(e.id), type: "expenses", catId, amount: round2(amount), location: "", note: cleanText(e.note, 120), date: e.date });
+        }
+      }
+      for (const f of list(raw.fixed)) {
+        const mapped = V2_EXPENSE_MAP[f.category];
+        const c = cleanFixed({ ...f, catId: mapped && mapped[0] === "fixed" ? mapped[1] : "other_fix", location: f.note, note: "" });
+        if (c) s.fixed.push(c);
+      }
+      for (const g of list(raw.goals)) {
+        const target = num(g.target);
+        if (!validAmount(target) || !isMonth(g.start)) continue;
+        const deposits = list(g.deposits).map(d => ({ id: d.id, month: d.month, amount: d.amount, note: "" }));
+        const initial = num(g.initial);
+        if (validAmount(initial)) deposits.unshift({ id: newId(), month: g.start, amount: initial, note: "סכום פתיחה" });
+        s.savings.push(cleanSaving({ id: g.id, name: g.name, goal: target, start: g.start, deadline: g.deadline, deposits }, g.start));
+      }
+      return s;
+    }
+
+    // נתוני גרסת האייקונים, שבה כל הרשומות נשמרו ברשימה אחת
+    function migrateV4(raw) {
+      const s = emptyState();
+      s.customCategories = cleanCustom(raw.customCategories);
+      for (const e of list(raw.expenses)) { const c = cleanEntry(e, "expenses"); if (c) s.expenses.push(c); }
+      for (const e of list(raw.income)) { const c = cleanEntry(e, "income"); if (c) s.income.push(c); }
+      for (const e of list(raw.fixed)) {
+        const amount = num(e.amount);
+        if (!isDate(e.date) || !validAmount(amount)) continue;
+        const m = e.date.slice(0, 7);
+        if (V4_FIXED_IDS.includes(e.catId) || s.customCategories.fixed.some(c => c.id === e.catId)) {
+          // כל רשומה הוזנה ידנית לחודש אחד, ולכן נשמרת כהוצאה של אותו חודש בלבד
+          s.fixed.push({ id: cleanId(e.id), catId: e.catId, location: cleanText(e.location, 80), note: cleanText(e.note, 120), start: m, end: m, installments: false, amounts: [{ from: m, amount: round2(amount) }], skips: [] });
+        } else {
+          const c = cleanEntry({ ...e, catId: "other_exp" }, "expenses");
+          if (c) { c.note = [cleanText(e.catName, 40), c.note].filter(Boolean).join(" · "); s.expenses.push(c); }
+        }
+      }
+      for (const box of list(raw.savings)) {
+        const deposits = list(box.deposits).map(d => ({ id: d.id, month: isDate(d.date) ? d.date.slice(0, 7) : null, amount: d.amount, note: [d.location, d.note].filter(Boolean).join(" · ") }));
+        const months = deposits.map(d => d.month).filter(isMonth).sort();
+        s.savings.push(cleanSaving({ ...box, start: months[0] || currentMonth(), deposits }, currentMonth()));
+      }
+      return s;
+    }
+
+    function normalize(raw) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+      if (raw.version === 5) {
+        const s = emptyState();
+        s.expenses = list(raw.expenses).map(e => cleanEntry(e, "expenses")).filter(Boolean);
+        s.income = list(raw.income).map(e => cleanEntry(e, "income")).filter(Boolean);
+        s.fixed = list(raw.fixed).map(cleanFixed).filter(Boolean);
+        s.savings = list(raw.savings).map(x => cleanSaving(x, currentMonth()));
+        s.customCategories = cleanCustom(raw.customCategories);
         return s;
       }
-      s.income = cleanSchedule(raw.income, true);
-      s.expenses = list(raw.expenses).filter(e => isDate(e.date) && validAmount(e.amount)).map(e => ({
-        id: cleanId(e.id), date: e.date, category: cleanCat(e.category), note: cleanText(e.note, 80), amount: round2(e.amount)
-      }));
-      s.fixed = list(raw.fixed).map(f => ({
-        id: cleanId(f.id),
-        category: cleanCat(f.category),
-        note: cleanText(f.note, 80) || cleanCat(f.category),
-        start: f.start,
-        end: isMonth(f.end) ? f.end : null,
-        installments: f.installments === true && isMonth(f.end),
-        amounts: cleanSchedule(f.amounts, false),
-        skips: Array.isArray(f.skips) ? [...new Set(f.skips.filter(isMonth))] : []
-      })).filter(f => isMonth(f.start) && f.amounts.length && (!f.end || f.end >= f.start));
-      s.goals = list(raw.goals).filter(g => validAmount(g.target) && isMonth(g.start) && isMonth(g.deadline) && g.deadline >= g.start).map(g => ({
-        id: cleanId(g.id),
-        name: cleanText(g.name, 60) || "המטרה שלך",
-        target: round2(g.target),
-        initial: validAmount(g.initial, true) ? round2(g.initial) : 0,
-        start: g.start,
-        deadline: g.deadline,
-        deposits: list(g.deposits).filter(d => isMonth(d.month) && validAmount(d.amount)).map(d => ({
-          id: cleanId(d.id), month: d.month, amount: round2(d.amount)
-        }))
-      }));
-      return s;
+      if (raw.version === 2 && Array.isArray(raw.expenses)) return migrateV2(raw);
+      if (Array.isArray(raw.savings) || (raw.customCategories && Array.isArray(raw.expenses))) return migrateV4(raw);
+      if (Array.isArray(raw.expenses)) return migrateV1(raw);
+      return null;
     }
 
     function showBanner(text) {
@@ -573,21 +833,30 @@
       $("storageBanner").hidden = !text;
     }
 
+    function readJSON(key) {
+      const saved = localStorage.getItem(key);
+      if (!saved) return { saved: null, parsed: null };
+      try { return { saved, parsed: normalize(JSON.parse(saved)) }; } catch (e) { return { saved, parsed: null }; }
+    }
+
     function loadState() {
-      let saved = null;
+      let main, legacy;
       try {
-        saved = localStorage.getItem(STORAGE_KEY);
+        main = readJSON(STORAGE_KEY);
+        legacy = main.saved ? { saved: null, parsed: null } : readJSON(LEGACY_V4_KEY);
       } catch (e) {
-        showBanner("הדפדפן חוסם שמירה מקומית, ולכן הנתונים יימחקו כשהדף ייסגר. אפשר לשמור גיבוי בתחתית הדף.");
+        showBanner("הדפדפן חוסם שמירה מקומית, ולכן הנתונים יימחקו כשהדף ייסגר.");
         return;
       }
-      if (!saved) return;
-      let parsed = null;
-      try { parsed = normalize(JSON.parse(saved)); } catch (e) { parsed = null; }
-      if (parsed) {
-        state = parsed;
+      const found = main.saved ? main : legacy;
+      if (!found.saved) return;
+      if (found.parsed) {
+        state = found.parsed;
+        let version = null;
+        try { version = JSON.parse(found.saved).version; } catch (e) { /* ignore */ }
+        if (found === legacy || version !== 5) persist();
       } else {
-        try { localStorage.setItem(STORAGE_KEY + "_corrupt", saved); } catch (e) { /* ignore */ }
+        try { localStorage.setItem(STORAGE_KEY + "_unreadable", found.saved); } catch (e) { /* ignore */ }
         showBanner("לא הצלחנו לקרוא את הנתונים השמורים. אפשר לשחזר מגיבוי בתחתית הדף.");
       }
     }
@@ -596,35 +865,34 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        showBanner("השמירה בדפדפן נכשלה. כדאי להוריד גיבוי בתחתית הדף לפני שסוגרים.");
+        showBanner("השמירה בדפדפן נכשלה. כדאי להוריד גיבוי לפני שסוגרים את הדף.");
       }
     }
 
-    // ---------- הודעות וביטול ----------
+    // ---------- הודעות, ביטול ואישורים ----------
     let toastTimer = null;
     let undoSnapshot = null;
     function toast(text, snapshot) {
       undoSnapshot = snapshot || null;
       $("toastText").textContent = text;
       $("toastUndo").hidden = !undoSnapshot;
-      $("toast").hidden = false;
+      $("toast").classList.toggle("undoable", Boolean(undoSnapshot));
+      $("toast").classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, undoSnapshot ? 7000 : 2500);
+      toastTimer = setTimeout(hideToast, undoSnapshot ? 7000 : 1800);
     }
     function hideToast() {
       clearTimeout(toastTimer);
       undoSnapshot = null;
-      $("toast").hidden = true;
+      $("toast").classList.remove("show", "undoable");
     }
     $("toastUndo").addEventListener("click", () => {
       if (!undoSnapshot) return;
       state = JSON.parse(undoSnapshot);
       hideToast();
-      resetAllForms();
       commit();
     });
 
-    // כל שינוי בנתונים עובר כאן
     function commit(message, snapshot) {
       persist();
       render();
@@ -637,498 +905,317 @@
       commit(message, snapshot);
     }
 
-    // ---------- חישובים ----------
-    function scheduled(schedule, m) {
-      let val = null;
-      for (const e of schedule) {
-        if (e.from <= m) val = e.amount;
-        else break;
-      }
-      return val;
+    function askConfirm(text, okLabel, action) {
+      confirmAction = action;
+      $("confirmText").textContent = text;
+      $("confirmOk").textContent = okLabel;
+      openModal("confirmModal", "#confirmOk");
     }
-    function setScheduled(schedule, from, amount) {
-      return [...schedule.filter(e => e.from < from), { from, amount }];
+    $("confirmOk").addEventListener("click", () => {
+      const action = confirmAction;
+      confirmAction = null;
+      closeModal("confirmModal");
+      if (action) action();
+    });
+
+    // ---------- חלונות ----------
+    let lastFocus = null;
+    function openModal(id, focusSel) {
+      if (!document.querySelector(".modal-backdrop.open")) lastFocus = document.activeElement;
+      $(id).classList.add("open");
+      const target = focusSel ? $(id).querySelector(focusSel) : null;
+      if (target) setTimeout(() => target.focus(), 50);
     }
-
-    const incomeFor = m => scheduled(state.income, m) || 0;
-    const fixedInRange = (f, m) => f.start <= m && (!f.end || m <= f.end);
-    const fixedAmountFor = (f, m) => scheduled(f.amounts, m) ?? f.amounts[0].amount;
-    // מספר התשלומים בפועל בטווח חודשים, בלי חודשים שדולגו
-    const paidCount = (f, a, b) => diffMonths(a, b) + 1 - f.skips.filter(m => m >= a && m <= b).length;
-    function endAfter(f, from, count) {
-      let m = from, left = count;
-      for (;;) {
-        if (!f.skips.includes(m) && --left === 0) return m;
-        m = addMonths(m, 1);
-      }
+    function closeModal(id) {
+      $(id).classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open") && lastFocus && lastFocus.isConnected) lastFocus.focus();
     }
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); });
+    });
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const open = [...document.querySelectorAll(".modal-backdrop.open")].pop();
+      if (open) closeModal(open.id);
+    });
 
-    function monthData(m) {
-      const income = incomeFor(m);
-      const variable = state.expenses.filter(e => e.date.slice(0, 7) === m);
-      const fixed = state.fixed
-        .filter(f => fixedInRange(f, m) && !f.skips.includes(m))
-        .map(f => ({ id: f.id, category: f.category, note: f.note, amount: fixedAmountFor(f, m), fixed: true, installments: f.installments }));
-      const items = [...fixed, ...variable];
-      const fixedTotal = sum(fixed, e => e.amount);
-      const variableTotal = sum(variable, e => e.amount);
-      const total = round2(fixedTotal + variableTotal);
-      const byCat = {};
-      for (const e of items) byCat[e.category] = round2((byCat[e.category] || 0) + e.amount);
-      const cats = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]);
-      const saved = sum(state.goals, g => sum(g.deposits.filter(d => d.month === m), d => d.amount));
-      return { month: m, income, variable, fixed, items, fixedTotal, variableTotal, total, balance: round2(income - total), byCat, cats, saved };
-    }
-
-    const goalSaved = g => round2(g.initial + sum(g.deposits, d => d.amount));
-
-    // תוכנית החיסכון של יעד עבור חודש נתון.
-    // בחודשים עתידיים מניחים שההפקדות עד אז יתבצעו לפי התוכנית.
-    function goalAnchor(g, m) {
-      const now = currentMonth();
-      const base = g.start > now ? g.start : now;
-      return m > base ? base : (m < g.start ? g.start : m);
-    }
-
-    function goalPlan(g, m) {
-      const anchor = goalAnchor(g, m);
-      const before = round2(g.initial + sum(g.deposits.filter(d => d.month < anchor), d => d.amount));
-      const deposited = sum(g.deposits.filter(d => d.month === m), d => d.amount);
-      const saved = goalSaved(g);
-      const remaining = Math.max(0, round2(g.target - saved));
-      const remainingAtAnchor = Math.max(0, round2(g.target - before));
-      const monthsLeft = diffMonths(anchor, g.deadline) + 1;
-      const overdue = monthsLeft <= 0 && remaining > 0;
-      let need = 0;
-      if (remaining > 0 && remainingAtAnchor > 0) {
-        need = overdue ? remaining : Math.min(remainingAtAnchor, Math.ceil(remainingAtAnchor / monthsLeft));
-        need = Math.min(need, round2(remaining + deposited));
-        if (m > g.deadline && anchor <= g.deadline) need = 0;
-      }
-      const notStarted = m < g.start;
-      return { saved, remaining, deposited, need, overdue, notStarted, monthsLeft: diffMonths(m, g.deadline) + 1, done: remaining === 0 };
-    }
-
-    function totalNeed(m, excludeId) {
-      return sum(state.goals, g => {
-        if (g.id === excludeId) return 0;
-        const p = goalPlan(g, m);
-        return p.notStarted ? 0 : p.need;
-      });
-    }
-
-    // ---------- טפסים ----------
     function readNumber(id) {
       const v = $(id).value.trim();
       return v === "" ? null : Number(v);
     }
-    function isBadInput(id) { return $(id).validity && $(id).validity.badInput; }
-
-    function clearErrors(form) {
-      form.querySelector(".form-error").textContent = "";
-      form.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
-    }
-    function fail(form, id, msg) {
-      form.querySelector(".form-error").textContent = msg;
-      $(id).setAttribute("aria-invalid", "true");
-      $(id).focus();
-      return false;
-    }
-    const okAmount = (n, allowZero) => n !== null && validAmount(round2(n), allowZero) && (allowZero || n > 0);
+    const isBadInput = id => Boolean($(id).validity && $(id).validity.badInput);
+    const okAmount = n => n !== null && isFinite(n) && n > 0 && n <= MAX_AMOUNT;
     const okMonths = n => Number.isInteger(n) && n >= 1 && n <= MAX_MONTHS;
-
-    function onSubmit(id, handler) {
-      const form = $(id);
-      form.addEventListener("submit", ev => {
-        ev.preventDefault();
-        clearErrors(form);
-        handler(form);
-      });
+    function fail(errorId, inputId, msg) {
+      $(errorId).textContent = msg;
+      $(inputId).setAttribute("aria-invalid", "true");
+      $(inputId).focus();
+    }
+    function clearErrors(formId, errorId) {
+      $(errorId).textContent = "";
+      $(formId).querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
     }
 
-    // הכנסה
-    onSubmit("incomeForm", form => {
-      const val = readNumber("incomeInput");
-      if (!okAmount(val, true)) return fail(form, "incomeInput", "יש להזין סכום הכנסה תקין (0 ומעלה).");
-      const from = state.income.length === 0 ? MIN_MONTH : viewMonth;
-      state.income = setScheduled(state.income, from, round2(val));
-      commit("ההכנסה עודכנה");
+    // ---------- קטגוריות ----------
+    function getCategories(type) {
+      return [...DEFAULT_CATEGORIES[type], ...state.customCategories[type]];
+    }
+    function findCat(type, catId) {
+      return getCategories(type).find(c => c.id === catId) || UNKNOWN_CAT;
+    }
+
+    function renderPickers() {
+      $("newCatPreview").textContent = selectedEmoji;
+      $("newCatPreview").style.background = selectedColor;
+      fill($("emojiPicker"), EMOJI_CHOICES.map(em => h("button", {
+        type: "button", class: "emoji-opt" + (em === selectedEmoji ? " selected" : ""), "aria-label": `אייקון ${em}`, "aria-pressed": em === selectedEmoji,
+        onclick: () => { selectedEmoji = em; renderPickers(); $("emojiPicker").querySelector(".selected").focus(); }
+      }, em)));
+      fill($("colorPicker"), COLOR_CHOICES.map(col => h("button", {
+        type: "button", class: "color-opt" + (col === selectedColor ? " selected" : ""), style: `background:${col}`, "aria-label": `צבע ${col}`, "aria-pressed": col === selectedColor,
+        onclick: () => { selectedColor = col; renderPickers(); $("colorPicker").querySelector(".selected").focus(); }
+      })));
+    }
+
+    function openNewCatModal() {
+      selectedEmoji = EMOJI_CHOICES[0];
+      selectedColor = COLOR_CHOICES[5];
+      $("newCatName").value = "";
+      $("catTitle").textContent = { expenses: "קטגוריית הוצאה חדשה", fixed: "הוצאה קבועה חדשה", income: "קטגוריית הכנסה חדשה" }[activeTab];
+      clearErrors("catForm", "catError");
+      renderPickers();
+      openModal("newCatModal", "#newCatName");
+    }
+
+    $("catForm").addEventListener("submit", e => {
+      e.preventDefault();
+      clearErrors("catForm", "catError");
+      const name = cleanText($("newCatName").value, 40);
+      if (!name) return fail("catError", "newCatName", "יש להזין שם לקטגוריה.");
+      if (getCategories(activeTab).some(c => c.name === name)) return fail("catError", "newCatName", "כבר קיימת קטגוריה בשם הזה.");
+      state.customCategories[activeTab].push({ id: "c" + newId(), name, icon: selectedEmoji, color: selectedColor });
+      closeModal("newCatModal");
+      commit("הקטגוריה נוספה ✓");
     });
 
-    // הוצאות
-    const defaultDate = () => (viewMonth === currentMonth() ? todayStr() : `${viewMonth}-01`);
-
-    function resetExpenseForm() {
-      editingExpense = null;
-      clearErrors($("expenseForm"));
-      $("expenseNote").value = "";
-      $("expenseAmount").value = "";
-      $("expenseDate").value = defaultDate();
-      $("expenseFormTitle").textContent = "הוספת הוצאה";
-      $("expenseSubmit").textContent = "הוסף";
-      $("expenseCancel").hidden = true;
+    // ---------- חישובים ----------
+    const fixedInRange = (f, m) => f.start <= m && (!f.end || m <= f.end);
+    function scheduled(schedule, m) {
+      let val = null;
+      for (const e of schedule) { if (e.from <= m) val = e.amount; else break; }
+      return val;
     }
-
-    function editExpense(e) {
-      resetExpenseForm();
-      editingExpense = e.id;
-      $("categorySelect").value = e.category;
-      $("expenseNote").value = e.note;
-      $("expenseAmount").value = e.amount;
-      $("expenseDate").value = e.date;
-      $("expenseFormTitle").textContent = "עריכת הוצאה";
-      $("expenseSubmit").textContent = "שמור שינויים";
-      $("expenseCancel").hidden = false;
-      $("expenses").scrollIntoView({ behavior: "smooth" });
-      $("expenseAmount").focus({ preventScroll: true });
+    const fixedAmountFor = (f, m) => scheduled(f.amounts, m) ?? f.amounts[0].amount;
+    const paidCount = (f, a, b) => diffMonths(a, b) + 1 - f.skips.filter(m => m >= a && m <= b).length;
+    function endAfter(f, from, count) {
+      let m = from, left = count;
+      for (;;) { if (!f.skips.includes(m) && --left === 0) return m; m = addMonths(m, 1); }
     }
+    const setScheduled = (schedule, from, amount) => [...schedule.filter(e => e.from < from), { from, amount }];
 
-    onSubmit("expenseForm", form => {
-      const amount = readNumber("expenseAmount");
-      const date = $("expenseDate").value;
-      if (!okAmount(amount)) return fail(form, "expenseAmount", "יש להזין סכום גדול מ-0.");
-      if (!isDate(date)) return fail(form, "expenseDate", "יש לבחור תאריך תקין.");
-      const data = { category: $("categorySelect").value, note: cleanText($("expenseNote").value, 80), amount: round2(amount), date };
-      const existing = state.expenses.find(e => e.id === editingExpense);
-      if (existing) Object.assign(existing, data);
-      else state.expenses.push({ id: newId(), ...data });
-      const target = date.slice(0, 7);
-      const moved = target !== viewMonth;
-      if (moved) switchMonth(target);
-      resetExpenseForm();
-      if ($("filterSelect").value && $("filterSelect").value !== data.category) $("filterSelect").value = "";
-      const msg = existing ? "ההוצאה עודכנה" : "ההוצאה נוספה";
-      commit(moved ? `${msg} ב${monthName(target)}` : msg);
-    });
-    $("expenseCancel").addEventListener("click", resetExpenseForm);
-
-    // הוצאות קבועות
-    const FIXED_HINT = "שכר דירה, ביטוחים, מנויים ותשלומים נכנסים אוטומטית לכל חודש, החל מהחודש שמוצג כעת.";
-
-    function resetFixedForm() {
-      editingFixed = null;
-      clearErrors($("fixedForm"));
-      $("fixedNote").value = "";
-      $("fixedAmount").value = "";
-      $("fixedCount").value = "";
-      $("fixedFormTitle").textContent = "הוצאות קבועות";
-      $("fixedHint").textContent = FIXED_HINT;
-      $("fixedCountLabel").textContent = "מספר תשלומים (אופציונלי)";
-      $("fixedSubmit").textContent = "הוסף הוצאה קבועה";
-      $("fixedCancel").hidden = true;
-    }
-
-    const fixedEditFrom = f => (viewMonth > f.start ? viewMonth : f.start);
-
-    function editFixed(f) {
-      resetFixedForm();
-      editingFixed = f.id;
-      const from = fixedEditFrom(f);
-      $("fixedNote").value = f.note;
-      $("fixedCategory").value = f.category;
-      $("fixedAmount").value = fixedAmountFor(f, from);
-      $("fixedCount").value = f.end ? paidCount(f, from, f.end) : "";
-      $("fixedFormTitle").textContent = "עריכת הוצאה קבועה";
-      $("fixedHint").textContent = `שינוי בסכום יחול מ${monthName(from)} והלאה. חודשים קודמים לא ישתנו.`;
-      $("fixedCountLabel").textContent = `תשלומים מ${monthName(from)}`;
-      $("fixedSubmit").textContent = "שמור שינויים";
-      $("fixedCancel").hidden = false;
-      $("fixed").scrollIntoView({ behavior: "smooth" });
-      $("fixedAmount").focus({ preventScroll: true });
-    }
-
-    onSubmit("fixedForm", form => {
-      const note = cleanText($("fixedNote").value, 80);
-      const amount = readNumber("fixedAmount");
-      const count = readNumber("fixedCount");
-      if (!note) return fail(form, "fixedNote", "יש להזין שם להוצאה הקבועה.");
-      if (!okAmount(amount)) return fail(form, "fixedAmount", "יש להזין סכום גדול מ-0.");
-      if (isBadInput("fixedCount") || (count !== null && !okMonths(count))) return fail(form, "fixedCount", `מספר התשלומים צריך להיות מספר שלם בין 1 ל-${MAX_MONTHS}.`);
-      const category = $("fixedCategory").value;
-      const existing = state.fixed.find(f => f.id === editingFixed);
-      if (existing) {
-        const from = fixedEditFrom(existing);
-        existing.note = note;
-        existing.category = category;
-        if (round2(amount) !== fixedAmountFor(existing, from)) existing.amounts = setScheduled(existing.amounts, from, round2(amount));
-        const oldLeft = existing.end ? paidCount(existing, from, existing.end) : null;
-        if (count !== oldLeft) {
-          existing.end = count ? endAfter(existing, from, count) : null;
-          existing.installments = Boolean(count);
-          if (existing.end) existing.skips = existing.skips.filter(m => m <= existing.end);
-        }
-      } else {
-        state.fixed.push({
-          id: newId(), category, note, start: viewMonth,
-          end: count ? addMonths(viewMonth, count - 1) : null,
-          installments: Boolean(count),
-          amounts: [{ from: viewMonth, amount: round2(amount) }],
-          skips: []
-        });
-      }
-      resetFixedForm();
-      commit(existing ? "ההוצאה הקבועה עודכנה" : "ההוצאה הקבועה נוספה");
-    });
-    $("fixedCancel").addEventListener("click", resetFixedForm);
-
-    // יעדים
-    function resetGoalForm() {
-      editingGoal = null;
-      clearErrors($("goalForm"));
-      ["goalName", "goalAmount", "goalMonths", "goalInitial"].forEach(id => { $(id).value = ""; });
-      $("goalFormTitle").textContent = "יעדי חיסכון";
-      $("goalMonthsLabel").textContent = "תוך כמה חודשים";
-      $("goalSubmit").textContent = "שמור יעד";
-      $("goalCancel").hidden = true;
-      fill($("goalPreview"));
-    }
-
-    const goalEditFrom = g => goalAnchor(g, viewMonth);
-
-    function editGoal(g) {
-      resetGoalForm();
-      editingGoal = g.id;
-      $("goalName").value = g.name;
-      $("goalAmount").value = g.target;
-      $("goalInitial").value = g.initial || "";
-      const left = diffMonths(goalEditFrom(g), g.deadline) + 1;
-      $("goalMonths").value = left > 0 ? left : "";
-      $("goalFormTitle").textContent = "עריכת יעד";
-      $("goalMonthsLabel").textContent = `חודשים מ${monthName(goalEditFrom(g))}`;
-      $("goalSubmit").textContent = "שמור שינויים";
-      $("goalCancel").hidden = false;
-      renderGoalPreview();
-      $("goals").scrollIntoView({ behavior: "smooth" });
-      $("goalAmount").focus({ preventScroll: true });
-    }
-
-    function goalFromForm() {
-      const target = readNumber("goalAmount");
-      const months = readNumber("goalMonths");
-      const initial = readNumber("goalInitial");
-      const existing = state.goals.find(g => g.id === editingGoal);
-      const from = existing ? goalEditFrom(existing) : viewMonth;
+    function monthData(m) {
+      const income = state.income.filter(e => e.date.slice(0, 7) === m);
+      const expenses = state.expenses.filter(e => e.date.slice(0, 7) === m);
+      const fixed = state.fixed.filter(f => fixedInRange(f, m));
+      const activeFixed = fixed.filter(f => !f.skips.includes(m));
+      const incomeTotal = sum(income, e => e.amount);
+      const expenseTotal = sum(expenses, e => e.amount);
+      const fixedTotal = sum(activeFixed, f => fixedAmountFor(f, m));
+      const totalExp = round2(expenseTotal + fixedTotal);
+      const deposited = sum(state.savings, s => sum(s.deposits.filter(d => d.month === m), d => d.amount));
+      const byCat = new Map();
+      const add = (type, catId, amount) => {
+        const key = type + ":" + catId;
+        const cat = findCat(type, catId);
+        const row = byCat.get(key) || { name: cat.name, icon: cat.icon, color: cat.color, amount: 0 };
+        row.amount = round2(row.amount + amount);
+        byCat.set(key, row);
+      };
+      expenses.forEach(e => add("expenses", e.catId, e.amount));
+      activeFixed.forEach(f => add("fixed", f.catId, fixedAmountFor(f, m)));
       return {
-        existing, months, initialRaw: initial,
-        goal: {
-          id: existing ? existing.id : "preview",
-          name: cleanText($("goalName").value, 60) || "המטרה שלך",
-          target: target === null ? null : round2(target),
-          initial: initial === null ? 0 : round2(initial),
-          start: existing ? existing.start : viewMonth,
-          deadline: okMonths(months) ? addMonths(from, months - 1) : null,
-          deposits: existing ? existing.deposits : []
-        },
-        from
+        month: m, income, expenses, fixed, incomeTotal, expenseTotal, fixedTotal, totalExp, deposited,
+        balance: round2(incomeTotal - totalExp), afterSavings: round2(incomeTotal - totalExp - deposited),
+        breakdown: [...byCat.values()].sort((a, b) => b.amount - a.amount)
       };
     }
 
+    const savedTotal = s => sum(s.deposits, d => d.amount);
+
+    function anchorMonth(s, m) {
+      const now = currentMonth();
+      const base = s.start > now ? s.start : now;
+      return m > base ? base : (m < s.start ? s.start : m);
+    }
+
+    // כמה צריך להפקיד בחודש m כדי לעמוד ביעד. בחודשים עתידיים מניחים שההפקדות עד אז יתבצעו לפי התוכנית.
+    function savingPlan(s, m) {
+      const saved = savedTotal(s);
+      const remaining = s.goal > 0 ? Math.max(0, round2(s.goal - saved)) : 0;
+      const deposited = sum(s.deposits.filter(d => d.month === m), d => d.amount);
+      const plan = { saved, remaining, deposited, need: 0, overdue: false, done: s.goal > 0 && remaining === 0, hasPlan: s.goal > 0 && Boolean(s.deadline) };
+      if (!plan.hasPlan || remaining === 0 || m < s.start) return plan;
+      const anchor = anchorMonth(s, m);
+      const before = sum(s.deposits.filter(d => d.month < anchor), d => d.amount);
+      const remainingAtAnchor = Math.max(0, round2(s.goal - before));
+      const monthsLeft = diffMonths(anchor, s.deadline) + 1;
+      plan.monthsLeft = diffMonths(m, s.deadline) + 1;
+      if (monthsLeft <= 0) { plan.overdue = true; plan.need = remaining; return plan; }
+      if (m > s.deadline && anchor <= s.deadline) return plan;
+      if (remainingAtAnchor > 0) plan.need = Math.min(remaining, Math.ceil(remainingAtAnchor / monthsLeft), round2(remaining + deposited));
+      return plan;
+    }
+
+    const totalNeed = (m, excludeId) => sum(state.savings, s => (s.id === excludeId || m < s.start ? 0 : savingPlan(s, m).need));
+
     function feasibility(need, others, data, remaining) {
-      if (data.income === 0) return h("span", {}, "יש להזין הכנסה חודשית כדי לבדוק אם היעד אפשרי ביחס ליתרה הפנויה.");
+      if (data.incomeTotal === 0) return h("span", {}, "יש להוסיף הכנסה לחודש הזה כדי לבדוק אם היעד אפשרי.");
       const available = round2(data.balance - others);
-      const basis = others > 0 ? `היתרה שנשארת אחרי שאר היעדים (${money(available)})` : `היתרה הפנויה (${money(available)})`;
-      if (available >= need) {
-        return h("span", { class: "positive" }, h("strong", {}, "אפשרי! "), `${basis} מכסה את החיסכון החודשי.`);
-      }
-      let advice = remaining ? "כדאי לצמצם הוצאות." : "כדאי להאריך את התקופה של אחד היעדים או לצמצם הוצאות.";
+      const basis = others > 0 ? `היתרה שנשארת אחרי שאר החיסכונות (${money(available)})` : `היתרה הפנויה (${money(available)})`;
+      if (available >= need) return h("span", { class: "positive" }, h("strong", {}, "אפשרי! "), `${basis} מכסה את ההפקדה החודשית.`);
+      let advice = "כדאי לצמצם הוצאות.";
       if (available > 0 && remaining) {
         const n = Math.ceil(remaining / available);
         advice = n <= MAX_MONTHS ? `אפשר לפרוס את היעד על ${monthsText(n)} או לצמצם הוצאות.` : "כדאי להקטין את היעד או לצמצם הוצאות.";
+      } else if (!remaining) {
+        advice = "כדאי להאריך את התקופה של אחד החיסכונות או לצמצם הוצאות.";
       }
       return h("span", { class: "negative" }, h("strong", {}, "צריך התאמה: "), `חסרים ${money(need - available)} בחודש. ${advice}`);
     }
 
-    function renderGoalPreview() {
-      const { goal, months, existing, from, initialRaw } = goalFromForm();
-      if (!okAmount(goal.target) || !okMonths(months) || (initialRaw !== null && !okAmount(initialRaw, true))) {
-        fill($("goalPreview"));
-        return;
-      }
-      const plan = goalPlan(goal, from);
-      if (plan.done) {
-        fill($("goalPreview"), h("div", { class: "goal-result positive" }, "הסכום שכבר נחסך מכסה את כל היעד."));
-        return;
-      }
-      fill($("goalPreview"), h("div", { class: "goal-result" },
-        "כדי להשיג את היעד ", h("strong", {}, goal.name), ` עד ${monthName(goal.deadline)}, צריך לשים בצד `,
-        h("strong", {}, `${money(plan.need)} בחודש`), ".", h("br"),
-        feasibility(plan.need, totalNeed(from, existing && existing.id), monthData(from), plan.remaining)
-      ));
-    }
-    $("goalForm").addEventListener("input", renderGoalPreview);
+    // ---------- הוספה ועריכה ----------
+    const defaultDate = () => (viewMonth === currentMonth() ? todayStr() : `${viewMonth}-01`);
 
-    onSubmit("goalForm", form => {
-      const { goal, months, existing, initialRaw } = goalFromForm();
-      if (!okAmount(goal.target)) return fail(form, "goalAmount", "יש להזין סכום יעד גדול מ-0.");
-      if (!okMonths(months)) return fail(form, "goalMonths", `יש להזין מספר חודשים שלם בין 1 ל-${MAX_MONTHS}.`);
-      if (isBadInput("goalInitial") || (initialRaw !== null && !okAmount(initialRaw, true))) return fail(form, "goalInitial", "הסכום שכבר נחסך צריך להיות 0 ומעלה.");
-      if (existing) Object.assign(existing, goal);
-      else state.goals.push({ ...goal, id: newId() });
-      resetGoalForm();
-      commit(existing ? "היעד עודכן" : "היעד נשמר");
-    });
-    $("goalCancel").addEventListener("click", resetGoalForm);
+    function openEntry(ctx) {
+      entryCtx = ctx;
+      clearErrors("entryForm", "entryError");
+      const isFixed = ctx.kind === "fixed";
+      const cat = ctx.kind === "deposit" ? null : ctx.cat;
+      $("entryIcon").textContent = cat ? cat.icon : "🏦";
+      $("entryIcon").style.background = cat ? cat.color : (ctx.saving.color || "#0369a1");
+      const title = cat ? cat.name : ctx.saving.name;
+      $("entryTitle").textContent = ctx.kind === "deposit" ? (ctx.deposit ? "עריכת הפקדה" : `הפקדה ל${title}`) : (ctx.entry || ctx.fixed ? "עריכת " : "") + title;
+      $("countField").hidden = !isFixed;
+      $("dateField").hidden = isFixed || ctx.kind === "deposit";
+      $("locationField").hidden = isFixed || ctx.kind === "deposit";
+      $("locationLabel").textContent = ctx.kind === "income" ? "מקור ההכנסה (אופציונלי)" : "איפה / אצל מי (אופציונלי)";
+      $("inputLocation").placeholder = ctx.kind === "income" ? "לדוגמה: שם המעסיק" : "לדוגמה: בורגר סלון / סופר";
+      $("fixedHint").hidden = !isFixed;
 
-    function resetAllForms() {
-      resetExpenseForm();
-      resetFixedForm();
-      resetGoalForm();
-    }
-
-    // ---------- ניווט בין חודשים ----------
-    function switchMonth(m) {
-      if (m < MIN_MONTH || m > MAX_MONTH) return;
-      viewMonth = m;
-      clearErrors($("incomeForm"));
-      resetExpenseForm();
-      if (editingFixed) resetFixedForm();
-      if (editingGoal) resetGoalForm();
-      $("filterSelect").value = "";
-    }
-    function goToMonth(m) {
-      switchMonth(m);
-      render();
-    }
-    $("prevMonth").addEventListener("click", () => goToMonth(addMonths(viewMonth, -1)));
-    $("nextMonth").addEventListener("click", () => goToMonth(addMonths(viewMonth, 1)));
-    $("thisMonth").addEventListener("click", () => goToMonth(currentMonth()));
-    $("monthSelect").addEventListener("change", e => goToMonth(e.target.value));
-
-    function renderNav() {
-      const now = currentMonth();
-      let lo = addMonths(now, -24), hi = addMonths(now, 12);
-      for (const m of [addMonths(viewMonth, -12), ...state.expenses.map(e => e.date.slice(0, 7)), ...state.fixed.map(f => f.start)]) if (m < lo) lo = m;
-      if (addMonths(viewMonth, 12) > hi) hi = addMonths(viewMonth, 12);
-      if (lo < MIN_MONTH) lo = MIN_MONTH;
-      if (hi > MAX_MONTH) hi = MAX_MONTH;
-      const opts = [];
-      for (let m = hi; m >= lo; m = addMonths(m, -1)) {
-        opts.push(h("option", { value: m }, m === now ? `${monthName(m)} (החודש)` : monthName(m)));
-      }
-      fill($("monthSelect"), opts);
-      $("monthSelect").value = viewMonth;
-      $("thisMonth").hidden = viewMonth === now;
-      $("prevMonth").disabled = viewMonth <= MIN_MONTH;
-      $("nextMonth").disabled = viewMonth >= MAX_MONTH;
-      document.querySelectorAll(".month-name").forEach(el => { el.textContent = monthName(viewMonth); });
-    }
-
-    // ---------- תצוגה ----------
-    function setSigned(el, n) {
-      el.textContent = money(n);
-      el.className = "value " + (n > 0 ? "positive" : n < 0 ? "negative" : "");
-    }
-
-    function renderSummary(d, prev) {
-      $("incomeInput").value = scheduled(state.income, viewMonth) ?? "";
-      const later = state.income.find(e => e.from > viewMonth);
-      if (state.income.length === 0) $("incomeHint").textContent = "ההכנסה הראשונה שתוזן תחול על כל החודשים. שינויים בהמשך יחולו מהחודש המוצג והלאה.";
-      else if (later) $("incomeHint").textContent = `עדכון כאן יחול מ${monthName(viewMonth)} והלאה ויחליף את העדכון שנקבע ל${monthName(later.from)}.`;
-      else $("incomeHint").textContent = `עדכון כאן יחול מ${monthName(viewMonth)} והלאה, בלי לשנות חודשים קודמים.`;
-
-      $("totalExpenses").textContent = money(d.total);
-      setSigned($("balance"), d.balance);
-      const ratioEl = $("expenseRatio");
-      if (d.income > 0) {
-        const r = (d.total / d.income) * 100;
-        ratioEl.textContent = `${r.toFixed(1)}%`;
-        ratioEl.className = "value " + (r > 100 ? "negative" : r > 90 ? "warn" : "");
+      if (isFixed) {
+        const f = ctx.fixed;
+        const from = f ? (viewMonth > f.start ? viewMonth : f.start) : viewMonth;
+        $("inputAmount").value = f ? fixedAmountFor(f, from) : "";
+        $("inputCount").value = f && f.end ? paidCount(f, from, f.end) : "";
+        $("countLabel").textContent = f ? `תשלומים מ${monthName(from)}` : "מספר תשלומים (אופציונלי)";
+        $("inputNote").value = f ? (f.location || f.note) : "";
+        $("fixedHint").textContent = f
+          ? `שינוי בסכום יחול מ${monthName(from)} והלאה. חודשים קודמים לא ישתנו.`
+          : `ההוצאה תיכנס אוטומטית לכל חודש החל מ${monthName(viewMonth)}, עד שתפסיקו אותה.`;
+      } else if (ctx.kind === "deposit") {
+        const p = savingPlan(ctx.saving, viewMonth);
+        const suggested = Math.min(p.remaining || Infinity, Math.max(0, round2(p.need - p.deposited)));
+        $("inputAmount").value = ctx.deposit ? ctx.deposit.amount : (isFinite(suggested) && suggested > 0 ? suggested : "");
+        $("inputNote").value = ctx.deposit ? ctx.deposit.note : "";
       } else {
-        ratioEl.textContent = "—";
-        ratioEl.className = "value";
+        const e = ctx.entry;
+        $("inputAmount").value = e ? e.amount : "";
+        $("inputLocation").value = e ? e.location : "";
+        $("inputDate").value = e ? e.date : defaultDate();
+        $("inputNote").value = e ? e.note : "";
       }
-      $("fixedTotal").textContent = money(d.fixedTotal);
-      $("variableTotal").textContent = money(d.variableTotal);
-      $("savedTotal").textContent = money(d.saved);
+      $("saveEntryBtn").textContent = ctx.entry || ctx.fixed || ctx.deposit ? "שמור שינויים" : ctx.kind === "deposit" ? "הפקד" : "שמור";
+      openModal("entryModal", "#inputAmount");
+    }
 
-      const notes = [];
-      if (d.income === 0 && d.total > 0) notes.push(h("p", { class: "note warn" }, "לא הוזנה הכנסה לחודש הזה, ולכן היתרה שלילית."));
-      if (d.saved > 0) {
-        const left = round2(d.balance - d.saved);
-        notes.push(h("p", { class: "note" }, "נשאר אחרי ההפקדות לחיסכון: ", h("strong", { class: left < 0 ? "negative" : "positive" }, money(left))));
-      }
-      if (d.cats.length) {
-        notes.push(h("p", { class: "note" }, "הקטגוריה הגדולה ביותר: ", h("strong", {}, d.cats[0]), ` (${money(d.byCat[d.cats[0]])})`));
-      }
-      if (prev.total > 0 && d.total > 0) {
-        const diff = round2(d.total - prev.total);
-        notes.push(h("p", { class: "note" }, diff === 0
-          ? `ההוצאות זהות ל${monthName(prev.month)}.`
-          : [h("strong", { class: diff > 0 ? "negative" : "positive" }, `${money(Math.abs(diff))} ${diff > 0 ? "יותר" : "פחות"}`), ` בהוצאות לעומת ${monthName(prev.month)} (${pct(Math.abs(diff), prev.total)}%).`]));
-      }
-      if (viewMonth === currentMonth() && d.income > 0 && d.balance - d.saved > 0) {
-        const now = new Date();
-        const daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
-        const pending = sum(state.goals, g => { const p = goalPlan(g, viewMonth); return p.notStarted ? 0 : Math.max(0, p.need - p.deposited); });
-        const free = d.balance - d.saved - pending;
-        if (free > 0) {
-          notes.push(h("p", { class: "note" }, "תקציב יומי עד סוף החודש: ", h("strong", {}, money(Math.floor(free / daysLeft))),
-            ` (${daysLeft === 1 ? "נותר יום אחד" : `נותרו ${daysLeft} ימים`}${pending > 0 ? ", אחרי החיסכון המתוכנן" : ""}).`));
+    $("entryForm").addEventListener("submit", ev => {
+      ev.preventDefault();
+      if (!entryCtx) return;
+      clearErrors("entryForm", "entryError");
+      const amount = readNumber("inputAmount");
+      if (isBadInput("inputAmount") || !okAmount(amount)) return fail("entryError", "inputAmount", "יש להזין סכום גדול מ-0.");
+      const note = cleanText($("inputNote").value, 120);
+      const ctx = entryCtx;
+      let message = "נשמר ✓";
+      let switchTo = null;
+
+      if (ctx.kind === "fixed") {
+        const count = readNumber("inputCount");
+        if (isBadInput("inputCount") || (count !== null && !okMonths(count))) return fail("entryError", "inputCount", `מספר התשלומים צריך להיות מספר שלם בין 1 ל-${MAX_MONTHS}.`);
+        if (ctx.fixed) {
+          const f = ctx.fixed;
+          const from = viewMonth > f.start ? viewMonth : f.start;
+          if (round2(amount) !== fixedAmountFor(f, from)) f.amounts = setScheduled(f.amounts, from, round2(amount));
+          const oldLeft = f.end ? paidCount(f, from, f.end) : null;
+          if (count !== oldLeft) {
+            f.end = count ? endAfter(f, from, count) : null;
+            f.installments = Boolean(count);
+            if (f.end) f.skips = f.skips.filter(m => m <= f.end);
+          }
+          f.location = note;
+          message = "השינויים נשמרו ✓";
+        } else {
+          state.fixed.push({
+            id: newId(), catId: ctx.cat.id, location: note, note: "", start: viewMonth,
+            end: count ? addMonths(viewMonth, count - 1) : null, installments: Boolean(count),
+            amounts: [{ from: viewMonth, amount: round2(amount) }], skips: []
+          });
         }
+      } else if (ctx.kind === "deposit") {
+        if (ctx.deposit) { ctx.deposit.amount = round2(amount); ctx.deposit.note = note; message = "השינויים נשמרו ✓"; }
+        else { ctx.saving.deposits.push({ id: newId(), month: viewMonth, amount: round2(amount), note }); message = `הופקדו ${money(amount)} ✓`; }
+        if (ctx.saving.goal > 0 && savedTotal(ctx.saving) >= ctx.saving.goal) message = `הגעת ליעד "${ctx.saving.name}"! 🎉`;
+      } else {
+        const date = $("inputDate").value;
+        if (!isDate(date)) return fail("entryError", "inputDate", "יש לבחור תאריך תקין.");
+        const data = { amount: round2(amount), location: cleanText($("inputLocation").value, 80), note, date };
+        if (ctx.entry) { Object.assign(ctx.entry, data); message = "השינויים נשמרו ✓"; }
+        else state[ctx.kind].push({ id: newId(), type: ctx.kind, catId: ctx.cat.id, ...data });
+        if (date.slice(0, 7) !== viewMonth) switchTo = date.slice(0, 7);
       }
-      fill($("summaryNotes"), notes);
+      entryCtx = null;
+      closeModal("entryModal");
+      if (switchTo) { viewMonth = switchTo; message = `נשמר ב${monthName(switchTo)} ✓`; }
+      commit(message);
+    });
+
+    // ---------- פירוט ----------
+    function detailRow(label, value) {
+      return h("div", { class: "detail-row" }, h("span", {}, label), h("strong", {}, value));
     }
 
-    function renderExpenses(d) {
-      const filter = $("filterSelect");
-      $("filterWrap").hidden = d.items.length === 0;
-      if (d.items.length === 0) filter.value = "";
-      const items = [...d.variable].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).concat(d.fixed)
-        .filter(e => !filter.value || e.category === filter.value);
-
-      fill($("expenseList"), items.map(e => {
-        const label = e.note || e.category;
-        return h("li", {},
-          h("span", { class: "item-main" },
-            h("strong", {}, label),
-            e.fixed ? h("span", { class: "tag" }, "קבועה") : null,
-            h("span", { class: "item-sub" }, [e.note ? e.category : null, e.fixed ? null : dateText(e.date)].filter(Boolean).join(" · "))
-          ),
-          h("span", { class: "item-side" },
-            h("strong", {}, money(e.amount)),
-            e.fixed
-              ? h("button", { type: "button", class: "btn-link", "aria-label": `${e.installments ? "דחה" : "דלג על"} ${label} החודש`, onclick: () => toggleSkip(e.id) }, e.installments ? "דחה" : "דלג")
-              : [
-                  h("button", { type: "button", class: "btn-link", "aria-label": `ערוך ${label}`, onclick: () => editExpense(e) }, "ערוך"),
-                  h("button", { type: "button", class: "btn-delete", "aria-label": `מחק ${label}`, onclick: () => {
-                    if (editingExpense === e.id) resetExpenseForm();
-                    commitWithUndo("ההוצאה נמחקה", () => { state.expenses = state.expenses.filter(x => x.id !== e.id); });
-                  } }, "✕")
-                ]
-          )
-        );
-      }));
-      $("expenseEmpty").hidden = items.length > 0;
-      $("expenseEmpty").textContent = d.items.length ? "אין הוצאות בקטגוריה הזו בחודש הזה." : "עדיין לא נרשמו הוצאות בחודש הזה.";
+    function setDetailHead(cat, title) {
+      $("detailIcon").textContent = cat.icon;
+      $("detailIcon").style.background = cat.color;
+      $("detailTitle").textContent = title;
     }
-    $("filterSelect").addEventListener("change", () => renderExpenses(monthData(viewMonth)));
 
-    function toggleSkip(id) {
-      const f = state.fixed.find(x => x.id === id);
-      if (!f) return;
+    function toggleSkip(f) {
       const m = viewMonth;
-      // בהוצאה בתשלומים, דילוג דוחה את התשלום בחודש
-      if (editingFixed === f.id) resetFixedForm();
+      const cat = findCat("fixed", f.catId);
       if (f.skips.includes(m)) {
         f.skips = f.skips.filter(x => x !== m);
-        if (f.installments) {
-          f.end = addMonths(f.end, -1);
-          f.skips = f.skips.filter(x => x <= f.end);
-        }
-        commit(`ההוצאה הוחזרה ל${monthName(m)}`);
+        if (f.installments) { f.end = addMonths(f.end, -1); f.skips = f.skips.filter(x => x <= f.end); }
+        commit(`ההוצאה הוחזרה ל${monthName(m)} ✓`);
       } else {
-        commitWithUndo(f.installments ? `התשלום על "${f.note}" נדחה בחודש` : `דילגת על "${f.note}" ב${monthName(m)}`, () => {
+        commitWithUndo(f.installments ? `התשלום על "${cat.name}" נדחה בחודש` : `דילגת על "${cat.name}" ב${monthName(m)}`, () => {
           f.skips.push(m);
           if (f.installments) f.end = addMonths(f.end, 1);
         });
       }
     }
 
-    function renderFixed() {
-      const sorted = [...state.fixed].sort((a, b) => (fixedInRange(b, viewMonth) - fixedInRange(a, viewMonth)) || fixedAmountFor(b, viewMonth) - fixedAmountFor(a, viewMonth));
-      fill($("fixedList"), sorted.map(f => {
+    function openDetail(ctx) {
+      const body = $("detailBody");
+      const actions = [];
+      const btn = (label, cls, fn) => h("button", { type: "button", class: cls, onclick: fn }, label);
+      if (ctx.kind === "fixed") {
+        const f = ctx.fixed;
+        const cat = findCat("fixed", f.catId);
         const active = fixedInRange(f, viewMonth);
         const skipped = active && f.skips.includes(viewMonth);
+        setDetailHead(cat, cat.name);
         let status;
         if (viewMonth < f.start) status = `מתחילה ב${monthName(f.start)}`;
         else if (!active) status = `הסתיימה ב${monthName(f.end)}`;
@@ -1136,230 +1223,396 @@
         else if (f.end) status = `כל חודש עד ${monthName(f.end)}`;
         else status = `כל חודש מאז ${monthName(f.start)}`;
         if (skipped && !f.installments) status += " · דולגה החודש";
-
-        const actions = [];
-        if (active || viewMonth < f.start) actions.push(h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => editFixed(f) }, "ערוך"));
-        if (active) actions.push(h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => toggleSkip(f.id) }, skipped ? "החזר לחודש הזה" : f.installments ? "דחה בחודש" : "דלג החודש"));
-        if (active && viewMonth > f.start) {
-          actions.push(h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => {
-            if (editingFixed === f.id) resetFixedForm();
-            commitWithUndo(`"${f.note}" הופסקה מ${monthName(viewMonth)}`, () => { f.end = addMonths(viewMonth, -1); f.installments = false; });
-          } }, "הפסק מהחודש"));
-        }
-        actions.push(h("button", { type: "button", class: "btn-delete", style: "font-size:0.85rem", "aria-label": `מחק את ${f.note} מכל החודשים`, onclick: () => {
-          if (editingFixed === f.id) resetFixedForm();
-          commitWithUndo(`"${f.note}" נמחקה מכל החודשים`, () => { state.fixed = state.fixed.filter(x => x.id !== f.id); });
-        } }, "מחק לגמרי"));
-
-        return h("li", { class: "stack" + (!active || skipped ? " inactive" : "") },
-          h("span", { class: "item-main" }, h("strong", {}, f.note), h("span", { class: "item-sub" }, `${f.category} · ${status}`)),
-          h("span", { class: "item-side" }, h("strong", {}, money(fixedAmountFor(f, viewMonth)))),
-          h("div", { class: "actions" }, actions)
+        fill(body,
+          detailRow("סכום חודשי", money(fixedAmountFor(f, viewMonth))),
+          detailRow("מצב", status),
+          f.location ? detailRow("הערה", f.location) : null,
+          f.note ? detailRow("פרטים", f.note) : null
         );
-      }));
-      $("fixedEmpty").hidden = state.fixed.length > 0;
-    }
-
-    function bar(value, cls) {
-      return h("div", { class: "bar-track" }, h("div", { class: "bar-fill " + (cls || ""), style: `width:${Math.max(0, Math.min(100, value))}%` }));
-    }
-
-    function renderChart(d, prev) {
-      if (!d.cats.length) {
-        fill($("chartContainer"), h("span", { class: "muted" }, "הוסף הוצאות כדי לראות את ההתפלגות."));
-        return;
-      }
-      fill($("chartContainer"), d.cats.map((cat, i) => {
-        const val = d.byCat[cat];
-        const share = (val / d.total) * 100;
-        const extra = [];
-        if (d.income > 0) extra.push(`${pct(val, d.income)}% מההכנסה`);
-        if (prev.total > 0) {
-          const diff = round2(val - (prev.byCat[cat] || 0));
-          if (diff !== 0) extra.push(`${money(Math.abs(diff))} ${diff > 0 ? "יותר" : "פחות"} מהחודש הקודם`);
-        }
-        return h("div", { class: "bar-row" },
-          h("div", { class: "bar-label" }, h("span", {}, cat), h("span", {}, `${money(val)} (${share < 1 ? "פחות מ-1" : Math.round(share)}%)`)),
-          bar(Math.max(share, 1), i === 0 ? "top" : ""),
-          extra.length ? h("span", { class: "item-sub" }, extra.join(" · ")) : null
-        );
-      }));
-    }
-
-    function renderGoals(d) {
-      const need = totalNeed(viewMonth);
-      if (state.goals.length > 1 && need > 0) {
-        fill($("goalSummary"), h("div", { class: "goal-result" },
-          "סך החיסכון הנדרש לכל היעדים: ", h("strong", {}, `${money(need)} בחודש`), h("br"),
-          feasibility(need, 0, d)));
+        actions.push(btn("ערוך", "btn-accent", () => { closeModal("detailModal"); openEntry({ kind: "fixed", cat, fixed: f }); }));
+        if (active) actions.push(btn(skipped ? "החזר לחודש הזה" : f.installments ? "דחה בחודש" : "דלג החודש", "btn-ghost", () => { closeModal("detailModal"); toggleSkip(f); }));
+        if (active && viewMonth > f.start) actions.push(btn(`הפסק מ${monthName(viewMonth)}`, "btn-ghost", () => {
+          closeModal("detailModal");
+          commitWithUndo(`"${cat.name}" הופסקה ✓`, () => { f.end = addMonths(viewMonth, -1); f.installments = false; });
+        }));
+        actions.push(btn("מחק מכל החודשים", "btn-danger", () => {
+          closeModal("detailModal");
+          askConfirm(`למחוק את "${cat.name}" מכל החודשים, כולל חודשים קודמים?`, "מחק", () =>
+            commitWithUndo("ההוצאה הקבועה נמחקה", () => { state.fixed = state.fixed.filter(x => x.id !== f.id); }));
+        }));
+      } else if (ctx.kind === "deposit") {
+        setDetailHead({ icon: "🏦", color: ctx.saving.color }, ctx.saving.name);
+        fill(body, detailRow("סכום", money(ctx.deposit.amount)), detailRow("חודש", monthName(ctx.deposit.month)), ctx.deposit.note ? detailRow("הערה", ctx.deposit.note) : null);
+        actions.push(btn("ערוך", "btn-accent", () => { closeModal("detailModal"); openEntry({ kind: "deposit", saving: ctx.saving, deposit: ctx.deposit }); }));
+        actions.push(btn("מחק", "btn-danger", () => {
+          closeModal("detailModal");
+          askConfirm("למחוק את ההפקדה הזו?", "מחק", () =>
+            commitWithUndo("ההפקדה נמחקה", () => { ctx.saving.deposits = ctx.saving.deposits.filter(d => d.id !== ctx.deposit.id); }));
+        }));
       } else {
-        fill($("goalSummary"));
-      }
-
-      fill($("goalList"), state.goals.map(g => {
-        const p = goalPlan(g, viewMonth);
-        const progress = Math.min(100, Math.floor((p.saved / g.target) * 100));
-        let status;
-        if (p.done) status = h("p", { class: "note positive" }, h("strong", {}, "היעד הושג! 🎉"));
-        else if (p.overdue) status = h("p", { class: "note negative" }, `מועד היעד (${monthName(g.deadline)}) עבר וחסרים ${money(p.remaining)}. אפשר לערוך את היעד ולקבוע תקופה חדשה.`);
-        else if (p.need === 0) status = h("p", { class: "note" }, `מועד היעד הוא ${monthName(g.deadline)}. לפי התוכנית הוא יושלם לפני החודש המוצג.`);
-        else {
-          const left = Math.max(0, round2(p.need - p.deposited));
-          status = h("div", {},
-            h("p", { class: "note" },
-              p.notStarted ? `מתחיל ב${monthName(g.start)} · ` : `נותרו ${monthsText(p.monthsLeft)} · `,
-              `עד ${monthName(g.deadline)} · נדרש `, h("strong", {}, `${money(p.need)} בחודש`)),
-            p.notStarted ? null : h("p", { class: "note" }, left === 0
-              ? h("span", { class: "positive" }, `ההפקדה החודשית הושלמה (${money(p.deposited)}).`)
-              : p.deposited > 0 ? `הופקדו החודש ${money(p.deposited)}, נותרו עוד ${money(left)}.` : "עדיין לא הופקד כסף החודש."),
-            state.goals.length === 1 && !p.notStarted ? h("p", { class: "note" }, feasibility(p.need, 0, d, p.remaining)) : null
-          );
-        }
-
-        let depositForm = null;
-        if (!p.done) {
-          const inputId = `dep-${g.id}`;
-          const suggested = Math.min(p.remaining, Math.max(0, round2(p.need - p.deposited)));
-          const input = h("input", { type: "number", id: inputId, min: "0", step: "any", inputmode: "decimal", placeholder: "0", value: suggested ? String(suggested) : "" });
-          const err = h("p", { class: "form-error", role: "alert" });
-          depositForm = h("form", { novalidate: true },
-            h("div", { class: "form-row" },
-              h("div", { class: "field" }, h("label", { for: inputId }, `הפקדה ב${monthName(viewMonth)} (₪)`), input),
-              h("button", { type: "submit" }, "הפקד")),
-            err);
-          depositForm.addEventListener("submit", ev => {
-            ev.preventDefault();
-            clearErrors(depositForm);
-            const val = readNumber(inputId);
-            if (!okAmount(val)) return fail(depositForm, inputId, "יש להזין סכום הפקדה גדול מ-0.");
-            g.deposits.push({ id: newId(), month: viewMonth, amount: round2(val) });
-            commit(goalSaved(g) >= g.target ? `הגעת ליעד "${g.name}"! 🎉` : `הופקדו ${money(val)} ל"${g.name}"`);
-          });
-        }
-
-        let history = null;
-        if (g.deposits.length) {
-          history = h("details", { open: openDeposits.has(g.id) },
-            h("summary", {}, `היסטוריית הפקדות (${g.deposits.length})`),
-            h("ul", { class: "expense-list" }, [...g.deposits].sort((a, b) => (a.month < b.month ? 1 : -1)).map(dep => h("li", {},
-              h("span", {}, monthName(dep.month)),
-              h("span", { class: "item-side" }, h("strong", {}, money(dep.amount)),
-                h("button", { type: "button", class: "btn-delete", "aria-label": `מחק הפקדה של ${money(dep.amount)}`, onclick: () =>
-                  commitWithUndo("ההפקדה נמחקה", () => { g.deposits = g.deposits.filter(x => x.id !== dep.id); }) }, "✕"))
-            ))));
-          history.addEventListener("toggle", () => { if (history.open) openDeposits.add(g.id); else openDeposits.delete(g.id); });
-        }
-
-        return h("div", { class: "goal" },
-          h("div", { class: "goal-head" }, h("strong", {}, g.name), h("span", { style: "white-space:nowrap" }, `${progress}%`)),
-          bar((p.saved / g.target) * 100),
-          h("p", { class: "note" }, `נחסכו ${money(p.saved)} מתוך ${money(g.target)}`),
-          status,
-          depositForm,
-          history,
-          h("div", { class: "actions", style: "margin-top:6px" },
-            h("button", { type: "button", class: "btn-small btn-secondary", onclick: () => editGoal(g) }, "ערוך"),
-            h("button", { type: "button", class: "btn-delete", style: "font-size:0.85rem", "aria-label": `מחק את היעד ${g.name}`, onclick: () => {
-              if (editingGoal === g.id) resetGoalForm();
-              commitWithUndo(`היעד "${g.name}" נמחק`, () => { state.goals = state.goals.filter(x => x.id !== g.id); });
-            } }, "מחק"))
+        const e = ctx.entry;
+        const cat = findCat(ctx.kind, e.catId);
+        setDetailHead(cat, cat.name);
+        fill(body,
+          detailRow("סכום", money(e.amount)),
+          detailRow("תאריך", dateText(e.date)),
+          detailRow(ctx.kind === "income" ? "מקור" : "איפה", e.location || "לא צוין"),
+          detailRow("הערה", e.note || "—")
         );
+        actions.push(btn("ערוך", "btn-accent", () => { closeModal("detailModal"); openEntry({ kind: ctx.kind, cat, entry: e }); }));
+        actions.push(btn("מחק", "btn-danger", () => {
+          closeModal("detailModal");
+          askConfirm("למחוק את הרשומה הזו?", "מחק", () =>
+            commitWithUndo("הרשומה נמחקה", () => { state[ctx.kind] = state[ctx.kind].filter(x => x.id !== e.id); }));
+        }));
+      }
+      actions.push(btn("סגור", "btn-ghost", () => closeModal("detailModal")));
+      fill($("detailActions"), actions);
+      openModal("detailModal");
+    }
+
+    // ---------- חיסכון ----------
+    function openSavingModal(saving) {
+      editingSavingId = saving ? saving.id : null;
+      clearErrors("savingForm", "savingError");
+      $("savingTitle").textContent = saving ? "עריכת חיסכון" : "פתח חיסכון חדש";
+      $("savingSubmit").textContent = saving ? "שמור שינויים" : "פתח ושמור";
+      $("savingNameInput").value = saving ? saving.name : "";
+      $("savingGoalInput").value = saving && saving.goal ? saving.goal : "";
+      const from = saving ? anchorMonth(saving, viewMonth) : viewMonth;
+      $("savingMonthsInput").value = saving && saving.deadline ? Math.max(1, diffMonths(from, saving.deadline) + 1) : "";
+      $("savingMonthsLabel").textContent = saving ? `חודשים מ${monthName(from)} (אופציונלי)` : "תוך כמה חודשים (אופציונלי)";
+      renderSavingPreview();
+      openModal("savingModal", "#savingNameInput");
+    }
+
+    function savingDraft() {
+      const existing = state.savings.find(s => s.id === editingSavingId);
+      const goal = readNumber("savingGoalInput");
+      const months = readNumber("savingMonthsInput");
+      const from = existing ? anchorMonth(existing, viewMonth) : viewMonth;
+      return {
+        existing, goal, months, from,
+        saving: {
+          id: existing ? existing.id : "preview", name: cleanText($("savingNameInput").value, 60) || "החיסכון",
+          goal: okAmount(goal) ? round2(goal) : 0, start: existing ? existing.start : viewMonth,
+          deadline: okAmount(goal) && okMonths(months) ? addMonths(from, months - 1) : null,
+          deposits: existing ? existing.deposits : []
+        }
+      };
+    }
+
+    function renderSavingPreview() {
+      const { saving, goal, months, existing, from } = savingDraft();
+      if (!okAmount(goal) || !okMonths(months) || isBadInput("savingMonthsInput")) { fill($("savingPreview")); return; }
+      const p = savingPlan(saving, from);
+      if (p.done) { fill($("savingPreview"), h("div", { class: "goal-result positive" }, "הסכום שכבר נחסך מכסה את כל היעד.")); return; }
+      fill($("savingPreview"), h("div", { class: "goal-result" },
+        h("div", { class: "result-line" }, "כדי להגיע ליעד עד ", h("strong", {}, monthName(saving.deadline)), " צריך להפקיד ", h("strong", {}, `${money(p.need)} בחודש`), "."),
+        h("div", { class: "result-line" }, feasibility(p.need, totalNeed(from, existing && existing.id), monthData(from), p.remaining))
+      ));
+    }
+    $("savingForm").addEventListener("input", renderSavingPreview);
+
+    $("savingForm").addEventListener("submit", ev => {
+      ev.preventDefault();
+      clearErrors("savingForm", "savingError");
+      const { saving, goal, months, existing } = savingDraft();
+      const name = cleanText($("savingNameInput").value, 60);
+      if (!name) return fail("savingError", "savingNameInput", "יש להזין שם לחיסכון.");
+      if (isBadInput("savingGoalInput") || (goal !== null && goal !== 0 && !okAmount(goal))) return fail("savingError", "savingGoalInput", "היעד צריך להיות סכום גדול מ-0, או להישאר ריק.");
+      if (isBadInput("savingMonthsInput") || (months !== null && !okMonths(months))) return fail("savingError", "savingMonthsInput", `מספר החודשים צריך להיות מספר שלם בין 1 ל-${MAX_MONTHS}.`);
+      if (months !== null && !(goal > 0)) return fail("savingError", "savingGoalInput", "כדי לחשב הפקדה חודשית צריך להזין גם יעד.");
+      if (existing) {
+        existing.name = name;
+        existing.goal = goal > 0 ? round2(goal) : 0;
+        existing.deadline = existing.goal && okMonths(months) ? saving.deadline : null;
+      } else {
+        state.savings.push({ ...saving, id: newId(), name, color: SAVING_COLORS[state.savings.length % SAVING_COLORS.length], icon: "🏦" });
+      }
+      closeModal("savingModal");
+      commit(existing ? "השינויים נשמרו ✓" : "החיסכון נפתח ✓");
+    });
+
+    // ---------- תצוגה ----------
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on);
+      });
+      render();
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    function renderNav() {
+      const now = currentMonth();
+      let lo = addMonths(now, -24), hi = addMonths(now, 12);
+      const months = [addMonths(viewMonth, -12), ...state.expenses.map(e => e.date.slice(0, 7)), ...state.income.map(e => e.date.slice(0, 7)), ...state.fixed.map(f => f.start)];
+      for (const m of months) if (isMonth(m) && m < lo) lo = m;
+      if (addMonths(viewMonth, 12) > hi) hi = addMonths(viewMonth, 12);
+      if (lo < MIN_MONTH) lo = MIN_MONTH;
+      if (hi > MAX_MONTH) hi = MAX_MONTH;
+      const opts = [];
+      for (let m = hi; m >= lo; m = addMonths(m, -1)) opts.push(h("option", { value: m }, m === now ? `${monthName(m)} (החודש)` : monthName(m)));
+      fill($("monthSelect"), opts);
+      $("monthSelect").value = viewMonth;
+      $("thisMonth").hidden = viewMonth === now;
+      $("prevMonth").disabled = viewMonth <= MIN_MONTH;
+      $("nextMonth").disabled = viewMonth >= MAX_MONTH;
+    }
+    function goToMonth(m) {
+      if (m < MIN_MONTH || m > MAX_MONTH) return;
+      viewMonth = m;
+      render();
+    }
+    $("prevMonth").addEventListener("click", () => goToMonth(addMonths(viewMonth, -1)));
+    $("nextMonth").addEventListener("click", () => goToMonth(addMonths(viewMonth, 1)));
+    $("thisMonth").addEventListener("click", () => goToMonth(currentMonth()));
+    $("monthSelect").addEventListener("change", e => goToMonth(e.target.value));
+
+    function renderSummary(d, prev) {
+      $("sumIncome").textContent = money(d.incomeTotal);
+      $("sumExpense").textContent = money(d.totalExp);
+      $("sumSaving").textContent = money(d.deposited);
+      const bal = $("sumBalance");
+      bal.textContent = money(d.balance);
+      bal.className = "value " + (d.balance > 0 ? "amount-income" : d.balance < 0 ? "amount-expense" : "");
+      const notes = [];
+      if (d.deposited > 0) notes.push(h("p", {}, "נשאר אחרי ההפקדות לחיסכון: ", h("strong", { class: d.afterSavings < 0 ? "negative" : "positive" }, money(d.afterSavings))));
+      if (d.incomeTotal === 0 && d.totalExp > 0) notes.push(h("p", { class: "warn" }, `לא נוספה הכנסה ל${monthName(viewMonth)}, ולכן היתרה שלילית.`));
+      if (prev.totalExp > 0 && d.totalExp > 0) {
+        const diff = round2(d.totalExp - prev.totalExp);
+        notes.push(h("p", {}, diff === 0 ? `ההוצאות זהות ל${monthName(prev.month)}.`
+          : [h("strong", { class: diff > 0 ? "negative" : "positive" }, `${money(Math.abs(diff))} ${diff > 0 ? "יותר" : "פחות"}`), ` בהוצאות לעומת ${monthName(prev.month)}.`]));
+      }
+      if (viewMonth === currentMonth() && d.incomeTotal > 0 && d.afterSavings > 0) {
+        const now = new Date();
+        const daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
+        const pending = sum(state.savings, s => { const p = savingPlan(s, viewMonth); return Math.max(0, p.need - p.deposited); });
+        const free = round2(d.afterSavings - pending);
+        if (free > 0) notes.push(h("p", {}, "תקציב יומי עד סוף החודש: ", h("strong", {}, money(Math.floor(free / daysLeft))),
+          ` (${daysLeft === 1 ? "נותר יום אחד" : `נותרו ${daysLeft} ימים`}${pending > 0 ? ", אחרי החיסכון המתוכנן" : ""}).`));
+      }
+      fill($("summaryNotes"), notes);
+    }
+
+    function iconButton(cat, onclick) {
+      return h("button", { type: "button", class: "icon-item", onclick },
+        h("div", { class: "icon-circle", style: `background:${cat.color}` }, cat.icon),
+        h("span", { class: "icon-label" }, cat.name));
+    }
+
+    function entryRow(cat, title, sub, amount, amountClass, onclick, inactive) {
+      return h("li", {}, h("button", { type: "button", class: "entry-row" + (inactive ? " inactive" : ""), onclick },
+        h("div", { class: "entry-left" },
+          h("div", { class: "entry-dot", style: `background:${cat.color}`, "aria-hidden": "true" }, cat.icon),
+          h("div", {}, h("div", { class: "entry-title" }, title), sub ? h("div", { class: "entry-sub" }, sub) : null)),
+        h("div", { class: "entry-amount " + amountClass }, money(amount))));
+    }
+
+    function byNewest(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
+
+    function renderEntriesTab(type, d) {
+      const items = [...(type === "income" ? d.income : d.expenses)].sort(byNewest);
+      const amountClass = type === "income" ? "amount-income" : "amount-expense";
+      fill($("tabContent"),
+        h("div", { class: "card" },
+          h("h2", {}, type === "income" ? "הוסף הכנסה" : "הוסף הוצאה (בחר נושא)"),
+          h("div", { class: "icon-grid" },
+            getCategories(type).map(cat => iconButton(cat, () => openEntry({ kind: type, cat }))),
+            h("button", { type: "button", class: "icon-item", onclick: openNewCatModal }, h("div", { class: "icon-circle add-new" }, "+"), h("span", { class: "icon-label" }, "חדש")))),
+        h("div", { class: "card" },
+          h("h2", {}, `${type === "income" ? "הכנסות" : "הוצאות"} ${monthName(viewMonth)}`),
+          items.length
+            ? h("ul", { class: "entry-list" }, items.map(e => {
+                const cat = findCat(type, e.catId);
+                return entryRow(cat, e.location ? `${cat.name} · ${e.location}` : cat.name, [dateText(e.date), e.note].filter(Boolean).join(" · "), e.amount, amountClass,
+                  () => openDetail({ kind: type, entry: e }));
+              }))
+            : h("div", { class: "empty-msg" }, type === "income" ? "אין הכנסות בחודש הזה. לחצו על אייקון כדי להוסיף." : "אין הוצאות בחודש הזה. לחצו על אייקון כדי להוסיף.")));
+    }
+
+    function renderFixedTab(d) {
+      const items = [...d.fixed].sort((a, b) => (a.skips.includes(viewMonth) - b.skips.includes(viewMonth)) || fixedAmountFor(b, viewMonth) - fixedAmountFor(a, viewMonth));
+      const upcoming = state.fixed.filter(f => f.start > viewMonth);
+      const ended = state.fixed.filter(f => f.end && f.end < viewMonth);
+      fill($("tabContent"),
+        h("div", { class: "card" },
+          h("h2", {}, "הוסף הוצאה קבועה"),
+          h("p", { class: "note", style: "margin-top:-6px" }, `ההוצאה תיכנס אוטומטית לכל חודש החל מ${monthName(viewMonth)}.`),
+          h("div", { class: "icon-grid", style: "margin-top:12px" },
+            getCategories("fixed").map(cat => iconButton(cat, () => openEntry({ kind: "fixed", cat }))),
+            h("button", { type: "button", class: "icon-item", onclick: openNewCatModal }, h("div", { class: "icon-circle add-new" }, "+"), h("span", { class: "icon-label" }, "חדש")))),
+        h("div", { class: "card" },
+          h("h2", {}, `הוצאות קבועות ב${monthName(viewMonth)}`),
+          items.length
+            ? h("ul", { class: "entry-list" }, items.map(f => {
+                const cat = findCat("fixed", f.catId);
+                const skipped = f.skips.includes(viewMonth);
+                let status = f.installments ? `תשלום ${paidCount(f, f.start, viewMonth)} מתוך ${paidCount(f, f.start, f.end)}` : f.end ? `עד ${monthName(f.end)}` : "כל חודש";
+                if (skipped) status = f.installments ? "התשלום נדחה" : "דולגה החודש";
+                return entryRow(cat, f.location ? `${cat.name} · ${f.location}` : cat.name, status, fixedAmountFor(f, viewMonth), "amount-expense", () => openDetail({ kind: "fixed", fixed: f }), skipped);
+              }))
+            : h("div", { class: "empty-msg" }, "אין הוצאות קבועות בחודש הזה. לחצו על אייקון כדי להוסיף."),
+          upcoming.length || ended.length
+            ? h("p", { class: "note" }, [upcoming.length ? `${upcoming.length} הוצאות יתחילו בחודשים הבאים` : null, ended.length ? `${ended.length} הוצאות הסתיימו` : null].filter(Boolean).join(" · "))
+            : null));
+    }
+
+    function renderSavingsTab(d) {
+      const need = totalNeed(viewMonth);
+      const totalSaved = sum(state.savings, savedTotal);
+      const planned = state.savings.filter(s => savingPlan(s, viewMonth).need > 0).length;
+      fill($("tabContent"),
+        h("div", { class: "card" },
+          h("div", { class: "card-head" }, h("h2", {}, "החסכונות שלי"), h("button", { type: "button", class: "btn-primary btn-small", onclick: () => openSavingModal(null) }, "+ פתח חיסכון")),
+          state.savings.length ? h("p", { class: "note" }, `סך כל החסכונות: ${money(totalSaved)}`) : h("div", { class: "empty-msg" }, "עדיין לא פתחתם חיסכון. לחצו על \"+ פתח חיסכון\" ובחרו שם."),
+          need > 0 && planned > 1
+            ? h("div", { class: "goal-result" }, h("div", { class: "result-line" }, "סך ההפקדות הנדרשות החודש: ", h("strong", {}, money(need))), h("div", { class: "result-line" }, feasibility(need, 0, d)))
+            : null,
+          state.savings.map(s => {
+            const p = savingPlan(s, viewMonth);
+            const progress = s.goal > 0 ? Math.min(100, Math.floor((p.saved / s.goal) * 100)) : 0;
+            let status = null;
+            if (p.done) status = h("p", { class: "note positive" }, h("strong", {}, "היעד הושג! 🎉"));
+            else if (p.overdue) status = h("p", { class: "note negative" }, `מועד היעד (${monthName(s.deadline)}) עבר וחסרים ${money(p.remaining)}. אפשר לערוך ולקבוע תקופה חדשה.`);
+            else if (p.need > 0) {
+              const left = Math.max(0, round2(p.need - p.deposited));
+              status = h("div", {},
+                h("p", { class: "note" }, `${p.monthsLeft > 0 ? `נותרו ${monthsText(p.monthsLeft)} · ` : ""}עד ${monthName(s.deadline)} · נדרש `, h("strong", {}, `${money(p.need)} בחודש`)),
+                h("p", { class: "note" }, left === 0 ? h("span", { class: "positive" }, `ההפקדה החודשית הושלמה (${money(p.deposited)}).`) : p.deposited > 0 ? `הופקדו החודש ${money(p.deposited)}, נותרו ${money(left)}.` : "עדיין לא הופקד כסף החודש."),
+                planned === 1 ? h("p", { class: "note" }, feasibility(p.need, 0, d, p.remaining)) : null);
+            } else if (s.deadline && s.goal > 0) status = h("p", { class: "note" }, `מועד היעד הוא ${monthName(s.deadline)}.`);
+            const deposits = [...s.deposits].sort((a, b) => (a.month < b.month ? 1 : -1));
+            return h("div", { class: "saving-box" },
+              h("div", { class: "saving-box-top" },
+                h("div", { class: "entry-left" },
+                  h("div", { class: "entry-dot", style: `background:${s.color}`, "aria-hidden": "true" }, s.icon),
+                  h("div", {}, h("div", { class: "entry-title" }, s.name),
+                    h("div", { class: "entry-sub" }, `${money(p.saved)}${s.goal > 0 ? ` מתוך ${money(s.goal)} (${progress}%)` : ""}`))),
+                h("div", { class: "saving-actions" },
+                  h("button", { type: "button", class: "btn-primary btn-small", onclick: () => openEntry({ kind: "deposit", saving: s }) }, "+ הפקד"),
+                  h("button", { type: "button", class: "btn-ghost btn-small", "aria-label": `ערוך את ${s.name}`, onclick: () => openSavingModal(s) }, "ערוך"))),
+              s.goal > 0 ? h("div", { class: "progress-bar" }, h("div", { class: "progress-fill", style: `width:${Math.min(100, (p.saved / s.goal) * 100)}%; background:${s.color}` })) : null,
+              status,
+              deposits.length
+                ? h("details", {}, h("summary", { class: "btn-link" }, `הפקדות (${deposits.length})`),
+                    h("ul", { class: "entry-list" }, deposits.map(dep => entryRow({ icon: "🏦", color: s.color }, monthName(dep.month), dep.note, dep.amount, "amount-saving", () => openDetail({ kind: "deposit", saving: s, deposit: dep })))))
+                : null,
+              h("button", { type: "button", class: "btn-link negative", style: "font-size:0.84rem", onclick: () =>
+                askConfirm(`למחוק את "${s.name}" ואת כל ההפקדות שבו?`, "מחק", () =>
+                  commitWithUndo("החיסכון נמחק", () => { state.savings = state.savings.filter(x => x.id !== s.id); })) }, "מחק חיסכון"));
+          })));
+    }
+
+    function renderBreakdown(d) {
+      if (!d.breakdown.length) { fill($("breakdown"), h("div", { class: "empty-msg" }, "הוסיפו הוצאות כדי לראות לאן הכסף הולך.")); return; }
+      fill($("breakdown"), d.breakdown.map(row => {
+        const share = d.totalExp > 0 ? (row.amount / d.totalExp) * 100 : 0;
+        return h("div", { class: "bar-row" },
+          h("div", { class: "bar-label" },
+            h("span", {}, h("span", { class: "bar-dot", style: `background:${row.color}` }), `${row.icon} ${row.name}`),
+            h("span", {}, `${money(row.amount)} (${share < 1 ? "פחות מ-1" : Math.round(share)}%)`)),
+          h("div", { class: "bar-track" }, h("div", { class: "bar-fill", style: `width:${Math.max(share, 1)}%; background:${row.color}` })));
       }));
     }
 
     // ---------- המלצות ----------
+    const FOOD_OUT = ["food", "burger", "cafe", "delivery"];
+    const RIGID_FIXED = ["rent", "vaad", "loan", "insurance"];
+
     function buildAdvice(d, prev) {
       const tips = [];
       let level = "good";
-      const share = c => (d.byCat[c] || 0) / d.income;
-
-      if (d.income === 0) return { level: "info", tips: ["יש להזין קודם את ההכנסה החודשית נטו כדי לקבל ניתוח מדויק."] };
-      if (d.total === 0) return { level: "info", tips: ["עדיין לא נרשמו הוצאות בחודש הזה. כדאי להוסיף את ההוצאות הקבועות ואת ההוצאות השוטפות כדי לקבל ניתוח."] };
+      if (d.incomeTotal === 0) return { level: "info", tips: ["הוסיפו קודם הכנסה בלשונית \"הכנסות\" כדי לקבל ניתוח מדויק."] };
+      if (d.totalExp === 0) return { level: "info", tips: ["עדיין לא נוספו הוצאות לחודש הזה. הוסיפו את ההוצאות הקבועות והשוטפות כדי לקבל ניתוח."] };
+      const need = totalNeed(viewMonth);
+      const share = amount => amount / d.incomeTotal;
 
       if (d.balance < 0) {
         level = "bad";
-        tips.push(`ההוצאות גבוהות מההכנסה ב-${money(-d.balance)}. מומלץ לעצור הוצאות לא חיוניות עד שהתקציב יתאזן.`);
-        const flex = d.cats.find(c => !RIGID.includes(c));
-        if (flex) tips.push(`המקום הראשון לבדוק קיצוץ הוא "${flex}" (${money(d.byCat[flex])}), הקטגוריה הגדולה ביותר שאפשר להשפיע עליה בטווח הקצר.`);
-        else tips.push("כל ההוצאות החודש הן בתחומים שקשה לצמצם מיד. כדאי לבדוק תנאי הלוואות וביטוחים, ובמידת הצורך לפנות לייעוץ לכלכלת המשפחה.");
-      } else if (d.balance < d.income * 0.1) {
+        tips.push(`ההוצאות גבוהות מההכנסה ב-${money(-d.balance)}. כדאי לעצור הוצאות לא חיוניות עד שהתקציב יתאזן.`);
+        const flex = d.breakdown.find(r => !RIGID_FIXED.some(id => r.name === findCat("fixed", id).name));
+        if (flex) tips.push(`המקום הראשון לבדוק קיצוץ הוא "${flex.name}" (${money(flex.amount)}), ההוצאה הגדולה ביותר שאפשר להשפיע עליה בטווח הקצר.`);
+      } else if (d.balance < d.incomeTotal * 0.1) {
         level = "warn";
-        tips.push(`היתרה הפנויה נמוכה מ-10% מההכנסה. כדי לחסוך 10% (${money(d.income * 0.1)}) צריך לפנות עוד ${money(d.income * 0.1 - d.balance)} בחודש.`);
-      } else if (totalNeed(d.month) > d.balance) {
-        tips.push(`נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.income)}% מההכנסה).`);
+        tips.push(`היתרה הפנויה נמוכה מ-10% מההכנסה. כדי לחסוך 10% (${money(d.incomeTotal * 0.1)}) צריך לפנות עוד ${money(d.incomeTotal * 0.1 - d.balance)} בחודש.`);
+      } else if (need > d.afterSavings) {
+        tips.push(`נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.incomeTotal)}% מההכנסה).`);
       } else {
-        tips.push(`מצוין! נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.income)}% מההכנסה). כדאי להעביר חלק מהסכום אוטומטית לחיסכון בתחילת החודש.`);
+        tips.push(`מצוין! נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.incomeTotal)}% מההכנסה). כדאי להפקיד חלק מהסכום לחיסכון בתחילת החודש.`);
       }
 
-      const specific = tips.length;
-      if (share(HOUSING) > 0.35) tips.push(`הדיור תופס ${pct(d.byCat[HOUSING], d.income)}% מההכנסה, מעל הרף המקובל של כשליש. לפני חידוש חוזה או משכנתא כדאי להשוות חלופות ולבדוק מחזור.`);
-      if (share(FUN) > 0.15) tips.push(`ההוצאה על בילויים ומנויים היא ${pct(d.byCat[FUN], d.income)}% מההכנסה. כדאי לעבור על מנויים קבועים (אפליקציות, סטרימינג, חדר כושר) ולבטל את מה שלא בשימוש.`);
-      if (share(FOOD) > 0.25) tips.push(`ההוצאה על אוכל וקניות היא ${pct(d.byCat[FOOD], d.income)}% מההכנסה. רשימת קניות מראש והפחתת משלוחים יכולות לחסוך מאות שקלים בחודש.`);
-      if (share(CAR) > 0.15) tips.push(`רכב ודלק עולים ${pct(d.byCat[CAR], d.income)}% מההכנסה. כדאי להשוות ביטוחי רכב ולבדוק אם חלק מהנסיעות אפשר לעשות בתחבורה ציבורית.`);
-      if (share(INSURANCE) > 0.2) tips.push(`ביטוחים והלוואות תופסים ${pct(d.byCat[INSURANCE], d.income)}% מההכנסה. כדאי לבדוק כפל ביטוחים ב"הר הביטוח" ולתעדף החזר של ההלוואה עם הריבית הגבוהה ביותר.`);
-      if (share(OTHER) > 0.15) tips.push(`${money(d.byCat[OTHER])} נרשמו תחת "אחר". שיוך לקטגוריה מוגדרת יעזור להבין לאן הכסף הולך.`);
-      if (d.fixedTotal / d.income > 0.6) tips.push(`ההוצאות הקבועות תופסות ${pct(d.fixedTotal, d.income)}% מההכנסה ומשאירות מעט גמישות. כדאי לעבור עליהן אחת אחת.`);
+      const before = tips.length;
+      const catSum = ids => sum(d.expenses.filter(e => ids.includes(e.catId)), e => e.amount);
+      const foodOut = catSum(FOOD_OUT);
+      if (share(foodOut) > 0.15) tips.push(`הוצאתם ${money(foodOut)} על אוכל בחוץ, קפה ומשלוחים (${pct(foodOut, d.incomeTotal)}% מההכנסה). הפחתה קטנה כאן תשאיר יותר כסף בצד.`);
+      const groceries = catSum(["groceries"]);
+      if (share(groceries + foodOut) > 0.25) tips.push(`אוכל וקניות תופסים ${pct(groceries + foodOut, d.incomeTotal)}% מההכנסה. רשימת קניות מראש והשוואת מחירים בין רשתות יכולות לחסוך מאות שקלים בחודש.`);
+      const fixedBy = ids => sum(d.fixed.filter(f => ids.includes(f.catId) && !f.skips.includes(d.month)), f => fixedAmountFor(f, d.month));
+      const housing = fixedBy(["rent", "vaad"]);
+      if (share(housing) > 0.35) tips.push(`דיור וועד בית תופסים ${pct(housing, d.incomeTotal)}% מההכנסה, מעל הרף המקובל של כשליש. לפני חידוש חוזה או משכנתא כדאי להשוות חלופות.`);
+      const subs = fixedBy(["subs", "tv", "gym"]);
+      if (share(subs) > 0.08) tips.push(`מנויים, סטרימינג וחדר כושר עולים ${money(subs)} בחודש. כדאי לבטל את מה שלא בשימוש.`);
+      if (share(d.fixedTotal) > 0.6) tips.push(`ההוצאות הקבועות תופסות ${pct(d.fixedTotal, d.incomeTotal)}% מההכנסה ומשאירות מעט גמישות. כדאי לעבור עליהן אחת אחת.`);
+      const other = catSum(["other_exp"]);
+      if (share(other) > 0.15) tips.push(`${money(other)} נרשמו תחת "אחר". שיוך לקטגוריה מוגדרת יעזור להבין לאן הכסף הולך.`);
 
-      if (prev.total > 0) {
+      if (prev.totalExp > 0) {
         let top = null;
-        for (const c of d.cats) {
-          const diff = round2(d.byCat[c] - (prev.byCat[c] || 0));
-          if (diff > d.income * 0.05 && (!top || diff > top.diff)) top = { c, diff };
+        for (const row of d.breakdown) {
+          const was = prev.breakdown.find(r => r.name === row.name);
+          const diff = round2(row.amount - (was ? was.amount : 0));
+          if (diff > d.incomeTotal * 0.05 && (!top || diff > top.diff)) top = { name: row.name, diff };
         }
-        if (top) tips.push(`ב"${top.c}" ההוצאה עלתה ב-${money(top.diff)} לעומת ${monthName(prev.month)}.`);
+        if (top) tips.push(`ב"${top.name}" ההוצאה עלתה ב-${money(top.diff)} לעומת ${monthName(prev.month)}.`);
       }
-      if (tips.length === specific) tips.push("כדאי להשוות פעם בשנה מחירי סלולר, אינטרנט וביטוחים. זו אחת הדרכים המהירות להוזיל הוצאות קבועות.");
+      if (tips.length === before) tips.push("כדאי להשוות פעם בשנה מחירי סלולר, אינטרנט וביטוחים. זו אחת הדרכים המהירות להוזיל הוצאות קבועות.");
 
-      const need = totalNeed(viewMonth);
       if (need > 0) {
-        if (need > d.balance) {
+        if (need > d.afterSavings) {
           if (level === "good") level = "warn";
-          tips.push(`יעדי החיסכון דורשים ${money(need)} בחודש, ${money(need - d.balance)} יותר מהיתרה הפנויה. אפשר להאריך את התקופה או לתעדף יעד אחד.`);
-        } else {
-          tips.push(`אחרי החיסכון המתוכנן ליעדים (${money(need)}) נשארים ${money(d.balance - need)}.`);
+          tips.push(`החיסכונות עם יעד דורשים עוד ${money(round2(need - d.deposited))} החודש, יותר ממה שנשאר. אפשר להאריך את התקופה או לתעדף יעד אחד.`);
+        } else if (need > d.deposited) {
+          tips.push(`כדי לעמוד ביעדים נשארו להפקיד החודש ${money(round2(need - d.deposited))}.`);
         }
-      } else if (state.goals.length === 0) {
-        tips.push(`עדיין לא הוגדר יעד חיסכון. נקודת פתיחה טובה היא קרן חירום של שלושה חודשי הוצאות, כ-${money(Math.ceil((d.total * 3) / 100) * 100)}.`);
+      } else if (state.savings.length === 0) {
+        tips.push(`עדיין לא נפתח חיסכון. נקודת פתיחה טובה היא קרן חירום של שלושה חודשי הוצאות, כ-${money(Math.ceil((d.totalExp * 3) / 100) * 100)}.`);
       }
       return { level, tips };
     }
 
     function renderAdvice(d, prev) {
       $("adviceBtn").hidden = adviceOpen;
-      if (!adviceOpen) { fill($("adviceContainer")); return; }
+      if (!adviceOpen) { fill($("adviceBox")); return; }
       const { level, tips } = buildAdvice(d, prev);
-      fill($("adviceContainer"), h("div", { class: `advice-box level-${level}` },
+      fill($("adviceBox"), h("div", { class: `advice-box level-${level}` },
         h("strong", {}, `סיכום והמלצות ל${monthName(viewMonth)}:`),
         h("ul", {}, tips.map(t => h("li", {}, t)))));
     }
-    $("adviceBtn").addEventListener("click", () => {
-      adviceOpen = true;
-      renderAdvice(monthData(viewMonth), monthData(addMonths(viewMonth, -1)));
-    });
+    $("adviceBtn").addEventListener("click", () => { adviceOpen = true; render(); });
 
     function renderHistory() {
       const rows = [];
-      for (let i = 0; i < 6; i++) {
-        const m = addMonths(viewMonth, -i);
-        if (m >= MIN_MONTH) rows.push(monthData(m));
-      }
-      const active = rows.filter(r => r.total > 0);
-      if (!active.length) {
-        fill($("historyContainer"), h("span", { class: "muted" }, "ההשוואה תופיע אחרי שיירשמו הוצאות."));
-        return;
-      }
-      const avg = sum(active, r => r.total) / active.length;
-      fill($("historyContainer"),
+      for (let i = 0; i < 6; i++) { const m = addMonths(viewMonth, -i); if (m >= MIN_MONTH) rows.push(monthData(m)); }
+      const active = rows.filter(r => r.totalExp > 0 || r.incomeTotal > 0);
+      if (!active.length) { fill($("historyBox"), h("span", { class: "muted" }, "ההשוואה תופיע אחרי שיתווספו נתונים.")); return; }
+      const withExp = rows.filter(r => r.totalExp > 0);
+      fill($("historyBox"),
         h("table", { class: "history" },
-          h("thead", {}, h("tr", {}, ["חודש", "הוצאות", "יתרה", "חיסכון"].map(t => h("th", { scope: "col" }, t)))),
-          h("tbody", {}, rows.map(r => h("tr", { class: r.month === viewMonth ? "current" : "" },
-            h("td", {}, h("button", { type: "button", class: "btn-link", "aria-label": monthName(r.month), onclick: () => { goToMonth(r.month); $("summary").scrollIntoView({ behavior: "smooth" }); } }, shortMonthFmt.format(monthDate(r.month)))),
-            h("td", {}, r.total ? money(r.total) : "—"),
-            h("td", { class: r.total ? (r.balance < 0 ? "negative" : "positive") : "" }, r.total ? money(r.balance) : "—"),
-            h("td", {}, r.saved ? money(r.saved) : "—")
-          )))),
-        h("p", { class: "note" }, `ממוצע הוצאות חודשי בחודשים עם נתונים: ${money(Math.round(avg))}`)
-      );
+          h("thead", {}, h("tr", {}, ["חודש", "הכנסות", "הוצאות", "יתרה", "חיסכון"].map(t => h("th", { scope: "col" }, t)))),
+          h("tbody", {}, rows.map(r => {
+            const has = r.totalExp > 0 || r.incomeTotal > 0;
+            return h("tr", { class: r.month === viewMonth ? "current" : "" },
+              h("td", {}, h("button", { type: "button", class: "btn-link", "aria-label": monthName(r.month), onclick: () => { goToMonth(r.month); window.scrollTo({ top: 0, behavior: "smooth" }); } }, shortMonthFmt.format(monthDate(r.month)))),
+              h("td", {}, r.incomeTotal ? money(r.incomeTotal) : "—"),
+              h("td", {}, r.totalExp ? money(r.totalExp) : "—"),
+              h("td", { class: has ? (r.balance < 0 ? "negative" : "positive") : "" }, has ? money(r.balance) : "—"),
+              h("td", {}, r.deposited ? money(r.deposited) : "—"));
+          }))),
+        withExp.length ? h("p", { class: "note" }, `ממוצע הוצאות חודשי: ${money(Math.round(sum(withExp, r => r.totalExp) / withExp.length))}`) : null);
     }
 
     function render() {
@@ -1367,11 +1620,10 @@
       const prev = monthData(addMonths(viewMonth, -1));
       renderNav();
       renderSummary(d, prev);
-      renderExpenses(d);
-      renderFixed();
-      renderChart(d, prev);
-      renderGoals(d);
-      renderGoalPreview();
+      if (activeTab === "savings") renderSavingsTab(d);
+      else if (activeTab === "fixed") renderFixedTab(d);
+      else renderEntriesTab(activeTab, d);
+      renderBreakdown(d);
       renderAdvice(d, prev);
       renderHistory();
     }
@@ -1379,8 +1631,7 @@
     // ---------- גיבוי ----------
     $("exportBtn").addEventListener("click", () => {
       $("backupError").textContent = "";
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
       const a = h("a", { href: url, download: `budget-backup-${todayStr()}.json` });
       document.body.append(a);
       a.click();
@@ -1394,40 +1645,24 @@
       $("backupError").textContent = "";
       if (!file) return;
       let parsed = null;
-      try {
-        if (file.size <= 5 * 1024 * 1024) parsed = normalize(JSON.parse(await file.text()));
-      } catch (err) { parsed = null; }
-      if (!parsed) {
-        $("backupError").textContent = "הקובץ שנבחר אינו קובץ גיבוי תקין של האפליקציה.";
-        return;
-      }
-      commitWithUndo("הנתונים שוחזרו מהגיבוי", () => {
-        state = parsed;
-        resetAllForms();
-        showBanner("");
-      });
+      try { if (file.size <= 5 * 1024 * 1024) parsed = normalize(JSON.parse(await file.text())); } catch (err) { parsed = null; }
+      if (!parsed) { $("backupError").textContent = "הקובץ שנבחר אינו קובץ גיבוי תקין של האפליקציה."; return; }
+      askConfirm("השחזור יחליף את כל הנתונים ששמורים כעת בדפדפן. להמשיך?", "שחזר", () =>
+        commitWithUndo("הנתונים שוחזרו מהגיבוי", () => { state = parsed; showBanner(""); }));
     });
 
-    // סנכרון בין לשוניות פתוחות
     window.addEventListener("storage", e => {
       if (e.key !== STORAGE_KEY) return;
       state = emptyState();
       loadState();
       hideToast();
-      resetAllForms();
       render();
     });
 
     // ---------- אתחול ----------
-    const catOptions = () => CATEGORIES.map(c => h("option", { value: c }, c));
-    fill($("categorySelect"), catOptions());
-    fill($("fixedCategory"), catOptions());
-    fill($("filterSelect"), h("option", { value: "" }, "כל הקטגוריות"), catOptions());
-    $("categorySelect").value = FOOD;
-    $("expenseDate").min = `${MIN_MONTH}-01`;
-    $("expenseDate").max = `${MAX_MONTH}-31`;
+    $("inputDate").min = `${MIN_MONTH}-01`;
+    $("inputDate").max = `${MAX_MONTH}-31`;
     loadState();
-    resetAllForms();
     render();
   </script>
 </body>
