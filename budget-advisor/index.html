@@ -327,6 +327,16 @@
     .check { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; font-size: 0.9rem; cursor: pointer; }
     .check input { width: 20px; height: 20px; min-height: 0; margin: 0; }
     .section-label { margin: 14px 0 4px; font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+    .ledger-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 4px; border: none; border-bottom: 1px solid var(--border); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+    .ledger-main { flex: 1; min-width: 0; }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-date { font-size: 0.78rem; color: var(--muted); }
+    .ledger-amt { font-weight: 700; white-space: nowrap; }
+    .ledger-bal { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 500; text-align: end; }
+    .advice-sec { margin-top: 10px; }
+    .advice-sec h3 { margin: 0 0 4px; font-size: 0.95rem; color: var(--primary); }
+    .advice-sec ul { margin: 0; padding-right: 18px; }
+    .advice-sec li + li { margin-top: 4px; }
     .data-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .data-actions button { flex: 1 1 140px; }
 
@@ -677,6 +687,7 @@
     let viewMonth = currentMonth();
     let activeTab = "expenses";
     let adviceOpen = false;
+    let ledgerOpen = false;
     let entryCtx = null;
     let editingSavingId = null;
     let selectedEmoji = EMOJI_CHOICES[0];
@@ -1129,7 +1140,7 @@
       $("repeatField").hidden = ctx.kind !== "income" || Boolean(ctx.entry);
       $("inputRepeat").checked = false;
       $("locationLabel").textContent = ctx.kind === "income" ? "מקור ההכנסה (אופציונלי)" : "איפה / אצל מי (אופציונלי)";
-      $("inputLocation").placeholder = ctx.kind === "income" ? "לדוגמה: שם המעסיק" : "לדוגמה: בורגר סלון / סופר";
+      $("inputLocation").placeholder = ctx.kind === "income" ? "לדוגמה: שם בית העסק" : "לדוגמה: בורגר סלון / סופר";
       $("fixedHint").hidden = !isFixed;
 
       if (isFixed) {
@@ -1418,9 +1429,10 @@
 
     // ---------- תצוגה ----------
     function switchTab(tab) {
-      activeTab = tab;
+      if (tab === activeTab) ledgerOpen = !ledgerOpen;
+      else { activeTab = tab; ledgerOpen = false; }
       document.querySelectorAll(".tab-btn").forEach(b => {
-        const on = b.dataset.tab === tab;
+        const on = b.dataset.tab === activeTab;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on);
       });
@@ -1651,41 +1663,62 @@
     const RIGID_FIXED = ["rent", "vaad", "loan", "insurance"];
 
     function buildAdvice(d, prev) {
-      const tips = [];
+      const books = [];
+      const advisor = [];
       let level = "good";
-      if (d.incomeTotal === 0) return { level: "info", tips: ["הוסיפו קודם הכנסה בלשונית \"הכנסות\" כדי לקבל ניתוח מדויק."] };
-      if (d.totalExp === 0) return { level: "info", tips: ["עדיין לא נוספו הוצאות לחודש הזה. הוסיפו את ההוצאות הקבועות והשוטפות כדי לקבל ניתוח."] };
+      if (d.incomeTotal === 0) {
+        return { level: "info", books: ["אין הכנסה רשומה לחודש הזה, ולכן אי אפשר לסגור את התזרים. הוסיפו הכנסה או סמנו משכורת כחוזרת."], advisor: [] };
+      }
+      if (d.totalExp === 0) {
+        return { level: "info", books: [`נרשמה הכנסה של ${money(d.incomeTotal)} ועדיין אין הוצאות. בלי הוצאות אי אפשר לבדוק אם התקציב מאוזן.`], advisor: [] };
+      }
+
       const need = totalNeed(viewMonth);
       const share = amount => amount / d.incomeTotal;
+      const savedAll = sum(state.savings, savedTotal);
+      const emergencyTarget = Math.ceil((d.totalExp * 3) / 100) * 100;
+      const savingsRate = pct(Math.max(0, d.balance), d.incomeTotal);
+
+      books.push(`הכנסות ${money(d.incomeTotal)}, הוצאות ${money(d.totalExp)} (מתוכן קבועות ${money(d.fixedTotal)} ומשתנות ${money(d.expenseTotal)}), יתרה ${money(d.balance)}.`);
+      books.push(`הופקד לחיסכון החודש ${money(d.deposited)}. אחרי ההפקדות נשארו ${money(d.afterSavings)}.`);
+      books.push(`שיעור החיסכון מהיתרה: ${savingsRate}% מההכנסה. יעד מקובל הוא לפחות 10%, וכדאי לשאוף ל-20% אם ההוצאות הקבועות מאפשרות.`);
+      if (prev.incomeTotal > 0 || prev.totalExp > 0) {
+        books.push(`לעומת ${monthName(prev.month)}: הכנסות ${money(prev.incomeTotal)}, הוצאות ${money(prev.totalExp)}, יתרה ${money(prev.balance)}.`);
+      }
+      if (d.breakdown.length) {
+        books.push(`ההוצאה הגדולה ביותר: ${d.breakdown[0].name}, ${money(d.breakdown[0].amount)} (${pct(d.breakdown[0].amount, d.totalExp)}% מההוצאות).`);
+      }
 
       if (d.balance < 0) {
         level = "bad";
-        tips.push(`ההוצאות גבוהות מההכנסה ב-${money(-d.balance)}. כדאי לעצור הוצאות לא חיוניות עד שהתקציב יתאזן.`);
+        advisor.push(`החודש בגירעון של ${money(-d.balance)}. קודם עוצרים הוצאות שאפשר לדחות, ורק אחר כך נוגעים בהתחייבויות קבועות.`);
         const flex = d.breakdown.find(r => !RIGID_FIXED.some(id => r.name === findCat("fixed", id).name));
-        if (flex) tips.push(`המקום הראשון לבדוק קיצוץ הוא "${flex.name}" (${money(flex.amount)}), ההוצאה הגדולה ביותר שאפשר להשפיע עליה בטווח הקצר.`);
+        if (flex) advisor.push(`המקום הראשון לבדיקה הוא "${flex.name}" (${money(flex.amount)}), כי שם אפשר לקצץ כבר החודש.`);
       } else if (d.balance < d.incomeTotal * 0.1) {
         level = "warn";
-        tips.push(`היתרה הפנויה נמוכה מ-10% מההכנסה. כדי לחסוך 10% (${money(d.incomeTotal * 0.1)}) צריך לפנות עוד ${money(d.incomeTotal * 0.1 - d.balance)} בחודש.`);
-      } else if (d.afterSavings < 0 || need > d.afterSavings) {
-        tips.push(`אחרי ההוצאות וההפקדות נשארו ${money(d.afterSavings)} (${pct(d.balance, d.incomeTotal)}% מההכנסה נשארו לפני החיסכון).`);
+        advisor.push(`היתרה נמוכה מ-10% מההכנסה. כדי להגיע לחיסכון של ${money(d.incomeTotal * 0.1)} צריך לפנות עוד ${money(d.incomeTotal * 0.1 - d.balance)}.`);
+      } else if (d.afterSavings < 0) {
+        level = "warn";
+        advisor.push(`ההפקדות לחיסכון גבוהות ממה שנשאר אחרי ההוצאות ב-${money(-d.afterSavings)}. כדאי להקטין הפקדה או הוצאה, כדי לא להיכנס למינוס.`);
       } else {
-        tips.push(`מצוין! נשארו ${money(d.afterSavings)} אחרי ההוצאות וההפקדות. כדאי להפקיד חלק מהסכום לחיסכון בתחילת החודש.`);
+        advisor.push(`אחרי ההוצאות וההפקדות נשארו ${money(d.afterSavings)}. אם הסכום לא מיועד להוצאה קרובה, כדאי להעביר אותו לחיסכון בתחילת החודש ולא בסופו.`);
       }
 
-      const before = tips.length;
       const catSum = ids => sum(d.expenses.filter(e => ids.includes(e.catId)), e => e.amount);
       const foodOut = catSum(FOOD_OUT);
-      if (share(foodOut) > 0.15) tips.push(`הוצאתם ${money(foodOut)} על אוכל בחוץ, קפה ומשלוחים (${pct(foodOut, d.incomeTotal)}% מההכנסה). הפחתה קטנה כאן תשאיר יותר כסף בצד.`);
+      if (share(foodOut) > 0.15) advisor.push(`אוכל בחוץ, קפה ומשלוחים: ${money(foodOut)} (${pct(foodOut, d.incomeTotal)}% מההכנסה). מעל 15% זה סעיף שאפשר לצמצם בלי לפגוע בהוצאות הבסיס.`);
       const groceries = catSum(["groceries"]);
-      if (share(groceries + foodOut) > 0.25) tips.push(`אוכל וקניות תופסים ${pct(groceries + foodOut, d.incomeTotal)}% מההכנסה. רשימת קניות מראש והשוואת מחירים בין רשתות יכולות לחסוך מאות שקלים בחודש.`);
+      if (share(groceries + foodOut) > 0.25) advisor.push(`אוכל וקניות יחד: ${money(groceries + foodOut)} (${pct(groceries + foodOut, d.incomeTotal)}% מההכנסה). רשימת קניות והשוואת רשתות בדרך כלל חוסכות יותר מקיצוץ חד.`);
       const fixedBy = ids => sum(d.fixed.filter(f => ids.includes(f.catId) && !f.skips.includes(d.month)), f => fixedAmountFor(f, d.month));
       const housing = fixedBy(["rent", "vaad"]);
-      if (share(housing) > 0.35) tips.push(`דיור וועד בית תופסים ${pct(housing, d.incomeTotal)}% מההכנסה, מעל הרף המקובל של כשליש. לפני חידוש חוזה או משכנתא כדאי להשוות חלופות.`);
-      const subs = fixedBy(["subs", "tv", "gym"]);
-      if (share(subs) > 0.08) tips.push(`מנויים, סטרימינג וחדר כושר עולים ${money(subs)} בחודש. כדאי לבטל את מה שלא בשימוש.`);
-      if (share(d.fixedTotal) > 0.6) tips.push(`ההוצאות הקבועות תופסות ${pct(d.fixedTotal, d.incomeTotal)}% מההכנסה ומשאירות מעט גמישות. כדאי לעבור עליהן אחת אחת.`);
+      if (share(housing) > 0.35) advisor.push(`דיור וועד בית: ${money(housing)} (${pct(housing, d.incomeTotal)}% מההכנסה). מעל כשליש נשאר פחות מקום לחיסכון ולהפתעות.`);
+      const debt = fixedBy(["loan"]);
+      if (share(debt) > 0.2) advisor.push(`החזרי הלוואות: ${money(debt)} (${pct(debt, d.incomeTotal)}% מההכנסה). כדאי לבדוק איחוד או הקדמת ההחזר של ההלוואה עם הריבית הגבוהה.`);
+      const subs = fixedBy(["subs", "tv", "gym", "phone"]);
+      if (share(subs) > 0.08) advisor.push(`מנויים, תקשורת וחדר כושר: ${money(subs)} בחודש. כדאי לעבור על כל חיוב קבוע ולבטל כפילויות.`);
+      if (share(d.fixedTotal) > 0.6) advisor.push(`ההוצאות הקבועות הן ${pct(d.fixedTotal, d.incomeTotal)}% מההכנסה. כשהחלק הקבוע גבוה, גם קיצוץ קטן בהוצאה משתנה לא מספיק.`);
       const other = catSum(["other_exp"]);
-      if (share(other) > 0.15) tips.push(`${money(other)} נרשמו תחת "אחר". שיוך לקטגוריה מוגדרת יעזור להבין לאן הכסף הולך.`);
+      if (share(other) > 0.15) advisor.push(`${money(other)} רשומים תחת "אחר". בלי שיוך לקטגוריה קשה לראות לאן הכסף יוצא.`);
 
       if (prev.totalExp > 0) {
         let top = null;
@@ -1694,31 +1727,39 @@
           const diff = round2(row.amount - (was ? was.amount : 0));
           if (diff > d.incomeTotal * 0.05 && (!top || diff > top.diff)) top = { name: row.name, diff };
         }
-        if (top) tips.push(`ב"${top.name}" ההוצאה עלתה ב-${money(top.diff)} לעומת ${monthName(prev.month)}.`);
+        if (top) advisor.push(`"${top.name}" עלה ב-${money(top.diff)} לעומת ${monthName(prev.month)}. כדאי לבדוק אם זו הוצאה חד-פעמית או שינוי קבוע.`);
       }
-      if (tips.length === before) tips.push("כדאי להשוות פעם בשנה מחירי סלולר, אינטרנט וביטוחים. זו אחת הדרכים המהירות להוזיל הוצאות קבועות.");
+
+      if (savedAll < emergencyTarget) {
+        advisor.push(`קרן חירום: יש ${money(savedAll)} מתוך יעד של כ-${money(emergencyTarget)}, שלושה חודשי הוצאות. עד שהקרן מלאה, עדיף להפנות אליה את רוב החיסכון.`);
+      } else {
+        advisor.push(`החיסכון הכולל (${money(savedAll)}) כבר מכסה כשלושה חודשי הוצאות. מעבר לזה אפשר לחלק בין יעדים לפי מועד.`);
+      }
 
       if (need > 0) {
-        const stillNeeded = need;
-        if (stillNeeded > 0 && stillNeeded > d.afterSavings) {
+        if (need > d.afterSavings) {
           if (level === "good") level = "warn";
-          tips.push(`כדי לעמוד ביעדים צריך להפקיד עוד ${money(stillNeeded)} החודש, יותר ממה שנשאר אחרי ההוצאות. אפשר להאריך את התקופה או לתעדף יעד אחד.`);
-        } else if (stillNeeded > 0) {
-          tips.push(`כדי לעמוד ביעדים נשארו להפקיד החודש ${money(stillNeeded)}.`);
+          advisor.push(`כדי לעמוד ביעדים חסרים עוד ${money(need)} להפקדה החודש, יותר ממה שנשאר. אפשר להאריך תקופה או לתעדף יעד אחד.`);
+        } else {
+          advisor.push(`כדי לעמוד ביעדים נשארו להפקיד החודש ${money(need)}.`);
         }
       } else if (state.savings.length === 0) {
-        tips.push(`עדיין לא נפתח חיסכון. נקודת פתיחה טובה היא קרן חירום של שלושה חודשי הוצאות, כ-${money(Math.ceil((d.totalExp * 3) / 100) * 100)}.`);
+        advisor.push("עדיין לא נפתח חיסכון. כדאי לפתוח קודם קרן חירום, ורק אחר כך יעד כמו טיול או רכב.");
       }
-      return { level, tips };
+
+      advisor.push("פעם בשנה כדאי להשוות ביטוחים, סלולר, אינטרנט וריבית על הלוואות. זה חיסכון קבוע בלי לשנות את רמת החיים.");
+      return { level, books, advisor };
     }
 
     function renderAdvice(d, prev) {
       $("adviceBtn").hidden = adviceOpen;
       if (!adviceOpen) { fill($("adviceBox")); return; }
-      const { level, tips } = buildAdvice(d, prev);
+      const { level, books, advisor } = buildAdvice(d, prev);
       fill($("adviceBox"), h("div", { class: `advice-box level-${level}` },
-        h("strong", {}, `סיכום והמלצות ל${monthName(viewMonth)}:`),
-        h("ul", {}, tips.map(t => h("li", {}, t)))));
+        h("strong", {}, `ניתוח ל${monthName(viewMonth)}`),
+        h("div", { class: "advice-sec" }, h("h3", {}, "סיכום חשבונאי"), h("ul", {}, books.map(t => h("li", {}, t)))),
+        advisor.length ? h("div", { class: "advice-sec" }, h("h3", {}, "המלצות"), h("ul", {}, advisor.map(t => h("li", {}, t)))) : null,
+        h("p", { class: "note" }, "הניתוח מבוסס רק על הנתונים שהוזנו, ואינו ייעוץ מוסמך.")));
     }
     $("adviceBtn").addEventListener("click", () => { adviceOpen = true; render(); });
 
@@ -1743,12 +1784,62 @@
         withExp.length ? h("p", { class: "note" }, `ממוצע הוצאות חודשי: ${money(Math.round(sum(withExp, r => r.totalExp) / withExp.length))}`) : null);
     }
 
+    function ledgerItems(d) {
+      const items = [];
+      for (const f of d.recurring) {
+        if (f.skips.includes(viewMonth)) continue;
+        const cat = findCat("income", f.catId);
+        items.push({ date: `${viewMonth}-01`, title: f.location ? `${cat.name} · ${f.location}` : cat.name, kind: "הכנסה קבועה", amount: fixedAmountFor(f, viewMonth), sign: 1, open: () => openDetail({ kind: "recurring", recurring: f }) });
+      }
+      for (const e of d.income) {
+        const cat = findCat("income", e.catId);
+        items.push({ date: e.date, title: e.location ? `${cat.name} · ${e.location}` : cat.name, kind: "הכנסה", amount: e.amount, sign: 1, open: () => openDetail({ kind: "income", entry: e }) });
+      }
+      for (const f of d.fixed) {
+        if (f.skips.includes(viewMonth)) continue;
+        const cat = findCat("fixed", f.catId);
+        items.push({ date: `${viewMonth}-01`, title: f.location ? `${cat.name} · ${f.location}` : cat.name, kind: "הוצאה קבועה", amount: fixedAmountFor(f, viewMonth), sign: -1, open: () => openDetail({ kind: "fixed", fixed: f }) });
+      }
+      for (const e of d.expenses) {
+        const cat = findCat("expenses", e.catId);
+        items.push({ date: e.date, title: e.location ? `${cat.name} · ${e.location}` : cat.name, kind: "הוצאה", amount: e.amount, sign: -1, open: () => openDetail({ kind: "expenses", entry: e }) });
+      }
+      for (const s of state.savings) {
+        for (const dep of s.deposits.filter(x => x.month === viewMonth)) {
+          items.push({ date: `${viewMonth}-01`, title: s.name, kind: "הפקדה לחיסכון", amount: dep.amount, sign: -1, open: () => openDetail({ kind: "deposit", saving: s, deposit: dep }) });
+        }
+      }
+      items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : b.sign - a.sign));
+      return items;
+    }
+
+    function renderLedger(d) {
+      const items = ledgerItems(d);
+      let running = 0;
+      fill($("tabContent"), h("div", { class: "card" },
+        h("h2", {}, `עובר ושב · ${monthName(viewMonth)}`),
+        h("p", { class: "note" }, "כל ההכנסות, ההוצאות וההפקדות של החודש. לחיצה נוספת על הלשונית מחזירה את התפריט."),
+        items.length
+          ? h("div", {}, items.map(item => {
+              running = round2(running + item.sign * item.amount);
+              const day = `${Number(item.date.slice(8))}.${Number(item.date.slice(5, 7))}`;
+              return h("button", { type: "button", class: "ledger-row", onclick: item.open },
+                h("span", { class: "ledger-date" }, day),
+                h("span", { class: "ledger-main" }, h("span", { class: "entry-title" }, item.title), h("span", { class: "entry-sub" }, item.kind)),
+                h("span", { class: "ledger-amt " + (item.sign > 0 ? "amount-income" : item.kind === "הפקדה לחיסכון" ? "amount-saving" : "amount-expense") },
+                  `${item.sign > 0 ? "+" : "−"}${money(item.amount)}`,
+                  h("span", { class: "ledger-bal" }, money(running))));
+            }))
+          : h("div", { class: "empty-msg" }, "אין תנועות בחודש הזה.")));
+    }
+
     function render() {
       const d = monthData(viewMonth);
       const prev = monthData(addMonths(viewMonth, -1));
       renderNav();
       renderSummary(d, prev);
-      if (activeTab === "savings") renderSavingsTab(d);
+      if (ledgerOpen) renderLedger(d);
+      else if (activeTab === "savings") renderSavingsTab(d);
       else if (activeTab === "fixed") renderFixedTab(d);
       else renderEntriesTab(activeTab, d);
       renderBreakdown(d);
