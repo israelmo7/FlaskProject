@@ -1324,6 +1324,44 @@
       }
     }
 
+    function categorySpend(type, catId) {
+      const d = monthData(viewMonth);
+      if (type === "fixed") return sum(d.fixed.filter(f => f.catId === catId && !f.skips.includes(viewMonth)), f => fixedAmountFor(f, viewMonth));
+      return sum(d.expenses.filter(e => e.catId === catId), e => e.amount);
+    }
+
+    function capEditor(type, catId, name) {
+      const key = type + ":" + catId;
+      const cap = state.caps[key];
+      const spent = categorySpend(type, catId);
+      const input = h("input", { type: "number", id: "detailCap", min: "0", step: "any", inputmode: "decimal", value: cap || "", placeholder: "לדוגמה: 800" });
+      const status = h("p", { class: "note" });
+      const refresh = () => {
+        const current = state.caps[key];
+        if (!current) { status.textContent = `הוצאו החודש ${money(spent)} בקטגוריה ${name}.`; return; }
+        const left = round2(current - spent);
+        status.textContent = left < 0 ? `הוצאו ${money(spent)} מתוך ${money(current)}. חריגה של ${money(-left)}.` : `הוצאו ${money(spent)} מתוך ${money(current)}. נשארו ${money(left)}.`;
+        status.className = "note " + (left < 0 ? "negative" : "positive");
+      };
+      refresh();
+      const save = () => {
+        const value = input.value.trim() === "" ? null : Number(input.value);
+        if (value === null || value === 0) delete state.caps[key];
+        else if (validAmount(value)) state.caps[key] = round2(value);
+        else { status.textContent = "התקרה צריכה להיות סכום גדול מ-0."; status.className = "note negative"; return; }
+        persist();
+        render();
+        refresh();
+        toast(value ? `נקבעה תקרה ל${name}` : `התקרה של ${name} הוסרה`);
+      };
+      return h("div", { class: "field", style: "margin-top:12px" },
+        h("label", { for: "detailCap" }, `תקרה לחודש עבור ${name}`),
+        input,
+        h("p", { class: "hint" }, "התקרה חלה על כל ההוצאות בקטגוריה הזו, לא רק על הפריט שנפתח. השאירו ריק כדי לבטל."),
+        status,
+        h("button", { type: "button", class: "btn-secondary btn-small", style: "margin-top:8px", onclick: save }, "שמור תקרה"));
+    }
+
     function openDetail(ctx) {
       const body = $("detailBody");
       const actions = [];
@@ -1345,7 +1383,8 @@
           detailRow("סכום חודשי", money(fixedAmountFor(f, viewMonth))),
           detailRow("מצב", status),
           f.location ? detailRow("הערה", f.location) : null,
-          f.note ? detailRow("פרטים", f.note) : null
+          f.note ? detailRow("פרטים", f.note) : null,
+          capEditor("fixed", f.catId, cat.name)
         );
         actions.push(btn("ערוך", "btn-accent", () => { closeModal("detailModal"); openEntry({ kind: "fixed", cat, fixed: f }); }));
         if (active) actions.push(btn(skipped ? "החזר לחודש הזה" : f.installments ? "דחה בחודש" : "דלג החודש", "btn-ghost", () => { closeModal("detailModal"); toggleSkip(f); }));
@@ -1412,7 +1451,8 @@
           detailRow("סכום", money(e.amount)),
           detailRow("תאריך", dateText(e.date)),
           detailRow(ctx.kind === "income" ? "מקור" : "איפה", e.location || "לא צוין"),
-          detailRow("הערה", e.note || "—")
+          detailRow("הערה", e.note || "—"),
+          ctx.kind === "expenses" ? capEditor("expenses", e.catId, cat.name) : null
         );
         actions.push(btn("ערוך", "btn-accent", () => { closeModal("detailModal"); openEntry({ kind: ctx.kind, cat, entry: e }); }));
         actions.push(btn("מחק", "btn-danger", () => {
