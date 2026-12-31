@@ -337,6 +337,9 @@
     .advice-sec h3 { margin: 0 0 4px; font-size: 0.95rem; color: var(--primary); }
     .advice-sec ul { margin: 0; padding-right: 18px; }
     .advice-sec li + li { margin-top: 4px; }
+    .cap-line { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .cap-line input { max-width: 140px; min-height: 38px; }
+    .cap-line span { font-size: 0.82rem; font-weight: 700; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .chat-log { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; max-height: 360px; overflow-y: auto; }
     .chat-msg { max-width: 92%; padding: 8px 12px; border-radius: 12px; font-size: 0.92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -702,7 +705,8 @@
     const newId = () => `${Date.now().toString(36)}${(idCounter++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
     // ---------- מצב ----------
-    const emptyState = () => ({ version: 5, expenses: [], income: [], recurringIncome: [], fixed: [], savings: [], customCategories: { expenses: [], fixed: [], income: [] } });
+    const emptyState = () => ({ version: 5, expenses: [], income: [], recurringIncome: [], fixed: [], savings: [], caps: {}, customCategories: { expenses: [], fixed: [], income: [] } });
+    let listQuery = "";
     let state = emptyState();
     let viewMonth = currentMonth();
     let activeTab = "expenses";
@@ -759,8 +763,21 @@
         deposits: list(s.deposits).filter(d => isMonth(d.month) && validAmount(num(d.amount))).map(d => ({
           id: cleanId(d.id), month: d.month, amount: round2(num(d.amount)), note: cleanText(d.note ?? d.location, 120),
           date: isDate(d.date) ? d.date : `${d.month}-01`
+        })),
+        withdrawals: list(s.withdrawals).filter(d => isMonth(d.month) && validAmount(num(d.amount))).map(d => ({
+          id: cleanId(d.id), month: d.month, amount: round2(num(d.amount)), note: cleanText(d.note, 120),
+          date: isDate(d.date) ? d.date : `${d.month}-01`
         }))
       };
+    }
+
+    function cleanCaps(raw) {
+      const caps = {};
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return caps;
+      for (const [key, value] of Object.entries(raw)) {
+        if (/^(expenses|fixed):[\w-]{1,63}$/.test(key) && validAmount(num(value))) caps[key] = round2(num(value));
+      }
+      return caps;
     }
 
     function cleanCustom(raw) {
@@ -864,6 +881,7 @@
         s.recurringIncome = list(raw.recurringIncome).map(f => cleanFixed({ ...f, catId: f.catId || "salary" })).filter(Boolean);
         s.fixed = list(raw.fixed).map(cleanFixed).filter(Boolean);
         s.savings = list(raw.savings).map(x => cleanSaving(x, currentMonth()));
+        s.caps = cleanCaps(raw.caps);
         s.customCategories = cleanCustom(raw.customCategories);
         return s;
       }
@@ -1067,12 +1085,12 @@
       const expenseTotal = sum(expenses, e => e.amount);
       const fixedTotal = sum(activeFixed, f => fixedAmountFor(f, m));
       const totalExp = round2(expenseTotal + fixedTotal);
-      const deposited = sum(state.savings, s => sum(s.deposits.filter(d => d.month === m), d => d.amount));
+      const deposited = sum(state.savings, s => round2(sum(s.deposits.filter(d => d.month === m), d => d.amount) - sum((s.withdrawals || []).filter(d => d.month === m), d => d.amount)));
       const byCat = new Map();
       const add = (type, catId, amount) => {
         const key = type + ":" + catId;
         const cat = findCat(type, catId);
-        const row = byCat.get(key) || { name: cat.name, icon: cat.icon, color: cat.color, amount: 0 };
+        const row = byCat.get(key) || { key, name: cat.name, icon: cat.icon, color: cat.color, amount: 0 };
         row.amount = round2(row.amount + amount);
         byCat.set(key, row);
       };
@@ -1090,7 +1108,7 @@
       };
     }
 
-    const savedTotal = s => sum(s.deposits, d => d.amount);
+    const savedTotal = s => round2(sum(s.deposits, d => d.amount) - sum(s.withdrawals || [], d => d.amount));
 
     function anchorMonth(s, m) {
       const now = currentMonth();
@@ -1143,14 +1161,14 @@
       entryCtx = ctx;
       clearErrors("entryForm", "entryError");
       const isFixed = ctx.kind === "fixed";
-      const cat = ctx.kind === "deposit" ? null : ctx.cat;
+      const cat = ctx.kind === "deposit" || ctx.kind === "withdraw" ? null : ctx.cat;
       $("entryIcon").textContent = cat ? cat.icon : "🏦";
       $("entryIcon").style.background = cat ? cat.color : (ctx.saving.color || "#0369a1");
       const title = cat ? cat.name : ctx.saving.name;
-      $("entryTitle").textContent = ctx.kind === "deposit" ? (ctx.deposit ? "עריכת הפקדה" : `הפקדה ל${title}`) : (ctx.entry || ctx.fixed ? "עריכת " : "") + title;
+      $("entryTitle").textContent = ctx.kind === "withdraw" ? (ctx.withdrawal ? "עריכת משיכה" : `משיכה מ${title}`) : ctx.kind === "deposit" ? (ctx.deposit ? "עריכת הפקדה" : `הפקדה ל${title}`) : (ctx.entry || ctx.fixed ? "עריכת " : "") + title;
       $("countField").hidden = !isFixed;
-      $("dateField").hidden = isFixed || ctx.kind === "deposit" || ctx.kind === "recurring";
-      $("locationField").hidden = isFixed || ctx.kind === "deposit" || ctx.kind === "recurring";
+      $("dateField").hidden = isFixed || ctx.kind === "deposit" || ctx.kind === "withdraw" || ctx.kind === "recurring";
+      $("locationField").hidden = isFixed || ctx.kind === "deposit" || ctx.kind === "withdraw" || ctx.kind === "recurring";
       const editingCat = Boolean(ctx.entry || ctx.fixed || ctx.recurring);
       $("categoryField").hidden = !editingCat;
       if (editingCat) {
@@ -1181,6 +1199,11 @@
         $("inputNote").value = f.location || f.note;
         $("fixedHint").hidden = false;
         $("fixedHint").textContent = `שינוי בסכום יחול מ${monthName(from)} והלאה. חודשים קודמים לא ישתנו.`;
+      } else if (ctx.kind === "withdraw") {
+        $("inputAmount").value = ctx.withdrawal ? ctx.withdrawal.amount : "";
+        $("inputNote").value = ctx.withdrawal ? ctx.withdrawal.note : "";
+        $("fixedHint").hidden = false;
+        $("fixedHint").textContent = `אפשר למשוך עד ${money(round2(savedTotal(ctx.saving) + (ctx.withdrawal ? ctx.withdrawal.amount : 0)))}.`;
       } else if (ctx.kind === "deposit") {
         const p = savingPlan(ctx.saving, viewMonth);
         const suggested = Math.min(p.remaining || Infinity, Math.max(0, round2(p.need - p.deposited)));
@@ -1193,7 +1216,7 @@
         $("inputDate").value = e ? e.date : defaultDate();
         $("inputNote").value = e ? e.note : "";
       }
-      $("saveEntryBtn").textContent = ctx.entry || ctx.fixed || ctx.deposit || ctx.recurring ? "שמור שינויים" : ctx.kind === "deposit" ? "הפקד" : "שמור";
+      $("saveEntryBtn").textContent = ctx.entry || ctx.fixed || ctx.deposit || ctx.withdrawal || ctx.recurring ? "שמור שינויים" : ctx.kind === "deposit" ? "הפקד" : ctx.kind === "withdraw" ? "משוך" : "שמור";
       openModal("entryModal", "#inputAmount");
     }
 
@@ -1238,6 +1261,15 @@
         f.location = note;
         if ($("inputCategory").value) f.catId = $("inputCategory").value;
         message = "השינויים נשמרו ✓";
+      } else if (ctx.kind === "withdraw") {
+        const available = round2(savedTotal(ctx.saving) + (ctx.withdrawal ? ctx.withdrawal.amount : 0));
+        if (round2(amount) > available) return fail("entryError", "inputAmount", `אפשר למשוך עד ${money(available)}.`);
+        if (ctx.withdrawal) { ctx.withdrawal.amount = round2(amount); ctx.withdrawal.note = note; message = "השינויים נשמרו ✓"; }
+        else {
+          ctx.saving.withdrawals = ctx.saving.withdrawals || [];
+          ctx.saving.withdrawals.push({ id: newId(), month: viewMonth, amount: round2(amount), note, date: viewMonth === currentMonth() ? todayStr() : `${viewMonth}-01` });
+          message = `נמשכו ${money(amount)} ✓`;
+        }
       } else if (ctx.kind === "deposit") {
         if (ctx.deposit) { ctx.deposit.amount = round2(amount); ctx.deposit.note = note; message = "השינויים נשמרו ✓"; }
         else { ctx.saving.deposits.push({ id: newId(), month: viewMonth, amount: round2(amount), note, date: viewMonth === currentMonth() ? todayStr() : `${viewMonth}-01` }); message = `הופקדו ${money(amount)} ✓`; }
@@ -1354,6 +1386,15 @@
           askConfirm(`למחוק את "${cat.name}" מכל החודשים?`, "מחק", () =>
             commitWithUndo("ההכנסה הקבועה נמחקה", () => { state.recurringIncome = state.recurringIncome.filter(x => x.id !== f.id); }));
         }));
+      } else if (ctx.kind === "withdraw") {
+        setDetailHead({ icon: "🏦", color: ctx.saving.color }, ctx.saving.name);
+        fill(body, detailRow("משיכה", money(ctx.withdrawal.amount)), detailRow("חודש", monthName(ctx.withdrawal.month)), ctx.withdrawal.note ? detailRow("הערה", ctx.withdrawal.note) : null);
+        actions.push(btn("ערוך", "btn-accent", () => { closeModal("detailModal"); openEntry({ kind: "withdraw", saving: ctx.saving, withdrawal: ctx.withdrawal }); }));
+        actions.push(btn("מחק", "btn-danger", () => {
+          closeModal("detailModal");
+          askConfirm("למחוק את המשיכה הזו?", "מחק", () =>
+            commitWithUndo("המשיכה נמחקה", () => { ctx.saving.withdrawals = ctx.saving.withdrawals.filter(x => x.id !== ctx.withdrawal.id); }));
+        }));
       } else if (ctx.kind === "deposit") {
         setDetailHead({ icon: "🏦", color: ctx.saving.color }, ctx.saving.name);
         fill(body, detailRow("סכום", money(ctx.deposit.amount)), detailRow("חודש", monthName(ctx.deposit.month)), ctx.deposit.note ? detailRow("הערה", ctx.deposit.note) : null);
@@ -1451,7 +1492,7 @@
     // ---------- תצוגה ----------
     function switchTab(tab) {
       if (tab === activeTab) ledgerOpen = !ledgerOpen;
-      else { activeTab = tab; ledgerOpen = false; }
+      else { activeTab = tab; ledgerOpen = false; listQuery = ""; }
       document.querySelectorAll(".tab-btn").forEach(b => {
         const on = b.dataset.tab === activeTab;
         b.classList.toggle("active", on);
@@ -1549,12 +1590,18 @@
         const cat = findCat("income", f.catId);
         const skipped = f.skips.includes(viewMonth);
         const status = skipped ? "דולגה החודש" : f.end ? `כל חודש עד ${monthName(f.end)}` : "כל חודש";
-        return entryRow(cat, f.location ? `${cat.name} · ${f.location}` : cat.name, status, fixedAmountFor(f, viewMonth), "amount-income", () => openDetail({ kind: "recurring", recurring: f }), skipped);
+        const title = f.location ? `${cat.name} · ${f.location}` : cat.name;
+        const row = entryRow(cat, title, status, fixedAmountFor(f, viewMonth), "amount-income", () => openDetail({ kind: "recurring", recurring: f }), skipped);
+        row.text = `${title} ${status} ${f.note || ""}`;
+        return row;
       });
       const once = [...d.income].sort(byNewest).map(e => {
         const cat = findCat("income", e.catId);
-        return entryRow(cat, e.location ? `${cat.name} · ${e.location}` : cat.name, [dateText(e.date), e.note].filter(Boolean).join(" · "), e.amount, "amount-income",
+        const title = e.location ? `${cat.name} · ${e.location}` : cat.name;
+        const row = entryRow(cat, title, [dateText(e.date), e.note].filter(Boolean).join(" · "), e.amount, "amount-income",
           () => openDetail({ kind: "income", entry: e }));
+        row.text = `${title} ${e.note}`;
+        return row;
       });
       return [...rows, ...once];
     }
@@ -1572,9 +1619,26 @@
       ];
     }
 
+    function searchField() {
+      const input = h("input", { type: "search", id: "listSearch", placeholder: "חיפוש ברשימה", value: listQuery, "aria-label": "חיפוש ברשימה" });
+      input.addEventListener("input", () => {
+        listQuery = input.value;
+        const pos = input.selectionStart;
+        render();
+        const again = $("listSearch");
+        if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+      });
+      return h("div", { class: "field", style: "margin:8px 0" }, input);
+    }
+
     function renderEntriesTab(type, d) {
       const amountClass = type === "income" ? "amount-income" : "amount-expense";
-      const rows = type === "income" ? incomeRows(d) : [...d.expenses].sort(byNewest).map(e => {
+      const q = listQuery.trim();
+      const match = text => !q || text.includes(q);
+      const rows = type === "income" ? incomeRows(d).filter(row => match(row.text)) : [...d.expenses].sort(byNewest).filter(e => {
+        const cat = findCat(type, e.catId);
+        return match(`${cat.name} ${e.location} ${e.note}`);
+      }).map(e => {
         const cat = findCat(type, e.catId);
         return entryRow(cat, e.location ? `${cat.name} · ${e.location}` : cat.name, [dateText(e.date), e.note].filter(Boolean).join(" · "), e.amount, amountClass,
           () => openDetail({ kind: type, entry: e }));
@@ -1590,9 +1654,10 @@
         h("div", { class: "card" },
           h("h2", {}, `${type === "income" ? "הכנסות" : "הוצאות"} ${monthName(viewMonth)}`),
           canCopy ? h("button", { type: "button", class: "btn-secondary", style: "width:100%;margin-bottom:8px", onclick: copyPrevIncome }, `העתק הכנסות מ${monthName(addMonths(viewMonth, -1))}`) : null,
+          searchField(),
           rows.length
             ? h("ul", { class: "entry-list" }, rows)
-            : h("div", { class: "empty-msg" }, type === "income" ? "אין הכנסות בחודש הזה. לחצו על אייקון כדי להוסיף." : "אין הוצאות בחודש הזה. לחצו על אייקון כדי להוסיף.")));
+            : h("div", { class: "empty-msg" }, q ? "אין תוצאות לחיפוש." : type === "income" ? "אין הכנסות בחודש הזה. לחצו על אייקון כדי להוסיף." : "אין הוצאות בחודש הזה. לחצו על אייקון כדי להוסיף.")));
     }
 
     function renderFixedTab(d) {
@@ -1646,6 +1711,7 @@
                 planned === 1 ? h("p", { class: "note" }, feasibility(Math.max(0, round2(p.need - p.deposited)), 0, d, p.remaining)) : null);
             } else if (s.deadline && s.goal > 0) status = h("p", { class: "note" }, `מועד היעד הוא ${monthName(s.deadline)}.`);
             const deposits = [...s.deposits].sort((a, b) => (a.month < b.month ? 1 : -1));
+            const withdrawals = [...(s.withdrawals || [])].sort((a, b) => (a.month < b.month ? 1 : -1));
             return h("div", { class: "saving-box" },
               h("div", { class: "saving-box-top" },
                 h("div", { class: "entry-left" },
@@ -1654,6 +1720,7 @@
                     h("div", { class: "entry-sub" }, `${money(p.saved)}${s.goal > 0 ? ` מתוך ${money(s.goal)} (${progress}%)` : ""}`))),
                 h("div", { class: "saving-actions" },
                   h("button", { type: "button", class: "btn-primary btn-small", onclick: () => openEntry({ kind: "deposit", saving: s }) }, "+ הפקד"),
+                  h("button", { type: "button", class: "btn-ghost btn-small", onclick: () => openEntry({ kind: "withdraw", saving: s }) }, "משיכה"),
                   h("button", { type: "button", class: "btn-ghost btn-small", "aria-label": `ערוך את ${s.name}`, onclick: () => openSavingModal(s) }, "ערוך"))),
               s.goal > 0 ? h("div", { class: "progress-bar" }, h("div", { class: "progress-fill", style: `width:${Math.min(100, (p.saved / s.goal) * 100)}%; background:${s.color}` })) : null,
               status,
@@ -1661,10 +1728,31 @@
                 ? h("details", {}, h("summary", { class: "btn-link" }, `הפקדות (${deposits.length})`),
                     h("ul", { class: "entry-list" }, deposits.map(dep => entryRow({ icon: "🏦", color: s.color }, monthName(dep.month), dep.note, dep.amount, "amount-saving", () => openDetail({ kind: "deposit", saving: s, deposit: dep })))))
                 : null,
+              withdrawals.length
+                ? h("details", {}, h("summary", { class: "btn-link" }, `משיכות (${withdrawals.length})`),
+                    h("ul", { class: "entry-list" }, withdrawals.map(w => entryRow({ icon: "🏦", color: s.color }, monthName(w.month), w.note, w.amount, "amount-expense", () => openDetail({ kind: "withdraw", saving: s, withdrawal: w })))))
+                : null,
               h("button", { type: "button", class: "btn-link negative", style: "font-size:0.84rem", onclick: () =>
                 askConfirm(`למחוק את "${s.name}" ואת כל ההפקדות שבו?`, "מחק", () =>
                   commitWithUndo("החיסכון נמחק", () => { state.savings = state.savings.filter(x => x.id !== s.id); })) }, "מחק חיסכון"));
           })));
+    }
+
+    function capLine(row) {
+      const cap = state.caps[row.key];
+      const input = h("input", { type: "number", min: "0", step: "any", inputmode: "decimal", value: cap || "", placeholder: "תקרה לחודש", "aria-label": `תקרה ל${row.name}` });
+      const save = () => {
+        const value = input.value.trim() === "" ? null : Number(input.value);
+        if (value === null || value === 0) delete state.caps[row.key];
+        else if (validAmount(value)) state.caps[row.key] = round2(value);
+        else return;
+        commit(value ? `נקבעה תקרה ל${row.name}` : `התקרה של ${row.name} הוסרה`);
+      };
+      input.addEventListener("change", save);
+      const left = cap ? round2(cap - row.amount) : null;
+      return h("div", { class: "cap-line" },
+        input,
+        cap ? h("span", { class: left < 0 ? "negative" : "positive" }, left < 0 ? `חריגה של ${money(-left)}` : `נשארו ${money(left)}`) : null);
     }
 
     function renderBreakdown(d) {
@@ -1675,7 +1763,8 @@
           h("div", { class: "bar-label" },
             h("span", {}, h("span", { class: "bar-dot", style: `background:${row.color}` }), `${row.icon} ${row.name}`),
             h("span", {}, `${money(row.amount)} (${share < 1 ? "פחות מ-1" : Math.round(share)}%)`)),
-          h("div", { class: "bar-track" }, h("div", { class: "bar-fill", style: `width:${Math.max(share, 1)}%; background:${row.color}` })));
+          h("div", { class: "bar-track" }, h("div", { class: "bar-fill", style: `width:${Math.max(share, 1)}%; background:${row.color}` })),
+          capLine(row));
       }));
     }
 
@@ -1909,11 +1998,15 @@
       }
       for (const s of state.savings) {
         for (const dep of s.deposits.filter(x => x.month === viewMonth)) {
-          items.push({ date: `${viewMonth}-01`, title: s.name, kind: "הפקדה לחיסכון", amount: dep.amount, sign: -1, open: () => openDetail({ kind: "deposit", saving: s, deposit: dep }) });
+          items.push({ date: dep.date || `${viewMonth}-01`, title: s.name, kind: "הפקדה לחיסכון", amount: dep.amount, sign: -1, open: () => openDetail({ kind: "deposit", saving: s, deposit: dep }) });
+        }
+        for (const w of (s.withdrawals || []).filter(x => x.month === viewMonth)) {
+          items.push({ date: w.date || `${viewMonth}-01`, title: s.name, kind: "משיכה מחיסכון", amount: w.amount, sign: 1, open: () => openDetail({ kind: "withdraw", saving: s, withdrawal: w }) });
         }
       }
       items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : b.sign - a.sign));
-      return items;
+      const q = listQuery.trim();
+      return q ? items.filter(item => `${item.title} ${item.kind}`.includes(q)) : items;
     }
 
     function renderLedger(d) {
@@ -1922,6 +2015,7 @@
       fill($("tabContent"), h("div", { class: "card" },
         h("h2", {}, `כל התנועות · ${monthName(viewMonth)}`),
         h("p", { class: "note" }, "כל ההכנסות, ההוצאות וההפקדות של החודש. לחיצה נוספת על הלשונית מחזירה את התפריט."),
+        searchField(),
         items.length
           ? h("div", {}, items.map(item => {
               running = round2(running + item.sign * item.amount);
@@ -1929,7 +2023,7 @@
               return h("button", { type: "button", class: "ledger-row", onclick: item.open },
                 h("span", { class: "ledger-date" }, day),
                 h("span", { class: "ledger-main" }, h("span", { class: "entry-title" }, item.title), h("span", { class: "entry-sub" }, item.kind)),
-                h("span", { class: "ledger-amt " + (item.sign > 0 ? "amount-income" : item.kind === "הפקדה לחיסכון" ? "amount-saving" : "amount-expense") },
+                h("span", { class: "ledger-amt " + (item.kind === "משיכה מחיסכון" || item.sign > 0 ? "amount-income" : item.kind === "הפקדה לחיסכון" ? "amount-saving" : "amount-expense") },
                   `${item.sign > 0 ? "+" : "−"}${money(item.amount)}`,
                   h("span", { class: "ledger-bal" }, money(running))));
             }))
