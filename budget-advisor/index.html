@@ -372,9 +372,6 @@
     #toastUndo { background: transparent; color: #6ee7b7; border: none; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 999px; }
     #toast.undoable #toastUndo { pointer-events: auto; }
 
-    .mission h2 { margin-bottom: 6px; }
-    .mission .task { font-size: 1.02rem; font-weight: 700; margin: 0 0 6px; }
-    .mission-status { font-weight: 700; margin: 8px 0 0; }
     footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 18px; }
   </style>
 </head>
@@ -396,7 +393,6 @@
 
     <div id="storageBanner" class="banner" role="alert" hidden></div>
 
-    <section class="card mission" id="missionCard" aria-live="polite"></section>
 
     <div class="summary-grid" aria-live="polite">
       <div class="stat-card"><div class="label">הכנסות</div><div class="value amount-income" id="sumIncome">0 ₪</div></div>
@@ -706,7 +702,7 @@
     const newId = () => `${Date.now().toString(36)}${(idCounter++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
     // ---------- מצב ----------
-    const emptyState = () => ({ version: 5, expenses: [], income: [], recurringIncome: [], fixed: [], savings: [], missions: [], customCategories: { expenses: [], fixed: [], income: [] } });
+    const emptyState = () => ({ version: 5, expenses: [], income: [], recurringIncome: [], fixed: [], savings: [], customCategories: { expenses: [], fixed: [], income: [] } });
     let state = emptyState();
     let viewMonth = currentMonth();
     let activeTab = "expenses";
@@ -868,12 +864,6 @@
         s.recurringIncome = list(raw.recurringIncome).map(f => cleanFixed({ ...f, catId: f.catId || "salary" })).filter(Boolean);
         s.fixed = list(raw.fixed).map(cleanFixed).filter(Boolean);
         s.savings = list(raw.savings).map(x => cleanSaving(x, currentMonth()));
-        s.missions = list(raw.missions).filter(m => isDate(m.week) && typeof m.kind === "string").map(m => ({
-          week: m.week, kind: m.kind, title: cleanText(m.title, 160), target: validAmount(num(m.target), true) ? round2(num(m.target)) : 0,
-          cats: Array.isArray(m.cats) ? m.cats.filter(c => typeof c === "string").slice(0, 8) : [],
-          savingId: typeof m.savingId === "string" ? m.savingId : "",
-          result: m.result === "done" || m.result === "missed" ? m.result : ""
-        }));
         s.customCategories = cleanCustom(raw.customCategories);
         return s;
       }
@@ -1946,105 +1936,10 @@
           : h("div", { class: "empty-msg" }, "אין תנועות בחודש הזה.")));
     }
 
-    function weekStart(dateStr) {
-      const d = new Date(dateStr + "T12:00:00");
-      d.setDate(d.getDate() - d.getDay());
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    }
-    function addDays(dateStr, n) {
-      const d = new Date(dateStr + "T12:00:00");
-      d.setDate(d.getDate() + n);
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    }
-    const inWeek = (date, week) => date >= week && date <= addDays(week, 6);
-
-    function weekSpend(week, cats) {
-      return sum(state.expenses.filter(e => inWeek(e.date, week) && (!cats || cats.includes(e.catId))), e => e.amount);
-    }
-    function weekDeposits(week, savingId) {
-      return sum(state.savings, s => (!savingId || s.id === savingId) ? sum(s.deposits.filter(d => inWeek(d.date || `${d.month}-01`, week)), d => d.amount) : 0);
-    }
-
-    function buildMission(week) {
-      const month = week.slice(0, 7);
-      const d = monthData(month);
-      const food = ["food", "burger", "cafe", "delivery"];
-      if (d.incomeTotal === 0) {
-        return { week, kind: "income", title: "לרשום השבוע את ההכנסה של החודש, כדי שאפשר יהיה לתכנן.", target: 1, cats: [], savingId: "", result: "" };
-      }
-      if (d.balance < 0) {
-        const cap = Math.max(0, Math.round(d.incomeTotal * 0.15));
-        return { week, kind: "spend", title: `השבוע ההוצאות המשתנות לא יעברו ${money(cap)}. קודם יוצאים מהמינוס.`, target: cap, cats: [], savingId: "", result: "" };
-      }
-      const goal = state.savings.find(s => stillToDeposit(s, month) > 0);
-      if (goal) {
-        const weekly = Math.max(1, Math.ceil(stillToDeposit(goal, month) / 4));
-        return { week, kind: "deposit", title: `להפקיד השבוע לפחות ${money(weekly)} ל"${goal.name}".`, target: weekly, cats: [], savingId: goal.id, result: "" };
-      }
-      const foodMonth = sum(d.expenses.filter(e => food.includes(e.catId)), e => e.amount);
-      if (d.incomeTotal > 0 && foodMonth > d.incomeTotal * 0.1) {
-        const cap = Math.max(0, Math.round(foodMonth / 5));
-        return { week, kind: "spend", title: `אוכל בחוץ, קפה ומשלוחים השבוע עד ${money(cap)}.`, target: cap, cats: food, savingId: "", result: "" };
-      }
-      const save = Math.max(1, Math.round(d.incomeTotal * 0.05));
-      return { week, kind: "deposit", title: `להפקיד השבוע לפחות ${money(save)} לחיסכון.`, target: save, cats: [], savingId: "", result: "" };
-    }
-
-    function missionProgress(m) {
-      if (m.kind === "income") {
-        const month = m.week.slice(0, 7);
-        const has = monthData(month).incomeTotal > 0;
-        return { value: has ? 1 : 0, met: has, label: has ? "ההכנסה נרשמה." : "עדיין לא נרשמה הכנסה החודש." };
-      }
-      if (m.kind === "deposit") {
-        const value = weekDeposits(m.week, m.savingId);
-        return { value, met: value >= m.target, label: `הופקדו השבוע ${money(value)} מתוך ${money(m.target)}.` };
-      }
-      const value = weekSpend(m.week, m.cats.length ? m.cats : null);
-      return { value, met: value <= m.target, label: `הוצאו השבוע ${money(value)} מתוך תקרה של ${money(m.target)}.` };
-    }
-
-    function ensureMission() {
-      const week = weekStart(todayStr());
-      let changed = false;
-      for (const m of state.missions) {
-        if (m.week < week && !m.result) {
-          m.result = missionProgress(m).met ? "done" : "missed";
-          changed = true;
-        }
-      }
-      if (!state.missions.some(m => m.week === week)) {
-        state.missions.push(buildMission(week));
-        changed = true;
-      }
-      state.missions = state.missions.slice(-12);
-      if (changed) persist();
-    }
-
-    function renderMission() {
-      ensureMission();
-      const week = weekStart(todayStr());
-      const m = state.missions.find(x => x.week === week);
-      const prev = [...state.missions].reverse().find(x => x.week < week);
-      const p = missionProgress(m);
-      const daysLeft = 7 - new Date(todayStr() + "T12:00:00").getDay();
-      const fillPct = m.kind === "spend" ? Math.min(100, m.target > 0 ? (p.value / m.target) * 100 : 100) : Math.min(100, m.target > 0 ? (p.value / m.target) * 100 : 0);
-      fill($("missionCard"),
-        h("h2", {}, "משימת השבוע"),
-        h("p", { class: "note" }, `השבוע התחיל ביום ראשון. נשארו ${daysLeft === 1 ? "יום אחד" : daysLeft + " ימים"} לעמוד במשימה.`),
-        h("p", { class: "task" }, m.title),
-        h("div", { class: "progress-bar" }, h("div", { class: "progress-fill", style: `width:${fillPct}%; background:${p.met && m.kind !== "spend" || (m.kind === "spend" && p.met) ? "#047857" : "#b45309"}` })),
-        h("p", { class: "note" }, p.label),
-        h("p", { class: "mission-status " + (p.met ? "positive" : "warn") }, p.met ? "כרגע אתם עומדים במשימה." : "עדיין לא עמדתם במשימה."),
-        prev ? h("p", { class: "note" }, prev.result === "done" ? "בשבוע שעבר עמדתם במשימה." : "בשבוע שעבר המשימה לא הושלמה.") : null
-      );
-    }
-
     function render() {
       const d = monthData(viewMonth);
       const prev = monthData(addMonths(viewMonth, -1));
       renderNav();
-      renderMission();
       renderSummary(d, prev);
       if (ledgerOpen) renderLedger(d);
       else if (activeTab === "savings") renderSavingsTab(d);
