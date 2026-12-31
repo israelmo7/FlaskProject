@@ -2,6 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
+
 const PORT = Number(process.env.PORT) || 8000;
 const ROOT = __dirname;
 const MAX_BODY = 20000;
@@ -100,16 +101,11 @@ const server = http.createServer(async (req, res) => {
     send(res, 405, "Method not allowed", "text/plain; charset=utf-8");
     return;
   }
-  const file = url.pathname === "/" ? "/index.html" : url.pathname;
-  const safe = path.normalize(file).replace(/^(\.\.[/\\])+/, "");
-  const full = path.join(ROOT, safe);
-  if (!full.startsWith(ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+  if (url.pathname !== "/" && url.pathname !== "/index.html") {
     send(res, 404, "Not found", "text/plain; charset=utf-8");
     return;
   }
-  const ext = path.extname(full);
-  const type = ext === ".html" ? "text/html; charset=utf-8" : ext === ".js" ? "text/javascript; charset=utf-8" : "application/octet-stream";
-  send(res, 200, fs.readFileSync(full), type);
+  send(res, 200, fs.readFileSync(path.join(ROOT, "index.html")), "text/html; charset=utf-8");
 });
 
 server.listen(PORT, "0.0.0.0", () => {

@@ -1786,7 +1786,7 @@
 
     // ---------- שיחה עם היועץ ----------
     const chatHistory = [];
-    const MONEY_WORDS = ["כסף", "תקציב", "לחסוך", "חיסכון", "מינוס", "הוצאה", "הוצאות", "הכנסה", "משכורת", "חוב", "הלוואה", "יעד", "לבזבז", "בזבוז", "לקצץ", "תשלום", "חשבון", "שכירות", "ריבית", "חירום"];
+    const OFF_TOPIC = ["מזג אוויר", "מזג האוויר", "מתכון", "בדיחה", "סרט", "כדורגל", "חדשות"];
 
     function budgetSnapshot() {
       const d = monthData(viewMonth);
@@ -1808,7 +1808,7 @@
 
     function localReply(question, snap) {
       const q = question.trim();
-      if (!MONEY_WORDS.some(w => q.includes(w))) {
+      if (OFF_TOPIC.some(w => q.includes(w))) {
         return "אני עונה רק על התקציב: חיסכון, יציאה מהמינוס, והתקדמות עם הכסף. נסחו שאלה על ההכנסות, ההוצאות או היעדים של החודש.";
       }
       const lines = [];
