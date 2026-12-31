@@ -1,4 +1,5 @@
 *.json
+!budget-advisor/package.json
 .env/
 /instance/
 *.pyc

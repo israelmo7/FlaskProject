@@ -1,0 +1,7 @@
+{
+  "name": "smart-budget",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
