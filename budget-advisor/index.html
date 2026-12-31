@@ -1817,7 +1817,7 @@
       const items = ledgerItems(d);
       let running = 0;
       fill($("tabContent"), h("div", { class: "card" },
-        h("h2", {}, `עובר ושב · ${monthName(viewMonth)}`),
+        h("h2", {}, `כל התנועות · ${monthName(viewMonth)}`),
         h("p", { class: "note" }, "כל ההכנסות, ההוצאות וההפקדות של החודש. לחיצה נוספת על הלשונית מחזירה את התפריט."),
         items.length
           ? h("div", {}, items.map(item => {
