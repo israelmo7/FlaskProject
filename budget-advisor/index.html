@@ -79,7 +79,7 @@
       border: 1px solid var(--border);
     }
     .stat-card .label { font-size: 0.78rem; color: var(--muted); }
-    .stat-card .value { font-size: 1.15rem; font-weight: 700; margin-top: 3px; overflow-wrap: anywhere; }
+    .stat-card .value { font-size: 1.15rem; font-weight: 700; margin-top: 3px; overflow-wrap: anywhere; unicode-bidi: plaintext; }
 
     .summary-notes { margin: -4px 2px 12px; }
     .summary-notes p { margin: 2px 0; font-size: 0.86rem; color: var(--muted); }
@@ -234,7 +234,8 @@
     :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 
     .saving-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
-    .saving-box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .saving-box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .saving-box .entry-left { flex: 1 1 180px; }
     .saving-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .progress-bar { background: #e2e8f0; height: 8px; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
     .progress-fill { height: 100%; border-radius: 6px; }
@@ -340,7 +341,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
-      z-index: 200;
+      z-index: 90;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1539,7 +1540,7 @@
       } else if (d.balance < d.incomeTotal * 0.1) {
         level = "warn";
         tips.push(`היתרה הפנויה נמוכה מ-10% מההכנסה. כדי לחסוך 10% (${money(d.incomeTotal * 0.1)}) צריך לפנות עוד ${money(d.incomeTotal * 0.1 - d.balance)} בחודש.`);
-      } else if (need > d.afterSavings) {
+      } else if (d.afterSavings < 0 || need > Math.max(d.afterSavings, d.deposited)) {
         tips.push(`נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.incomeTotal)}% מההכנסה).`);
       } else {
         tips.push(`מצוין! נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.incomeTotal)}% מההכנסה). כדאי להפקיד חלק מהסכום לחיסכון בתחילת החודש.`);
@@ -1572,10 +1573,11 @@
       if (tips.length === before) tips.push("כדאי להשוות פעם בשנה מחירי סלולר, אינטרנט וביטוחים. זו אחת הדרכים המהירות להוזיל הוצאות קבועות.");
 
       if (need > 0) {
-        if (need > d.afterSavings) {
+        const stillNeeded = Math.max(0, round2(need - d.deposited));
+        if (stillNeeded > 0 && stillNeeded > d.afterSavings) {
           if (level === "good") level = "warn";
-          tips.push(`החיסכונות עם יעד דורשים עוד ${money(round2(need - d.deposited))} החודש, יותר ממה שנשאר. אפשר להאריך את התקופה או לתעדף יעד אחד.`);
-        } else if (need > d.deposited) {
+          tips.push(`כדי לעמוד ביעדים צריך להפקיד עוד ${money(stillNeeded)} החודש, יותר ממה שנשאר אחרי ההוצאות. אפשר להאריך את התקופה או לתעדף יעד אחד.`);
+        } else if (stillNeeded > 0) {
           tips.push(`כדי לעמוד ביעדים נשארו להפקיד החודש ${money(round2(need - d.deposited))}.`);
         }
       } else if (state.savings.length === 0) {
