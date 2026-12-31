@@ -324,6 +324,9 @@
     table.history th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
     table.history tr.current td { background: #f1f5f9; font-weight: 600; }
 
+    .check { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; font-size: 0.9rem; cursor: pointer; }
+    .check input { width: 20px; height: 20px; min-height: 0; margin: 0; }
+    .section-label { margin: 14px 0 4px; font-size: 0.86rem; font-weight: 700; color: var(--muted); }
     .data-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .data-actions button { flex: 1 1 140px; }
 
@@ -442,10 +445,18 @@
         <label for="inputLocation" id="locationLabel">איפה / אצל מי (אופציונלי)</label>
         <input type="text" id="inputLocation" placeholder="לדוגמה: בורגר סלון / סופר" maxlength="80" />
       </div>
+      <div class="field" id="categoryField" hidden>
+        <label for="inputCategory">קטגוריה</label>
+        <select id="inputCategory"></select>
+      </div>
       <div class="field" id="dateField">
         <label for="inputDate">תאריך</label>
         <input type="date" id="inputDate" />
       </div>
+      <label class="check" id="repeatField" hidden>
+        <input type="checkbox" id="inputRepeat" />
+        <span>חוזרת כל חודש, החל מחודש התאריך</span>
+      </label>
       <div class="field">
         <label for="inputNote">הערה (אופציונלי)</label>
         <input type="text" id="inputNote" placeholder="פרטים נוספים..." maxlength="120" />
@@ -661,7 +672,7 @@
     const newId = () => `${Date.now().toString(36)}${(idCounter++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
     // ---------- מצב ----------
-    const emptyState = () => ({ version: 5, expenses: [], income: [], fixed: [], savings: [], customCategories: { expenses: [], fixed: [], income: [] } });
+    const emptyState = () => ({ version: 5, expenses: [], income: [], recurringIncome: [], fixed: [], savings: [], customCategories: { expenses: [], fixed: [], income: [] } });
     let state = emptyState();
     let viewMonth = currentMonth();
     let activeTab = "expenses";
@@ -818,6 +829,7 @@
         const s = emptyState();
         s.expenses = list(raw.expenses).map(e => cleanEntry(e, "expenses")).filter(Boolean);
         s.income = list(raw.income).map(e => cleanEntry(e, "income")).filter(Boolean);
+        s.recurringIncome = list(raw.recurringIncome).map(f => cleanFixed({ ...f, catId: f.catId || "salary" })).filter(Boolean);
         s.fixed = list(raw.fixed).map(cleanFixed).filter(Boolean);
         s.savings = list(raw.savings).map(x => cleanSaving(x, currentMonth()));
         s.customCategories = cleanCustom(raw.customCategories);
@@ -1020,7 +1032,6 @@
       const expenses = state.expenses.filter(e => e.date.slice(0, 7) === m);
       const fixed = state.fixed.filter(f => fixedInRange(f, m));
       const activeFixed = fixed.filter(f => !f.skips.includes(m));
-      const incomeTotal = sum(income, e => e.amount);
       const expenseTotal = sum(expenses, e => e.amount);
       const fixedTotal = sum(activeFixed, f => fixedAmountFor(f, m));
       const totalExp = round2(expenseTotal + fixedTotal);
@@ -1033,10 +1044,15 @@
         row.amount = round2(row.amount + amount);
         byCat.set(key, row);
       };
+      const recurring = state.recurringIncome.filter(f => fixedInRange(f, m));
+      const activeRecurring = recurring.filter(f => !f.skips.includes(m));
       expenses.forEach(e => add("expenses", e.catId, e.amount));
       activeFixed.forEach(f => add("fixed", f.catId, fixedAmountFor(f, m)));
+      const oneOffIncome = sum(income, e => e.amount);
+      const recurringTotal = sum(activeRecurring, f => fixedAmountFor(f, m));
+      const incomeTotal = round2(oneOffIncome + recurringTotal);
       return {
-        month: m, income, expenses, fixed, incomeTotal, expenseTotal, fixedTotal, totalExp, deposited,
+        month: m, income, recurring, expenses, fixed, incomeTotal, expenseTotal, fixedTotal, totalExp, deposited,
         balance: round2(incomeTotal - totalExp), afterSavings: round2(incomeTotal - totalExp - deposited),
         breakdown: [...byCat.values()].sort((a, b) => b.amount - a.amount)
       };
@@ -1068,13 +1084,16 @@
       return plan;
     }
 
-    const totalNeed = (m, excludeId) => sum(state.savings, s => (s.id === excludeId || m < s.start ? 0 : savingPlan(s, m).need));
+    // מה שעוד צריך להפקיד החודש, אחרי הפקדות שכבר בוצעו
+    const stillToDeposit = (s, m) => { const p = savingPlan(s, m); return Math.max(0, round2(p.need - p.deposited)); };
+    const totalNeed = (m, excludeId) => sum(state.savings, s => (s.id === excludeId || m < s.start ? 0 : stillToDeposit(s, m)));
 
     function feasibility(need, others, data, remaining) {
+      if (need <= 0) return h("span", { class: "positive" }, "ההפקדות של החודש כבר בוצעו.");
       if (data.incomeTotal === 0) return h("span", {}, "יש להוסיף הכנסה לחודש הזה כדי לבדוק אם היעד אפשרי.");
-      const available = round2(data.balance - others);
-      const basis = others > 0 ? `היתרה שנשארת אחרי שאר החיסכונות (${money(available)})` : `היתרה הפנויה (${money(available)})`;
-      if (available >= need) return h("span", { class: "positive" }, h("strong", {}, "אפשרי! "), `${basis} מכסה את ההפקדה החודשית.`);
+      const available = round2(data.afterSavings - others);
+      const basis = others > 0 ? `היתרה שנשארת אחרי ההפקדות ושאר החיסכונות (${money(available)})` : `היתרה אחרי ההפקדות שכבר בוצעו (${money(available)})`;
+      if (available >= need) return h("span", { class: "positive" }, h("strong", {}, "אפשרי! "), `${basis} מכסה את מה שעוד צריך להפקיד החודש.`);
       let advice = "כדאי לצמצם הוצאות.";
       if (available > 0 && remaining) {
         const n = Math.ceil(remaining / available);
@@ -1098,8 +1117,17 @@
       const title = cat ? cat.name : ctx.saving.name;
       $("entryTitle").textContent = ctx.kind === "deposit" ? (ctx.deposit ? "עריכת הפקדה" : `הפקדה ל${title}`) : (ctx.entry || ctx.fixed ? "עריכת " : "") + title;
       $("countField").hidden = !isFixed;
-      $("dateField").hidden = isFixed || ctx.kind === "deposit";
-      $("locationField").hidden = isFixed || ctx.kind === "deposit";
+      $("dateField").hidden = isFixed || ctx.kind === "deposit" || ctx.kind === "recurring";
+      $("locationField").hidden = isFixed || ctx.kind === "deposit" || ctx.kind === "recurring";
+      const editingCat = Boolean(ctx.entry || ctx.fixed || ctx.recurring);
+      $("categoryField").hidden = !editingCat;
+      if (editingCat) {
+        const type = ctx.kind === "recurring" ? "income" : ctx.kind;
+        fill($("inputCategory"), getCategories(type).map(c => h("option", { value: c.id }, `${c.icon} ${c.name}`)));
+        $("inputCategory").value = (ctx.entry || ctx.fixed || ctx.recurring).catId;
+      }
+      $("repeatField").hidden = ctx.kind !== "income" || Boolean(ctx.entry);
+      $("inputRepeat").checked = false;
       $("locationLabel").textContent = ctx.kind === "income" ? "מקור ההכנסה (אופציונלי)" : "איפה / אצל מי (אופציונלי)";
       $("inputLocation").placeholder = ctx.kind === "income" ? "לדוגמה: שם המעסיק" : "לדוגמה: בורגר סלון / סופר";
       $("fixedHint").hidden = !isFixed;
@@ -1114,6 +1142,13 @@
         $("fixedHint").textContent = f
           ? `שינוי בסכום יחול מ${monthName(from)} והלאה. חודשים קודמים לא ישתנו.`
           : `ההוצאה תיכנס אוטומטית לכל חודש החל מ${monthName(viewMonth)}, עד שתפסיקו אותה.`;
+      } else if (ctx.kind === "recurring") {
+        const f = ctx.recurring;
+        const from = viewMonth > f.start ? viewMonth : f.start;
+        $("inputAmount").value = fixedAmountFor(f, from);
+        $("inputNote").value = f.location || f.note;
+        $("fixedHint").hidden = false;
+        $("fixedHint").textContent = `שינוי בסכום יחול מ${monthName(from)} והלאה. חודשים קודמים לא ישתנו.`;
       } else if (ctx.kind === "deposit") {
         const p = savingPlan(ctx.saving, viewMonth);
         const suggested = Math.min(p.remaining || Infinity, Math.max(0, round2(p.need - p.deposited)));
@@ -1126,7 +1161,7 @@
         $("inputDate").value = e ? e.date : defaultDate();
         $("inputNote").value = e ? e.note : "";
       }
-      $("saveEntryBtn").textContent = ctx.entry || ctx.fixed || ctx.deposit ? "שמור שינויים" : ctx.kind === "deposit" ? "הפקד" : "שמור";
+      $("saveEntryBtn").textContent = ctx.entry || ctx.fixed || ctx.deposit || ctx.recurring ? "שמור שינויים" : ctx.kind === "deposit" ? "הפקד" : "שמור";
       openModal("entryModal", "#inputAmount");
     }
 
@@ -1155,6 +1190,7 @@
             if (f.end) f.skips = f.skips.filter(m => m <= f.end);
           }
           f.location = note;
+          if ($("inputCategory").value) f.catId = $("inputCategory").value;
           message = "השינויים נשמרו ✓";
         } else {
           state.fixed.push({
@@ -1163,6 +1199,13 @@
             amounts: [{ from: viewMonth, amount: round2(amount) }], skips: []
           });
         }
+      } else if (ctx.kind === "recurring") {
+        const f = ctx.recurring;
+        const from = viewMonth > f.start ? viewMonth : f.start;
+        if (round2(amount) !== fixedAmountFor(f, from)) f.amounts = setScheduled(f.amounts, from, round2(amount));
+        f.location = note;
+        if ($("inputCategory").value) f.catId = $("inputCategory").value;
+        message = "השינויים נשמרו ✓";
       } else if (ctx.kind === "deposit") {
         if (ctx.deposit) { ctx.deposit.amount = round2(amount); ctx.deposit.note = note; message = "השינויים נשמרו ✓"; }
         else { ctx.saving.deposits.push({ id: newId(), month: viewMonth, amount: round2(amount), note }); message = `הופקדו ${money(amount)} ✓`; }
@@ -1171,8 +1214,18 @@
         const date = $("inputDate").value;
         if (!isDate(date)) return fail("entryError", "inputDate", "יש לבחור תאריך תקין.");
         const data = { amount: round2(amount), location: cleanText($("inputLocation").value, 80), note, date };
-        if (ctx.entry) { Object.assign(ctx.entry, data); message = "השינויים נשמרו ✓"; }
-        else state[ctx.kind].push({ id: newId(), type: ctx.kind, catId: ctx.cat.id, ...data });
+        if (ctx.entry) {
+          Object.assign(ctx.entry, data);
+          if ($("inputCategory").value) ctx.entry.catId = $("inputCategory").value;
+          message = "השינויים נשמרו ✓";
+        } else if (ctx.kind === "income" && $("inputRepeat").checked) {
+          const m = date.slice(0, 7);
+          state.recurringIncome.push({
+            id: newId(), catId: ctx.cat.id, location: data.location || note, note: data.location ? note : "", start: m, end: null, installments: false,
+            amounts: [{ from: m, amount: round2(amount) }], skips: []
+          });
+          message = "ההכנסה תחזור כל חודש ✓";
+        } else state[ctx.kind].push({ id: newId(), type: ctx.kind, catId: ctx.cat.id, ...data });
         if (date.slice(0, 7) !== viewMonth) switchTo = date.slice(0, 7);
       }
       entryCtx = null;
@@ -1240,6 +1293,34 @@
           closeModal("detailModal");
           askConfirm(`למחוק את "${cat.name}" מכל החודשים, כולל חודשים קודמים?`, "מחק", () =>
             commitWithUndo("ההוצאה הקבועה נמחקה", () => { state.fixed = state.fixed.filter(x => x.id !== f.id); }));
+        }));
+      } else if (ctx.kind === "recurring") {
+        const f = ctx.recurring;
+        const cat = findCat("income", f.catId);
+        const active = fixedInRange(f, viewMonth);
+        const skipped = active && f.skips.includes(viewMonth);
+        setDetailHead(cat, cat.name);
+        let status;
+        if (viewMonth < f.start) status = `מתחילה ב${monthName(f.start)}`;
+        else if (!active) status = `הסתיימה ב${monthName(f.end)}`;
+        else status = f.end ? `כל חודש עד ${monthName(f.end)}` : `כל חודש מאז ${monthName(f.start)}`;
+        if (skipped) status += " · דולגה החודש";
+        fill(body,
+          detailRow("סכום חודשי", money(fixedAmountFor(f, viewMonth))),
+          detailRow("מצב", status),
+          f.location ? detailRow("מקור", f.location) : null,
+          f.note ? detailRow("הערה", f.note) : null
+        );
+        actions.push(btn("ערוך", "btn-accent", () => { closeModal("detailModal"); openEntry({ kind: "recurring", cat, recurring: f }); }));
+        if (active) actions.push(btn(skipped ? "החזר לחודש הזה" : "דלג החודש", "btn-ghost", () => { closeModal("detailModal"); toggleSkip(f); }));
+        if (active && viewMonth > f.start) actions.push(btn(`הפסק מ${monthName(viewMonth)}`, "btn-ghost", () => {
+          closeModal("detailModal");
+          commitWithUndo("ההכנסה הקבועה הופסקה ✓", () => { f.end = addMonths(viewMonth, -1); });
+        }));
+        actions.push(btn("מחק מכל החודשים", "btn-danger", () => {
+          closeModal("detailModal");
+          askConfirm(`למחוק את "${cat.name}" מכל החודשים?`, "מחק", () =>
+            commitWithUndo("ההכנסה הקבועה נמחקה", () => { state.recurringIncome = state.recurringIncome.filter(x => x.id !== f.id); }));
         }));
       } else if (ctx.kind === "deposit") {
         setDetailHead({ icon: "🏦", color: ctx.saving.color }, ctx.saving.name);
@@ -1310,7 +1391,7 @@
       if (p.done) { fill($("savingPreview"), h("div", { class: "goal-result positive" }, "הסכום שכבר נחסך מכסה את כל היעד.")); return; }
       fill($("savingPreview"), h("div", { class: "goal-result" },
         h("div", { class: "result-line" }, "כדי להגיע ליעד עד ", h("strong", {}, monthName(saving.deadline)), " צריך להפקיד ", h("strong", {}, `${money(p.need)} בחודש`), "."),
-        h("div", { class: "result-line" }, feasibility(p.need, totalNeed(from, existing && existing.id), monthData(from), p.remaining))
+        h("div", { class: "result-line" }, feasibility(Math.max(0, round2(p.need - p.deposited)), totalNeed(from, existing && existing.id), monthData(from), p.remaining))
       ));
     }
     $("savingForm").addEventListener("input", renderSavingPreview);
@@ -1350,7 +1431,7 @@
     function renderNav() {
       const now = currentMonth();
       let lo = addMonths(now, -24), hi = addMonths(now, 12);
-      const months = [addMonths(viewMonth, -12), ...state.expenses.map(e => e.date.slice(0, 7)), ...state.income.map(e => e.date.slice(0, 7)), ...state.fixed.map(f => f.start)];
+      const months = [addMonths(viewMonth, -12), ...state.expenses.map(e => e.date.slice(0, 7)), ...state.income.map(e => e.date.slice(0, 7)), ...state.fixed.map(f => f.start), ...state.recurringIncome.map(f => f.start)];
       for (const m of months) if (isMonth(m) && m < lo) lo = m;
       if (addMonths(viewMonth, 12) > hi) hi = addMonths(viewMonth, 12);
       if (lo < MIN_MONTH) lo = MIN_MONTH;
@@ -1415,30 +1496,76 @@
 
     function byNewest(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
 
+    function prevMonthIncome(m) {
+      const prev = monthData(addMonths(m, -1));
+      return prev.income;
+    }
+
+    function copyPrevIncome() {
+      const prev = addMonths(viewMonth, -1);
+      const rows = prevMonthIncome(viewMonth);
+      if (!rows.length) return;
+      for (const e of rows) {
+        state.income.push({ id: newId(), type: "income", catId: e.catId, amount: e.amount, location: e.location, note: e.note, date: `${viewMonth}-01` });
+      }
+      commit(`הועתקו ההכנסות מ${monthName(prev)} ✓`);
+    }
+
+    function incomeRows(d) {
+      const rows = d.recurring.map(f => {
+        const cat = findCat("income", f.catId);
+        const skipped = f.skips.includes(viewMonth);
+        const status = skipped ? "דולגה החודש" : f.end ? `כל חודש עד ${monthName(f.end)}` : "כל חודש";
+        return entryRow(cat, f.location ? `${cat.name} · ${f.location}` : cat.name, status, fixedAmountFor(f, viewMonth), "amount-income", () => openDetail({ kind: "recurring", recurring: f }), skipped);
+      });
+      const once = [...d.income].sort(byNewest).map(e => {
+        const cat = findCat("income", e.catId);
+        return entryRow(cat, e.location ? `${cat.name} · ${e.location}` : cat.name, [dateText(e.date), e.note].filter(Boolean).join(" · "), e.amount, "amount-income",
+          () => openDetail({ kind: "income", entry: e }));
+      });
+      return [...rows, ...once];
+    }
+
+    function otherFixedRows(predicate, label) {
+      const items = state.fixed.filter(predicate);
+      if (!items.length) return null;
+      return [
+        h("div", { class: "section-label" }, label),
+        h("ul", { class: "entry-list" }, items.map(f => {
+          const cat = findCat("fixed", f.catId);
+          const status = f.start > viewMonth ? `מתחילה ב${monthName(f.start)}` : `הסתיימה ב${monthName(f.end)}`;
+          return entryRow(cat, f.location ? `${cat.name} · ${f.location}` : cat.name, status, fixedAmountFor(f, f.start > viewMonth ? f.start : f.end), "amount-expense", () => openDetail({ kind: "fixed", fixed: f }), true);
+        }))
+      ];
+    }
+
     function renderEntriesTab(type, d) {
-      const items = [...(type === "income" ? d.income : d.expenses)].sort(byNewest);
       const amountClass = type === "income" ? "amount-income" : "amount-expense";
+      const rows = type === "income" ? incomeRows(d) : [...d.expenses].sort(byNewest).map(e => {
+        const cat = findCat(type, e.catId);
+        return entryRow(cat, e.location ? `${cat.name} · ${e.location}` : cat.name, [dateText(e.date), e.note].filter(Boolean).join(" · "), e.amount, amountClass,
+          () => openDetail({ kind: type, entry: e }));
+      });
+      const canCopy = type === "income" && d.incomeTotal === 0 && prevMonthIncome(viewMonth).length > 0;
       fill($("tabContent"),
         h("div", { class: "card" },
           h("h2", {}, type === "income" ? "הוסף הכנסה" : "הוסף הוצאה (בחר נושא)"),
+          type === "income" ? h("p", { class: "note", style: "margin-top:-6px" }, "משכורת קבועה: סמנו \"חוזרת כל חודש\" בזמן ההוספה.") : null,
           h("div", { class: "icon-grid" },
             getCategories(type).map(cat => iconButton(cat, () => openEntry({ kind: type, cat }))),
             h("button", { type: "button", class: "icon-item", onclick: openNewCatModal }, h("div", { class: "icon-circle add-new" }, "+"), h("span", { class: "icon-label" }, "חדש")))),
         h("div", { class: "card" },
           h("h2", {}, `${type === "income" ? "הכנסות" : "הוצאות"} ${monthName(viewMonth)}`),
-          items.length
-            ? h("ul", { class: "entry-list" }, items.map(e => {
-                const cat = findCat(type, e.catId);
-                return entryRow(cat, e.location ? `${cat.name} · ${e.location}` : cat.name, [dateText(e.date), e.note].filter(Boolean).join(" · "), e.amount, amountClass,
-                  () => openDetail({ kind: type, entry: e }));
-              }))
+          canCopy ? h("button", { type: "button", class: "btn-secondary", style: "width:100%;margin-bottom:8px", onclick: copyPrevIncome }, `העתק הכנסות מ${monthName(addMonths(viewMonth, -1))}`) : null,
+          rows.length
+            ? h("ul", { class: "entry-list" }, rows)
             : h("div", { class: "empty-msg" }, type === "income" ? "אין הכנסות בחודש הזה. לחצו על אייקון כדי להוסיף." : "אין הוצאות בחודש הזה. לחצו על אייקון כדי להוסיף.")));
     }
 
     function renderFixedTab(d) {
       const items = [...d.fixed].sort((a, b) => (a.skips.includes(viewMonth) - b.skips.includes(viewMonth)) || fixedAmountFor(b, viewMonth) - fixedAmountFor(a, viewMonth));
-      const upcoming = state.fixed.filter(f => f.start > viewMonth);
-      const ended = state.fixed.filter(f => f.end && f.end < viewMonth);
+      const upcoming = f => f.start > viewMonth;
+      const ended = f => f.end && f.end < viewMonth;
       fill($("tabContent"),
         h("div", { class: "card" },
           h("h2", {}, "הוסף הוצאה קבועה"),
@@ -1457,21 +1584,20 @@
                 return entryRow(cat, f.location ? `${cat.name} · ${f.location}` : cat.name, status, fixedAmountFor(f, viewMonth), "amount-expense", () => openDetail({ kind: "fixed", fixed: f }), skipped);
               }))
             : h("div", { class: "empty-msg" }, "אין הוצאות קבועות בחודש הזה. לחצו על אייקון כדי להוסיף."),
-          upcoming.length || ended.length
-            ? h("p", { class: "note" }, [upcoming.length ? `${upcoming.length} הוצאות יתחילו בחודשים הבאים` : null, ended.length ? `${ended.length} הוצאות הסתיימו` : null].filter(Boolean).join(" · "))
-            : null));
+          otherFixedRows(upcoming, "יתחילו בחודשים הבאים"),
+          otherFixedRows(ended, "הסתיימו")));
     }
 
     function renderSavingsTab(d) {
       const need = totalNeed(viewMonth);
       const totalSaved = sum(state.savings, savedTotal);
-      const planned = state.savings.filter(s => savingPlan(s, viewMonth).need > 0).length;
+      const planned = state.savings.filter(s => stillToDeposit(s, viewMonth) > 0).length;
       fill($("tabContent"),
         h("div", { class: "card" },
           h("div", { class: "card-head" }, h("h2", {}, "החסכונות שלי"), h("button", { type: "button", class: "btn-primary btn-small", onclick: () => openSavingModal(null) }, "+ פתח חיסכון")),
           state.savings.length ? h("p", { class: "note" }, `סך כל החסכונות: ${money(totalSaved)}`) : h("div", { class: "empty-msg" }, "עדיין לא פתחתם חיסכון. לחצו על \"+ פתח חיסכון\" ובחרו שם."),
           need > 0 && planned > 1
-            ? h("div", { class: "goal-result" }, h("div", { class: "result-line" }, "סך ההפקדות הנדרשות החודש: ", h("strong", {}, money(need))), h("div", { class: "result-line" }, feasibility(need, 0, d)))
+            ? h("div", { class: "goal-result" }, h("div", { class: "result-line" }, "עוד צריך להפקיד החודש: ", h("strong", {}, money(need))), h("div", { class: "result-line" }, feasibility(need, 0, d)))
             : null,
           state.savings.map(s => {
             const p = savingPlan(s, viewMonth);
@@ -1484,7 +1610,7 @@
               status = h("div", {},
                 h("p", { class: "note" }, `${p.monthsLeft > 0 ? `נותרו ${monthsText(p.monthsLeft)} · ` : ""}עד ${monthName(s.deadline)} · נדרש `, h("strong", {}, `${money(p.need)} בחודש`)),
                 h("p", { class: "note" }, left === 0 ? h("span", { class: "positive" }, `ההפקדה החודשית הושלמה (${money(p.deposited)}).`) : p.deposited > 0 ? `הופקדו החודש ${money(p.deposited)}, נותרו ${money(left)}.` : "עדיין לא הופקד כסף החודש."),
-                planned === 1 ? h("p", { class: "note" }, feasibility(p.need, 0, d, p.remaining)) : null);
+                planned === 1 ? h("p", { class: "note" }, feasibility(Math.max(0, round2(p.need - p.deposited)), 0, d, p.remaining)) : null);
             } else if (s.deadline && s.goal > 0) status = h("p", { class: "note" }, `מועד היעד הוא ${monthName(s.deadline)}.`);
             const deposits = [...s.deposits].sort((a, b) => (a.month < b.month ? 1 : -1));
             return h("div", { class: "saving-box" },
@@ -1540,10 +1666,10 @@
       } else if (d.balance < d.incomeTotal * 0.1) {
         level = "warn";
         tips.push(`היתרה הפנויה נמוכה מ-10% מההכנסה. כדי לחסוך 10% (${money(d.incomeTotal * 0.1)}) צריך לפנות עוד ${money(d.incomeTotal * 0.1 - d.balance)} בחודש.`);
-      } else if (d.afterSavings < 0 || need > Math.max(d.afterSavings, d.deposited)) {
-        tips.push(`נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.incomeTotal)}% מההכנסה).`);
+      } else if (d.afterSavings < 0 || need > d.afterSavings) {
+        tips.push(`אחרי ההוצאות וההפקדות נשארו ${money(d.afterSavings)} (${pct(d.balance, d.incomeTotal)}% מההכנסה נשארו לפני החיסכון).`);
       } else {
-        tips.push(`מצוין! נשארו ${money(d.balance)} פנויים החודש (${pct(d.balance, d.incomeTotal)}% מההכנסה). כדאי להפקיד חלק מהסכום לחיסכון בתחילת החודש.`);
+        tips.push(`מצוין! נשארו ${money(d.afterSavings)} אחרי ההוצאות וההפקדות. כדאי להפקיד חלק מהסכום לחיסכון בתחילת החודש.`);
       }
 
       const before = tips.length;
@@ -1573,12 +1699,12 @@
       if (tips.length === before) tips.push("כדאי להשוות פעם בשנה מחירי סלולר, אינטרנט וביטוחים. זו אחת הדרכים המהירות להוזיל הוצאות קבועות.");
 
       if (need > 0) {
-        const stillNeeded = Math.max(0, round2(need - d.deposited));
+        const stillNeeded = need;
         if (stillNeeded > 0 && stillNeeded > d.afterSavings) {
           if (level === "good") level = "warn";
           tips.push(`כדי לעמוד ביעדים צריך להפקיד עוד ${money(stillNeeded)} החודש, יותר ממה שנשאר אחרי ההוצאות. אפשר להאריך את התקופה או לתעדף יעד אחד.`);
         } else if (stillNeeded > 0) {
-          tips.push(`כדי לעמוד ביעדים נשארו להפקיד החודש ${money(round2(need - d.deposited))}.`);
+          tips.push(`כדי לעמוד ביעדים נשארו להפקיד החודש ${money(stillNeeded)}.`);
         }
       } else if (state.savings.length === 0) {
         tips.push(`עדיין לא נפתח חיסכון. נקודת פתיחה טובה היא קרן חירום של שלושה חודשי הוצאות, כ-${money(Math.ceil((d.totalExp * 3) / 100) * 100)}.`);
