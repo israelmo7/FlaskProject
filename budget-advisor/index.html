@@ -32,7 +32,7 @@
 
     body {
       margin: 0;
-      padding: 14px 14px 60px;
+      padding: 14px 14px calc(112px + env(safe-area-inset-bottom));
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.45;
@@ -63,13 +63,27 @@
     .month-nav select { flex: 1; min-width: 0; font-weight: 700; text-align: center; color: var(--primary); }
     .month-nav button { min-width: 44px; padding-inline: 10px; }
 
+    .balance-hero {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      text-align: center;
+      margin: 8px 0 10px;
+      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.16);
+    }
+    .balance-hero .label { font-size: 0.86rem; opacity: 0.85; font-weight: 600; }
+    .balance-hero .value { font-size: 2.15rem; font-weight: 800; margin-top: 4px; overflow-wrap: anywhere; unicode-bidi: plaintext; letter-spacing: -0.02em; }
+    .balance-hero .value.amount-income { color: #6ee7b7; }
+    .balance-hero .value.amount-expense { color: #fca5a5; }
+    .balance-hero .status { margin: 8px 0 0; font-size: 0.9rem; opacity: 0.92; }
+
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin: 8px 0 12px;
+      margin: 0 0 12px;
     }
-    @media (max-width: 560px) { .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .stat-card {
       background: var(--card);
@@ -80,6 +94,58 @@
     }
     .stat-card .label { font-size: 0.78rem; color: var(--muted); }
     .stat-card .value { font-size: 1.15rem; font-weight: 700; margin-top: 3px; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+
+    .page-balance-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-weight: 700;
+    }
+    .page-balance-bar span:first-child { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+
+    .alert-list { list-style: none; padding: 0; margin: 0; }
+    .alert-list li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .alert-list li:last-child { border-bottom: none; }
+    .home-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .home-links button { flex: 1 1 140px; }
+
+    .bottom-nav {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.78rem;
+      min-height: 52px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 2px;
+    }
+    .nav-btn .nav-icon { font-size: 1.15rem; line-height: 1; }
+    .nav-btn.active { background: #ecfdf5; color: var(--primary); }
 
     .summary-notes { margin: -4px 2px 12px; }
     .summary-notes p { margin: 2px 0; font-size: 0.86rem; color: var(--muted); }
@@ -345,7 +411,7 @@
 
     #toast {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #0f172a;
@@ -375,7 +441,7 @@
   <div class="container">
     <header>
       <h1>יועץ כלכלי חכם</h1>
-      <p>בוחרים חודש, לוחצים על אייקון להוספה, ולוחצים על שורה לפירוט, עריכה או מחיקה</p>
+      <p id="pageHint">מצב החודש, היתרה וההתראות החשובות</p>
     </header>
 
     <div class="month-bar">
@@ -389,56 +455,92 @@
 
     <div id="storageBanner" class="banner" role="alert" hidden></div>
 
-
-    <div class="summary-grid" aria-live="polite">
-      <div class="stat-card"><div class="label">הכנסות</div><div class="value amount-income" id="sumIncome">0 ₪</div></div>
-      <div class="stat-card"><div class="label">הוצאות (כולל קבועות)</div><div class="value amount-expense" id="sumExpense">0 ₪</div></div>
-      <div class="stat-card"><div class="label">הופקד לחיסכון</div><div class="value amount-saving" id="sumSaving">0 ₪</div></div>
-      <div class="stat-card"><div class="label">יתרה פנויה</div><div class="value" id="sumBalance">0 ₪</div></div>
-    </div>
-    <div class="summary-notes" id="summaryNotes"></div>
-
-    <div class="tabs" role="tablist" aria-label="סוג הנתונים">
-      <button type="button" class="tab-btn active" role="tab" data-tab="expenses" aria-selected="true">הוצאות</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="fixed" aria-selected="false">הוצאות קבועות</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="income" aria-selected="false">הכנסות</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="savings" aria-selected="false">חיסכון</button>
-    </div>
-
-    <div id="tabContent"></div>
-
-    <section class="card" id="breakdownCard">
-      <h2>לאן הלך הכסף החודש</h2>
-      <div id="breakdown"></div>
-    </section>
-
-    <section class="card">
-      <h2>ניתוח תקציב חכם</h2>
-      <button type="button" class="btn-primary" style="width:100%" id="adviceBtn">נתח את המצב שלי</button>
-      <div id="adviceBox" aria-live="polite"></div>
-    </section>
-
-    <section class="card">
-      <h2>השוואה בין חודשים</h2>
-      <div class="table-wrap" id="historyBox"></div>
-    </section>
-
-    <section class="card">
-      <h2>הנתונים שלי</h2>
-      <p class="note">הנתונים שמורים רק בדפדפן הזה. גיבוי לקובץ מאפשר לשחזר אותם או להעביר למכשיר אחר.</p>
-      <div class="data-actions">
-        <button type="button" class="btn-primary" id="exportBtn">הורד גיבוי</button>
-        <button type="button" class="btn-ghost" id="importBtn">שחזר מגיבוי</button>
-        <input type="file" id="importFile" accept="application/json,.json" hidden />
+    <section data-page-panel="home">
+      <div class="balance-hero" aria-live="polite">
+        <div class="label">יתרה</div>
+        <div class="value" id="sumBalance">0 ₪</div>
+        <p class="status" id="homeStatus">היתרה תופיע אחרי שיוזנו הכנסות והוצאות.</p>
       </div>
-      <p class="form-error" id="backupError" role="alert"></p>
+      <div class="summary-grid" aria-live="polite">
+        <div class="stat-card"><div class="label">הכנסות</div><div class="value amount-income" id="sumIncome">0 ₪</div></div>
+        <div class="stat-card"><div class="label">הוצאות</div><div class="value amount-expense" id="sumExpense">0 ₪</div></div>
+        <div class="stat-card"><div class="label">לחיסכון</div><div class="value amount-saving" id="sumSaving">0 ₪</div></div>
+      </div>
+      <div class="summary-notes" id="summaryNotes"></div>
+
+      <section class="card">
+        <h2>מה חשוב החודש</h2>
+        <ul class="alert-list" id="homeAlerts"></ul>
+      </section>
+
+      <section class="card">
+        <h2>המשך מכאן</h2>
+        <div class="home-links">
+          <button type="button" class="btn-secondary" data-go="movements">לתנועות</button>
+          <button type="button" class="btn-secondary" data-go="savings">לחיסכון</button>
+          <button type="button" class="btn-primary" data-go="analysis">לניתוח</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>הנתונים שלי</h2>
+        <p class="note">הנתונים שמורים רק בדפדפן הזה. גיבוי לקובץ מאפשר לשחזר אותם או להעביר למכשיר אחר.</p>
+        <div class="data-actions">
+          <button type="button" class="btn-primary" id="exportBtn">הורד גיבוי</button>
+          <button type="button" class="btn-ghost" id="importBtn">שחזר מגיבוי</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div>
+        <p class="form-error" id="backupError" role="alert"></p>
+      </section>
+
+      <footer>
+        האפליקציה היא כלי לניהול תקציב ולמידע כללי בלבד ואינה מהווה ייעוץ פיננסי או השקעות מוסמך.<br />
+        כל הנתונים נשמרים מקומית על המכשיר שלך בלבד.
+      </footer>
     </section>
 
-    <footer>
-      האפליקציה היא כלי לניהול תקציב ולמידע כללי בלבד ואינה מהווה ייעוץ פיננסי או השקעות מוסמך.<br />
-      כל הנתונים נשמרים מקומית על המכשיר שלך בלבד.
-    </footer>
+    <section data-page-panel="movements" hidden>
+      <div class="page-balance-bar"><span>יתרה בחודש</span><strong class="page-balance" id="movementsBalance">0 ₪</strong></div>
+      <div class="tabs" role="tablist" aria-label="סוג הנתונים">
+        <button type="button" class="tab-btn active" role="tab" data-tab="expenses" aria-selected="true">הוצאות</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="fixed" aria-selected="false">קבועות</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="income" aria-selected="false">הכנסות</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="ledger" aria-selected="false">כל התנועות</button>
+      </div>
+      <div id="tabContent"></div>
+    </section>
+
+    <section data-page-panel="savings" hidden>
+      <div class="page-balance-bar"><span>יתרה בחודש</span><strong class="page-balance" id="savingsBalance">0 ₪</strong></div>
+      <div id="savingsContent"></div>
+    </section>
+
+    <section data-page-panel="analysis" hidden>
+      <div class="page-balance-bar"><span>יתרה בחודש</span><strong class="page-balance" id="analysisBalance">0 ₪</strong></div>
+      <section class="card" id="breakdownCard">
+        <h2>לאן הלך הכסף החודש</h2>
+        <div id="breakdown"></div>
+      </section>
+
+      <section class="card">
+        <h2>ניתוח תקציב חכם</h2>
+        <button type="button" class="btn-primary" style="width:100%" id="adviceBtn">נתח את המצב שלי</button>
+        <div id="adviceBox" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>השוואה בין חודשים</h2>
+        <div class="table-wrap" id="historyBox"></div>
+      </section>
+    </section>
   </div>
+
+  <nav class="bottom-nav" aria-label="דפי האפליקציה">
+    <button type="button" class="nav-btn active" data-page="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>בית</button>
+    <button type="button" class="nav-btn" data-page="movements"><span class="nav-icon" aria-hidden="true">☰</span>תנועות</button>
+    <button type="button" class="nav-btn" data-page="savings"><span class="nav-icon" aria-hidden="true">🏦</span>חיסכון</button>
+    <button type="button" class="nav-btn" data-page="analysis"><span class="nav-icon" aria-hidden="true">◔</span>ניתוח</button>
+  </nav>
 
   <div id="toast" role="status"><span id="toastText">נשמר ✓</span><button type="button" id="toastUndo" hidden>בטל</button></div>
 
@@ -691,6 +793,7 @@
     let state = emptyState();
     let viewMonth = currentMonth();
     let activeTab = "expenses";
+    let activePage = "home";
     let adviceOpen = false;
     let ledgerOpen = false;
     let entryCtx = null;
@@ -901,7 +1004,7 @@
         if (found === legacy || version !== 5) persist();
       } else {
         try { localStorage.setItem(STORAGE_KEY + "_unreadable", found.saved); } catch (e) { /* ignore */ }
-        showBanner("לא הצלחנו לקרוא את הנתונים השמורים. אפשר לשחזר מגיבוי בתחתית הדף.");
+        showBanner("לא הצלחנו לקרוא את הנתונים השמורים. אפשר לשחזר מגיבוי בדף הבית.");
       }
     }
 
@@ -1511,17 +1614,53 @@
     });
 
     // ---------- תצוגה ----------
-    function switchTab(tab) {
-      if (tab === activeTab) ledgerOpen = !ledgerOpen;
-      else { activeTab = tab; ledgerOpen = false; listQuery = ""; }
+    const PAGE_HINTS = {
+      home: "מצב החודש, היתרה וההתראות החשובות",
+      movements: "הוצאות, הכנסות וכל התנועות של החודש",
+      savings: "קופות, יעדים, הפקדות ומשיכות",
+      analysis: "לאן הלך הכסף, המלצות והשוואה בין חודשים"
+    };
+
+    function paintTabs() {
       document.querySelectorAll(".tab-btn").forEach(b => {
-        const on = b.dataset.tab === activeTab;
+        const on = ledgerOpen ? b.dataset.tab === "ledger" : b.dataset.tab === activeTab;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on);
       });
+    }
+
+    function switchTab(tab) {
+      if (tab === "ledger") {
+        if (!ledgerOpen) listQuery = "";
+        ledgerOpen = true;
+      } else if (tab === activeTab) {
+        ledgerOpen = !ledgerOpen;
+        listQuery = "";
+      } else {
+        activeTab = tab;
+        ledgerOpen = false;
+        listQuery = "";
+      }
+      paintTabs();
       render();
     }
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    function showPage(page) {
+      if (!PAGE_HINTS[page]) return;
+      activePage = page;
+      document.querySelectorAll("[data-page-panel]").forEach(el => { el.hidden = el.dataset.pagePanel !== page; });
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        const on = b.dataset.page === page;
+        b.classList.toggle("active", on);
+        if (on) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+      $("pageHint").textContent = PAGE_HINTS[page];
+      render();
+      window.scrollTo({ top: 0 });
+    }
+    document.querySelectorAll(".nav-btn, [data-go]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page || b.dataset.go)));
 
     function renderNav() {
       const now = currentMonth();
@@ -1711,7 +1850,7 @@
       const need = totalNeed(viewMonth);
       const totalSaved = sum(state.savings, savedTotal);
       const planned = state.savings.filter(s => stillToDeposit(s, viewMonth) > 0).length;
-      fill($("tabContent"),
+      fill($("savingsContent"),
         h("div", { class: "card" },
           h("div", { class: "card-head" }, h("h2", {}, "החסכונות שלי"), h("button", { type: "button", class: "btn-primary btn-small", onclick: () => openSavingModal(null) }, "+ פתח חיסכון")),
           state.savings.length ? h("p", { class: "note" }, `סך כל החסכונות: ${money(totalSaved)}`) : h("div", { class: "empty-msg" }, "עדיין לא פתחתם חיסכון. לחצו על \"+ פתח חיסכון\" ובחרו שם."),
@@ -1953,7 +2092,7 @@
       let running = 0;
       fill($("tabContent"), h("div", { class: "card" },
         h("h2", {}, `כל התנועות · ${monthName(viewMonth)}`),
-        h("p", { class: "note" }, "כל ההכנסות, ההוצאות וההפקדות של החודש. לחיצה נוספת על הלשונית מחזירה את התפריט."),
+        h("p", { class: "note" }, "כל ההכנסות, ההוצאות וההפקדות של החודש. לחיצה על הוצאות, קבועות או הכנסות מחזירה את הרשימה."),
         searchField(),
         items.length
           ? h("div", {}, items.map(item => {
@@ -1969,18 +2108,53 @@
           : h("div", { class: "empty-msg" }, "אין תנועות בחודש הזה.")));
     }
 
+    function renderHome(d, prev) {
+      const status = $("homeStatus");
+      if (d.incomeTotal === 0 && d.totalExp === 0) status.textContent = `עדיין אין נתונים ל${monthName(viewMonth)}.`;
+      else if (d.balance < 0) status.textContent = `ההוצאות גבוהות מההכנסה ב-${money(-d.balance)}.`;
+      else if (d.balance === 0) status.textContent = "ההכנסות וההוצאות שוות, והיתרה אפס.";
+      else status.textContent = `נשארו ${money(d.balance)} אחרי ההוצאות.`;
+
+      const alerts = [];
+      if (d.incomeTotal === 0) alerts.push({ text: `עדיין לא נרשמה הכנסה ל${monthName(viewMonth)}.`, go: "movements" });
+      if (d.balance < 0) alerts.push({ text: `היתרה שלילית: ${money(d.balance)}.`, go: "analysis" });
+      const over = d.breakdown.find(row => state.caps[row.key] && row.amount > state.caps[row.key]);
+      if (over) alerts.push({ text: `חריגה מהתקרה של ${over.name}: ${money(round2(over.amount - state.caps[over.key]))}.`, go: "analysis" });
+      const need = totalNeed(viewMonth);
+      if (need > 0) alerts.push({ text: `עוד צריך להפקיד לחיסכון החודש: ${money(need)}.`, go: "savings" });
+      if (!alerts.length) alerts.push({ text: "אין התראות פתוחות לחודש הזה.", go: null });
+      fill($("homeAlerts"), alerts.slice(0, 3).map(alert => h("li", {},
+        alert.go
+          ? h("button", { type: "button", class: "btn-link", onclick: () => showPage(alert.go) }, alert.text)
+          : alert.text)));
+    }
+
+    function paintPageBalances(d) {
+      const cls = d.balance > 0 ? "amount-income" : d.balance < 0 ? "amount-expense" : "";
+      document.querySelectorAll(".page-balance").forEach(el => {
+        el.textContent = money(d.balance);
+        el.className = "page-balance " + cls;
+      });
+    }
+
     function render() {
       const d = monthData(viewMonth);
       const prev = monthData(addMonths(viewMonth, -1));
       renderNav();
       renderSummary(d, prev);
-      if (ledgerOpen) renderLedger(d);
-      else if (activeTab === "savings") renderSavingsTab(d);
-      else if (activeTab === "fixed") renderFixedTab(d);
-      else renderEntriesTab(activeTab, d);
-      renderBreakdown(d);
-      renderAdvice(d, prev);
-      renderHistory();
+      paintPageBalances(d);
+      paintTabs();
+      if (activePage === "home") renderHome(d, prev);
+      else if (activePage === "movements") {
+        if (ledgerOpen) renderLedger(d);
+        else if (activeTab === "fixed") renderFixedTab(d);
+        else renderEntriesTab(activeTab, d);
+      } else if (activePage === "savings") renderSavingsTab(d);
+      else if (activePage === "analysis") {
+        renderBreakdown(d);
+        renderAdvice(d, prev);
+        renderHistory();
+      }
     }
 
     // ---------- גיבוי ----------
