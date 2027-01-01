@@ -64,7 +64,6 @@
     .balance-hero .value { font-size: 2.15rem; font-weight: 800; margin-top: 4px; overflow-wrap: anywhere; unicode-bidi: plaintext; letter-spacing: -0.02em; }
     .balance-hero .value.amount-income { color: #6ee7b7; }
     .balance-hero .value.amount-expense { color: #fca5a5; }
-    .balance-hero .status { margin: 8px 0 0; font-size: 0.9rem; opacity: 0.92; }
 
     .summary-grid {
       display: grid;
@@ -135,7 +134,7 @@
     .nav-btn .nav-icon { font-size: 1.15rem; line-height: 1; }
     .nav-btn.active { background: #ecfdf5; color: var(--primary); }
 
-    .summary-notes { margin: -4px 2px 12px; }
+    .summary-notes { margin: 0 2px 10px; }
     .summary-notes p { margin: 2px 0; font-size: 0.86rem; color: var(--muted); }
     .summary-notes strong { color: var(--text); }
 
@@ -469,15 +468,12 @@
       <div class="balance-hero" aria-live="polite">
         <div class="label">יתרה</div>
         <div class="value" id="sumBalance">0 ₪</div>
-        <p class="status" id="homeStatus">היתרה תופיע אחרי שיוזנו הכנסות והוצאות.</p>
       </div>
       <div class="summary-grid" aria-live="polite">
         <div class="stat-card"><div class="label">הכנסות</div><div class="value amount-income" id="sumIncome">0 ₪</div></div>
         <div class="stat-card"><div class="label">הוצאות</div><div class="value amount-expense" id="sumExpense">0 ₪</div></div>
         <div class="stat-card"><div class="label">לחיסכון</div><div class="value amount-saving" id="sumSaving">0 ₪</div></div>
       </div>
-      <div class="summary-notes" id="summaryNotes"></div>
-
       <section class="card week-card">
         <div class="week-head">
           <button type="button" class="btn-secondary" id="prevWeek" aria-label="השבוע הקודם">→</button>
@@ -495,6 +491,7 @@
 
       <section class="card">
         <h2>משוב על החודש</h2>
+        <div class="summary-notes" id="summaryNotes"></div>
         <div id="homeAdvice" aria-live="polite"></div>
         <button type="button" class="btn-secondary" style="width:100%;margin-top:10px" data-go="analysis">לניתוח המלא</button>
       </section>
@@ -1732,6 +1729,10 @@
       bal.textContent = money(d.balance);
       bal.className = "value " + (d.balance > 0 ? "amount-income" : d.balance < 0 ? "amount-expense" : "");
       const notes = [];
+      if (d.incomeTotal === 0 && d.totalExp === 0) notes.push(h("p", {}, `עדיין אין נתונים ל${monthName(viewMonth)}.`));
+      else if (d.balance < 0) notes.push(h("p", {}, `ההוצאות גבוהות מההכנסה ב-${money(-d.balance)}.`));
+      else if (d.balance === 0) notes.push(h("p", {}, "ההכנסות וההוצאות שוות, והיתרה אפס."));
+      else notes.push(h("p", {}, `נשארו ${money(d.balance)} אחרי ההוצאות.`));
       if (d.deposited > 0) notes.push(h("p", {}, "נשאר אחרי ההפקדות לחיסכון: ", h("strong", { class: d.afterSavings < 0 ? "negative" : "positive" }, money(d.afterSavings))));
       if (d.incomeTotal === 0 && d.totalExp > 0) notes.push(h("p", { class: "warn" }, `לא נוספה הכנסה ל${monthName(viewMonth)}, ולכן היתרה שלילית.`));
       if (prev.totalExp > 0 && d.totalExp > 0) {
@@ -2194,12 +2195,6 @@
 
     function renderHome(d, prev) {
       renderWeek();
-      const status = $("homeStatus");
-      if (d.incomeTotal === 0 && d.totalExp === 0) status.textContent = `עדיין אין נתונים ל${monthName(viewMonth)}.`;
-      else if (d.balance < 0) status.textContent = `ההוצאות גבוהות מההכנסה ב-${money(-d.balance)}.`;
-      else if (d.balance === 0) status.textContent = "ההכנסות וההוצאות שוות, והיתרה אפס.";
-      else status.textContent = `נשארו ${money(d.balance)} אחרי ההוצאות.`;
-
       const alerts = [];
       if (d.incomeTotal === 0) alerts.push({ text: `עדיין לא נרשמה הכנסה ל${monthName(viewMonth)}.`, go: "movements" });
       if (d.balance < 0) alerts.push({ text: `היתרה שלילית: ${money(d.balance)}.`, go: "analysis" });
