@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f2942" />
+  <meta name="theme-color" content="#12352c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%2310b981' font-family='Arial'%3E%E2%82%AA%3C/text%3E%3C/svg%3E" />
   <title>תקציב חודשי</title>
   <style>
     :root {
-      --primary: #0f2942;
-      --accent: #10b981;
-      --accent-dark: #047857;
-      --danger: #ef4444;
-      --danger-dark: #b91c1c;
+      --primary: #12352c;
+      --accent: #0f7a4a;
+      --accent-dark: #0f7a4a;
+      --danger: #c2413b;
+      --danger-dark: #c2413b;
       --warn: #b45309;
-      --saving: #0369a1;
-      --bg: #f1f5f9;
+      --saving: #1d6f8a;
+      --bg: #f6f3ee;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --text: #1c1917;
+      --muted: #78716c;
+      --border: #ebe4da;
+      --soft: #efe8df;
+      --income-soft: #e7f6ee;
     }
 
     * {
@@ -54,16 +56,16 @@
     .balance-hero {
       background: var(--primary);
       color: #fff;
-      border-radius: 16px;
-      padding: 18px 16px 16px;
+      border-radius: 22px;
+      padding: 20px 16px 18px;
       text-align: center;
       margin: 8px 0 10px;
-      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.16);
+      box-shadow: 0 10px 28px rgba(18, 53, 44, 0.18);
     }
     .balance-hero .label { font-size: 0.86rem; opacity: 0.85; font-weight: 600; }
     .balance-hero .value { font-size: 2.15rem; font-weight: 800; margin-top: 4px; overflow-wrap: anywhere; unicode-bidi: plaintext; letter-spacing: -0.02em; }
-    .balance-hero .value.amount-income { color: #6ee7b7; }
-    .balance-hero .value.amount-expense { color: #fca5a5; }
+    .balance-hero .value.amount-income { color: #86efac; }
+    .balance-hero .value.amount-expense { color: #fecaca; }
 
     .summary-grid {
       display: grid;
@@ -74,10 +76,11 @@
 
     .stat-card {
       background: var(--card);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 12px 8px;
       text-align: center;
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
+      box-shadow: 0 8px 22px rgba(28, 25, 23, 0.05);
     }
     .stat-card .label { font-size: 0.78rem; color: var(--muted); }
     .stat-card .value { font-size: 1.15rem; font-weight: 700; margin-top: 3px; overflow-wrap: anywhere; unicode-bidi: plaintext; }
@@ -88,8 +91,9 @@
       align-items: center;
       gap: 8px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(28, 25, 23, 0.05);
       padding: 10px 12px;
       margin: 8px 0 12px;
       font-weight: 700;
@@ -113,7 +117,7 @@
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
       background: #fff;
       border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -8px 24px rgba(28, 25, 23, 0.06);
     }
     .nav-btn {
       border: none;
@@ -131,8 +135,9 @@
       gap: 2px;
       padding: 4px 2px;
     }
-    .nav-btn .nav-icon { font-size: 1.15rem; line-height: 1; }
-    .nav-btn.active { background: #ecfdf5; color: var(--primary); }
+    .nav-btn .nav-icon { width: 22px; height: 22px; display: block; }
+    .nav-btn .nav-icon svg { width: 22px; height: 22px; display: block; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { background: var(--income-soft); color: var(--accent); box-shadow: inset 0 2px 0 var(--accent); }
 
     .summary-notes { margin: 0 2px 10px; }
     .summary-notes p { margin: 2px 0; font-size: 0.86rem; color: var(--muted); }
@@ -145,8 +150,8 @@
     .week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
     .day-btn {
       border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 10px;
+      background: #fbfaf7;
+      border-radius: 12px;
       min-height: 72px;
       padding: 6px 2px;
       cursor: pointer;
@@ -160,7 +165,7 @@
     .day-btn .day-name { font-size: 0.78rem; font-weight: 700; color: var(--primary); }
     .day-btn .day-num { font-size: 0.72rem; color: var(--muted); }
     .day-btn .day-amt { font-size: 0.68rem; font-weight: 700; overflow-wrap: anywhere; }
-    .day-btn.selected { background: #ecfdf5; border-color: #6ee7b7; }
+    .day-btn.selected { background: var(--income-soft); border-color: #86efac; }
     .day-btn.today { box-shadow: inset 0 0 0 1px var(--primary); }
     .day-detail { margin-top: 12px; }
     .day-detail h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--primary); }
@@ -170,9 +175,9 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 14px;
-      background: #e2e8f0;
+      background: var(--soft);
       padding: 5px;
-      border-radius: 12px;
+      border-radius: 14px;
     }
     .tab-btn {
       border: none;
@@ -189,11 +194,11 @@
 
     .card {
       background: var(--card);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      border: 1px solid transparent;
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
     }
     .card h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--primary); }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
@@ -229,9 +234,9 @@
       transition: transform 0.15s, box-shadow 0.15s;
     }
     .icon-circle.add-new {
-      background: #e2e8f0;
+      background: var(--soft);
       color: var(--primary);
-      border: 2px dashed #94a3b8;
+      border: 2px dashed #c4b8a8;
       box-shadow: none;
       font-size: 1.8rem;
       font-weight: 700;
@@ -303,28 +308,28 @@
       cursor: pointer;
       min-height: 44px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--accent); color: #fff; }
     .btn-accent { background: var(--accent-dark); color: #fff; }
     .btn-danger { background: var(--danger-dark); color: #fff; }
-    .btn-ghost { background: #e2e8f0; color: #334155; }
+    .btn-ghost { background: var(--soft); color: #44403c; }
     .btn-secondary { background: #fff; color: var(--primary); border: 1px solid var(--border); }
     .btn-small { padding: 6px 10px; min-height: 38px; font-size: 0.84rem; }
     .btn-link { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; padding: 4px 0; min-height: 36px; }
     button:disabled { opacity: 0.4; cursor: default; }
     :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 
-    .saving-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .saving-box { border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fbfaf7; }
     .saving-box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .saving-box .entry-left { flex: 1 1 180px; }
     .saving-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .progress-bar { background: #e2e8f0; height: 8px; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
+    .progress-bar { background: var(--soft); height: 8px; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
     .progress-fill { height: 100%; border-radius: 6px; }
 
     .bar-row { margin-bottom: 10px; }
     .bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.86rem; margin-bottom: 3px; }
     .bar-label span:first-child { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .bar-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-    .bar-track { background: #e2e8f0; border-radius: 6px; height: 9px; overflow: hidden; }
+    .bar-track { background: var(--soft); border-radius: 6px; height: 9px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 6px; }
 
     .goal-result { margin-top: 8px; font-size: 0.9rem; padding: 10px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
@@ -373,7 +378,7 @@
 
     .picker-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .emoji-opt, .color-opt { border: 2px solid transparent; cursor: pointer; border-radius: 50%; padding: 0; }
-    .emoji-opt { width: 40px; height: 40px; background: #f1f5f9; font-size: 1.25rem; }
+    .emoji-opt { width: 40px; height: 40px; background: var(--bg); font-size: 1.25rem; }
     .emoji-opt.selected { border-color: var(--primary); background: #dbeafe; }
     .color-opt { width: 32px; height: 32px; }
     .color-opt.selected { border-color: #0f172a; transform: scale(1.12); }
@@ -391,7 +396,7 @@
 
     .empty-msg { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 16px 0; }
 
-    .advice-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 12px; font-size: 0.9rem; margin-top: 10px; }
+    .advice-box { background: var(--income-soft); border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; font-size: 0.9rem; margin-top: 10px; }
     .advice-box.level-warn { background: #fffbeb; border-color: #fde68a; }
     .advice-box.level-bad { background: #fef2f2; border-color: #fecaca; }
     .advice-box.level-info { background: #f8fafc; border-color: var(--border); }
@@ -402,7 +407,7 @@
     table.history { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     table.history th, table.history td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
     table.history th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
-    table.history tr.current td { background: #f1f5f9; font-weight: 600; }
+    table.history tr.current td { background: var(--soft); font-weight: 600; }
 
     .check { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; font-size: 0.9rem; cursor: pointer; }
     .check input { width: 20px; height: 20px; min-height: 0; margin: 0; }
@@ -559,10 +564,10 @@
   </div>
 
   <nav class="bottom-nav" aria-label="דפי האפליקציה">
-    <button type="button" class="nav-btn active" data-page="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>בית</button>
-    <button type="button" class="nav-btn" data-page="movements"><span class="nav-icon" aria-hidden="true">☰</span>תנועות</button>
-    <button type="button" class="nav-btn" data-page="savings"><span class="nav-icon" aria-hidden="true">🏦</span>חיסכון</button>
-    <button type="button" class="nav-btn" data-page="analysis"><span class="nav-icon" aria-hidden="true">◔</span>ניתוח</button>
+    <button type="button" class="nav-btn active" data-page="home" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg></span>בית</button>
+    <button type="button" class="nav-btn" data-page="movements"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg></span>תנועות</button>
+    <button type="button" class="nav-btn" data-page="savings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M12 11v5M9.5 13.5h5"/></svg></span>חיסכון</button>
+    <button type="button" class="nav-btn" data-page="analysis"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg></span>ניתוח</button>
   </nav>
 
   <div id="toast" role="status"><span id="toastText">נשמר ✓</span><button type="button" id="toastUndo" hidden>בטל</button></div>
@@ -639,7 +644,7 @@
   <!-- חיסכון חדש / עריכה -->
   <div class="modal-backdrop" id="savingModal">
     <form class="modal" id="savingForm" novalidate role="dialog" aria-modal="true" aria-labelledby="savingTitle">
-      <div class="modal-head"><div class="entry-dot" style="background:#0369a1">🏦</div><h2 id="savingTitle">פתח חיסכון חדש</h2></div>
+      <div class="modal-head"><div class="entry-dot" style="background:#1d6f8a">🏦</div><h2 id="savingTitle">פתח חיסכון חדש</h2></div>
       <div class="field">
         <label for="savingNameInput">שם החיסכון</label>
         <input type="text" id="savingNameInput" placeholder="לדוגמה: קרן חירום, טיול, רכב" maxlength="60" />
