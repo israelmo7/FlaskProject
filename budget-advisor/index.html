@@ -340,13 +340,6 @@
     .cap-line { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
     .cap-line input { max-width: 140px; min-height: 38px; }
     .cap-line span { font-size: 0.82rem; font-weight: 700; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .chat-log { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; max-height: 360px; overflow-y: auto; }
-    .chat-msg { max-width: 92%; padding: 8px 12px; border-radius: 12px; font-size: 0.92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .chat-msg.user { align-self: flex-start; background: #e2e8f0; }
-    .chat-msg.bot { align-self: flex-end; background: #ecfdf5; border: 1px solid #a7f3d0; }
-    .chat-form { display: flex; gap: 8px; }
-    .chat-form input { flex: 1; }
     .data-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .data-actions button { flex: 1 1 140px; }
 
@@ -423,18 +416,6 @@
       <h2>ניתוח תקציב חכם</h2>
       <button type="button" class="btn-primary" style="width:100%" id="adviceBtn">נתח את המצב שלי</button>
       <div id="adviceBox" aria-live="polite"></div>
-    </section>
-
-    <section class="card" id="chatCard">
-      <h2>שיחה עם היועץ</h2>
-      <p class="note" id="chatMode">אפשר לשאול רק על התקציב: איך לחסוך, איך לצאת מהמינוס, ומה לעשות עם הכסף שנשאר.</p>
-      <div id="chatLog" class="chat-log" aria-live="polite"></div>
-      <form id="chatForm" class="chat-form" novalidate>
-        <label class="sr-only" for="chatInput">שאלה ליועץ</label>
-        <input type="text" id="chatInput" maxlength="400" placeholder="למשל: איך אני יוצא מהמינוס החודש?" />
-        <button type="submit" class="btn-primary" id="chatSend">שלח</button>
-      </form>
-      <p class="form-error" id="chatError" role="alert"></p>
     </section>
 
     <section class="card">
@@ -1912,88 +1893,6 @@
         h("p", { class: "note" }, "הניתוח מבוסס רק על הנתונים שהוזנו, ואינו ייעוץ מוסמך.")));
     }
     $("adviceBtn").addEventListener("click", () => { adviceOpen = true; render(); });
-
-    // ---------- שיחה עם היועץ ----------
-    const chatHistory = [];
-    const OFF_TOPIC = ["מזג אוויר", "מזג האוויר", "מתכון", "בדיחה", "סרט", "כדורגל", "חדשות"];
-
-    function budgetSnapshot() {
-      const d = monthData(viewMonth);
-      const prev = monthData(addMonths(viewMonth, -1));
-      return {
-        month: monthName(viewMonth),
-        income: d.incomeTotal,
-        expenses: d.totalExp,
-        fixed: d.fixedTotal,
-        variable: d.expenseTotal,
-        balance: d.balance,
-        deposited: d.deposited,
-        leftAfterSavings: d.afterSavings,
-        previous: { income: prev.incomeTotal, expenses: prev.totalExp, balance: prev.balance },
-        categories: d.breakdown.slice(0, 8).map(r => ({ name: r.name, amount: r.amount })),
-        savings: state.savings.map(s => ({ name: s.name, saved: savedTotal(s), goal: s.goal, stillThisMonth: stillToDeposit(s, viewMonth) }))
-      };
-    }
-
-    function localReply(question, snap) {
-      const q = question.trim();
-      if (OFF_TOPIC.some(w => q.includes(w))) {
-        return "אני עונה רק על התקציב: חיסכון, יציאה מהמינוס, והתקדמות עם הכסף. נסחו שאלה על ההכנסות, ההוצאות או היעדים של החודש.";
-      }
-      const lines = [];
-      if (snap.income === 0) lines.push(`ב${snap.month} עדיין לא נרשמה הכנסה, ולכן קשה לתכנן. הוסיפו את ההכנסה, ואם היא קבועה סמנו שהיא חוזרת כל חודש.`);
-      else if (snap.balance < 0) {
-        lines.push(`ב${snap.month} ההוצאות גבוהות מההכנסה ב-${money(-snap.balance)}. קודם עוצרים הוצאות שאפשר לדחות, ורק אחר כך נוגעים בשכירות, בהלוואה ובביטוח.`);
-        const flex = snap.categories.find(c => !["שכירות / משכנתא", "ועד בית", "הלוואה / תשלום", "ביטוחים"].includes(c.name));
-        if (flex) lines.push(`הסעיף הראשון לבדיקה הוא ${flex.name}: ${money(flex.amount)}.`);
-      } else {
-        lines.push(`ב${snap.month} נשארו ${money(snap.balance)} אחרי ההוצאות, ו-${money(snap.leftAfterSavings)} אחרי ההפקדות לחיסכון.`);
-        if (snap.leftAfterSavings > 0) lines.push("אם הסכום לא מיועד להוצאה קרובה, כדאי להעביר אותו לחיסכון בתחילת החודש ולא להשאיר אותו בחשבון.");
-      }
-      if (snap.categories[0]) lines.push(`ההוצאה הגדולה ביותר החודש היא ${snap.categories[0].name}: ${money(snap.categories[0].amount)}.`);
-      const openGoal = snap.savings.find(s => s.stillThisMonth > 0);
-      if (openGoal) lines.push(`כדי לעמוד ביעד "${openGoal.name}" נשארו להפקיד החודש ${money(openGoal.stillThisMonth)}.`);
-      else if (snap.savings.length === 0) lines.push("עדיין לא נפתח חיסכון. כדאי להתחיל בקרן חירום, ורק אחר כך ביעד כמו טיול או רכב.");
-      lines.push("זו תשובה לפי הכללים של האפליקציה והנתונים שהוזנו. היא אינה ייעוץ מוסמך.");
-      return lines.join("\n");
-    }
-
-    function addChat(role, text) {
-      $("chatLog").append(h("div", { class: "chat-msg " + role }, text));
-      $("chatLog").scrollTop = $("chatLog").scrollHeight;
-    }
-
-    $("chatForm").addEventListener("submit", async ev => {
-      ev.preventDefault();
-      $("chatError").textContent = "";
-      const question = $("chatInput").value.trim();
-      if (!question) { $("chatError").textContent = "כתבו שאלה על התקציב."; return; }
-      $("chatInput").value = "";
-      addChat("user", question);
-      $("chatSend").disabled = true;
-      const snap = budgetSnapshot();
-      let reply = "";
-      try {
-        const res = await fetch("/api/advisor", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, snapshot: snap, history: chatHistory.slice(-6) })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && typeof data.reply === "string" && data.reply.trim()) reply = data.reply.trim();
-        }
-      } catch (e) { reply = ""; }
-      if (!reply) reply = localReply(question, snap);
-      chatHistory.push({ role: "user", text: question }, { role: "bot", text: reply });
-      addChat("bot", reply);
-      $("chatSend").disabled = false;
-      $("chatInput").focus();
-    });
-
-    fetch("/api/advisor").then(r => r.ok ? r.json() : null).then(data => {
-      if (data && data.live) $("chatMode").textContent = "היועץ עונה לפי הנתונים של החודש שנבחר. השיחה נשלחת לשירות הבינה המלאכותית רק כששואלים שאלה.";
-    }).catch(() => {});
 
     function renderHistory() {
       const rows = [];
