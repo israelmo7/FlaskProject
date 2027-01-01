@@ -474,6 +474,12 @@
       </section>
 
       <section class="card">
+        <h2>משוב על החודש</h2>
+        <div id="homeAdvice" aria-live="polite"></div>
+        <button type="button" class="btn-secondary" style="width:100%;margin-top:10px" data-go="analysis">לניתוח המלא</button>
+      </section>
+
+      <section class="card">
         <h2>המשך מכאן</h2>
         <div class="home-links">
           <button type="button" class="btn-secondary" data-go="movements">לתנועות</button>
@@ -2127,6 +2133,12 @@
         alert.go
           ? h("button", { type: "button", class: "btn-link", onclick: () => showPage(alert.go) }, alert.text)
           : alert.text)));
+
+      const { level, books, advisor } = buildAdvice(d, prev);
+      const feedback = [...advisor.slice(0, 2), ...books.slice(0, 2)];
+      fill($("homeAdvice"), h("div", { class: `advice-box level-${level}` },
+        h("ul", {}, feedback.map(text => h("li", {}, text))),
+        h("p", { class: "note" }, "המשוב מבוסס רק על הנתונים שהוזנו, ואינו ייעוץ מוסמך.")));
     }
 
     function paintPageBalances(d) {
