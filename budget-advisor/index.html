@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f2942" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%2310b981' font-family='Arial'%3E%E2%82%AA%3C/text%3E%3C/svg%3E" />
-  <title>יועץ כלכלי חכם</title>
+  <title>תקציב חודשי</title>
   <style>
     :root {
       --primary: #0f2942;
@@ -40,17 +40,12 @@
 
     .container { max-width: 740px; margin: 0 auto; }
 
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 18px;
-      border-radius: 16px;
+    .page-hint {
+      margin: 0 2px 8px;
       text-align: center;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.16);
+      font-size: 0.86rem;
+      color: var(--muted);
     }
-    header h1 { margin: 0 0 4px; font-size: 1.4rem; }
-    header p { margin: 0; font-size: 0.85rem; opacity: 0.85; }
 
     .month-bar {
       position: sticky;
@@ -439,10 +434,7 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>יועץ כלכלי חכם</h1>
-      <p id="pageHint">מצב החודש, היתרה וההתראות החשובות</p>
-    </header>
+    <p class="page-hint" id="pageHint">מצב החודש, היתרה וההתראות החשובות</p>
 
     <div class="month-bar">
       <div class="month-nav">
