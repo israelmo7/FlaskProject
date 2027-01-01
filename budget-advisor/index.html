@@ -40,13 +40,6 @@
 
     .container { max-width: 740px; margin: 0 auto; }
 
-    .page-hint {
-      margin: 0 2px 8px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
     .month-bar {
       position: sticky;
       top: 0;
@@ -434,8 +427,6 @@
 </head>
 <body>
   <div class="container">
-    <p class="page-hint" id="pageHint">מצב החודש, היתרה וההתראות החשובות</p>
-
     <div class="month-bar">
       <div class="month-nav">
         <button type="button" class="btn-secondary" id="prevMonth" aria-label="החודש הקודם">→</button>
@@ -1612,12 +1603,7 @@
     });
 
     // ---------- תצוגה ----------
-    const PAGE_HINTS = {
-      home: "מצב החודש, היתרה וההתראות החשובות",
-      movements: "הוצאות, הכנסות וכל התנועות של החודש",
-      savings: "קופות, יעדים, הפקדות ומשיכות",
-      analysis: "לאן הלך הכסף, המלצות והשוואה בין חודשים"
-    };
+    const PAGES = ["home", "movements", "savings", "analysis"];
 
     function paintTabs() {
       document.querySelectorAll(".tab-btn").forEach(b => {
@@ -1645,7 +1631,7 @@
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
     function showPage(page) {
-      if (!PAGE_HINTS[page]) return;
+      if (!PAGES.includes(page)) return;
       activePage = page;
       document.querySelectorAll("[data-page-panel]").forEach(el => { el.hidden = el.dataset.pagePanel !== page; });
       document.querySelectorAll(".nav-btn").forEach(b => {
@@ -1654,7 +1640,6 @@
         if (on) b.setAttribute("aria-current", "page");
         else b.removeAttribute("aria-current");
       });
-      $("pageHint").textContent = PAGE_HINTS[page];
       render();
       window.scrollTo({ top: 0 });
     }
